@@ -53,14 +53,63 @@ Desktop, tablet, and mobile variants remain defined in the screenshot contract; 
 
 ## Technical Shape
 
-- Service providers: `Capell\ThemeBlog\BlogThemeServiceProvider`.
-- Actions: `InstallBlogThemeDemoAction`.
-- Command signatures: `capell:theme-blog-demo`.
-- Console command classes: `DemoCommand`.
-- Manifest contributions: `admin-page: Capell\ThemeBlog\Manifest\ThemeManagementPageContribution`.
-- Health checks: `Capell\ThemeBlog\Health\ThemeBlogHealthCheck`.
-- Blade views: `packages/theme-blog/resources/views/page.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles--bibliography.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles.blade.php`, `packages/theme-blog/resources/views/sections/content-listing.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary--compact.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary.blade.php`, `packages/theme-blog/resources/views/sections/cta.blade.php`, `packages/theme-blog/resources/views/sections/editorial-statement.blade.php`, `packages/theme-blog/resources/views/sections/essay-index--marginalia.blade.php`, `packages/theme-blog/resources/views/sections/essay-index.blade.php`, `packages/theme-blog/resources/views/sections/features.blade.php`, `packages/theme-blog/resources/views/sections/footer.blade.php`, `and 14 more`.
-- Cache tags: `theme-blog`.
+### Service providers
+
+- `Capell\ThemeBlog\BlogThemeServiceProvider`
+
+### Actions
+
+- `InstallBlogThemeDemoAction`
+
+### Command signatures
+
+- `capell:theme-blog-demo`
+
+### Console command classes
+
+- `DemoCommand`
+
+### Manifest contributions
+
+- `admin-page: Capell\ThemeBlog\Manifest\ThemeManagementPageContribution`
+
+### Health checks
+
+- `Capell\ThemeBlog\Health\ThemeBlogHealthCheck`
+
+### Blade views
+
+- `packages/theme-blog/resources/views/page.blade.php`
+- `packages/theme-blog/resources/views/sections/author-profiles--bibliography.blade.php`
+- `packages/theme-blog/resources/views/sections/author-profiles.blade.php`
+- `packages/theme-blog/resources/views/sections/content-listing.blade.php`
+- `packages/theme-blog/resources/views/sections/contextual-glossary--compact.blade.php`
+- `packages/theme-blog/resources/views/sections/contextual-glossary.blade.php`
+- `packages/theme-blog/resources/views/sections/cta.blade.php`
+- `packages/theme-blog/resources/views/sections/editorial-statement.blade.php`
+- `packages/theme-blog/resources/views/sections/essay-index--marginalia.blade.php`
+- `packages/theme-blog/resources/views/sections/essay-index.blade.php`
+- `packages/theme-blog/resources/views/sections/features.blade.php`
+- `packages/theme-blog/resources/views/sections/footer.blade.php`
+- `packages/theme-blog/resources/views/sections/hero.blade.php`
+- `packages/theme-blog/resources/views/sections/issue-archive.blade.php`
+- `packages/theme-blog/resources/views/sections/issue-contents--numbered.blade.php`
+- `packages/theme-blog/resources/views/sections/issue-contents.blade.php`
+- `packages/theme-blog/resources/views/sections/navigation.blade.php`
+- `packages/theme-blog/resources/views/sections/proof.blade.php`
+- `packages/theme-blog/resources/views/sections/quote-context--medallion-left.blade.php`
+- `packages/theme-blog/resources/views/sections/quote-context.blade.php`
+- `packages/theme-blog/resources/views/sections/scroll-position-menu--left-rail.blade.php`
+- `packages/theme-blog/resources/views/sections/scroll-position-menu.blade.php`
+- `packages/theme-blog/resources/views/sections/serialized-chapters--compact.blade.php`
+- `packages/theme-blog/resources/views/sections/serialized-chapters.blade.php`
+- `packages/theme-blog/resources/views/sections/subscription-panel.blade.php`
+- `packages/theme-blog/resources/views/widget/section.blade.php`
+
+### Cache tags
+
+- `theme-blog`
+
 
 ## Data Model
 
@@ -71,7 +120,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 - Required packages: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`.
 - Admin navigation: declares `admin-page: ThemeManagementPageContribution`; each Filament page or resource controls its own navigation visibility.
 - Admin/editor extensions: none declared.
-- Permissions: none declared in `capell.json`.
+- Permissions: no package permission declarations or Shield gates detected; host access rules still apply.
 - Public routes: none declared.
 - Database changes: no package migrations declared.
 - Config: no package config files.
@@ -96,7 +145,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-blog`.
-2. No package-specific setup command or migrations are declared.
+2. See it working: run `php artisan capell:theme-blog-demo`.
 3. Open `/theme-blog` and confirm the public output renders without admin state.
 
 ## Next Steps
