@@ -130,32 +130,32 @@
                 "caption": "Blog premium theme card"
             },
             {
-                "path": "docs/screenshots/blog-homepage.png",
+                "path": "docs/screenshots/blog-homepage.webp",
                 "alt": "Blog Homepage demo page screenshot",
                 "caption": "Blog Homepage page"
             },
             {
-                "path": "docs/screenshots/blog-directory.png",
+                "path": "docs/screenshots/blog-directory.webp",
                 "alt": "Blog Directory demo page screenshot",
                 "caption": "Blog Directory page"
             },
             {
-                "path": "docs/screenshots/blog-detail.png",
+                "path": "docs/screenshots/blog-detail.webp",
                 "alt": "Blog Detail demo page screenshot",
                 "caption": "Blog Detail page"
             },
             {
-                "path": "docs/screenshots/blog-empty.png",
+                "path": "docs/screenshots/blog-empty.webp",
                 "alt": "Blog Empty State demo page screenshot",
                 "caption": "Blog Empty State page"
             },
             {
-                "path": "docs/screenshots/blog-not-found.png",
+                "path": "docs/screenshots/blog-not-found.webp",
                 "alt": "Blog 404 State demo page screenshot",
                 "caption": "Blog 404 State page"
             },
             {
-                "path": "docs/screenshots/blog-cta.png",
+                "path": "docs/screenshots/blog-cta.webp",
                 "alt": "Blog Conversion CTA demo page screenshot",
                 "caption": "Blog Conversion CTA page"
             }

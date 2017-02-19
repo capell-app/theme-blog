@@ -33,7 +33,7 @@ final class BlogThemeServiceProvider extends ServiceProvider
             name: 'Blog',
             description: 'Print-voice serif typography, generous measure, nothing shouting. For essayists and journals where the words are the design.',
             package: self::$packageName,
-            previewImage: '/vendor/capell/themes/blog.png',
+            previewImage: '/vendor/capell/themes/blog.webp',
             tags: ['Editorial', 'Serif', 'Typography', 'Style', 'Print'],
             bestFit: ['Publications & journals', 'Writers & essayists', 'Design studios', 'Editorial brands', 'Any site wanting a print-grade serif voice'],
             includedSections: ['navigation', 'hero', 'essay-index', 'issue-archive', 'author-profiles', 'subscription-panel', 'editorial-statement', 'serialized-chapters', 'issue-contents', 'quote-context', 'contextual-glossary', 'scroll-position-menu', 'features', 'proof', 'content-listing', 'cta', 'footer'],
@@ -42,7 +42,7 @@ final class BlogThemeServiceProvider extends ServiceProvider
                     key: self::THEME_KEY,
                     name: 'Blog',
                     description: 'Blog visual preset for Capell Theme Studio.',
-                    previewImage: '/vendor/capell/themes/blog.png',
+                    previewImage: '/vendor/capell/themes/blog.webp',
                     values: [
                         'primaryColor' => '#7c2d12',
                         'accentColor' => '#166534',
@@ -68,7 +68,7 @@ final class BlogThemeServiceProvider extends ServiceProvider
                     key: 'midnight',
                     name: 'Midnight Edition',
                     description: 'A warm, inverted counterpart for late-night reading — cream ink on near-black with a warmed ember accent, keeping the serif, dramatic, airy, flat-card identity intact.',
-                    previewImage: '/vendor/capell/themes/blog.png',
+                    previewImage: '/vendor/capell/themes/blog.webp',
                     values: [
                         'primaryColor' => '#e6b17a',
                         'accentColor' => '#c2703d',

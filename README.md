@@ -33,9 +33,9 @@ Evidence: [`src/BlogThemeServiceProvider.php`](src/BlogThemeServiceProvider.php)
 
 Screenshot contract: `docs/screenshots.json`.
 
-![Blog Homepage](docs/screenshots/blog-homepage.png)
+![Blog Homepage](docs/screenshots/blog-homepage.webp)
 
-![Blog Directory](docs/screenshots/blog-directory.png)
+![Blog Directory](docs/screenshots/blog-directory.webp)
 
 Desktop, tablet, and mobile variants remain defined in the screenshot contract; this list groups them by workflow.
 
