@@ -105,8 +105,8 @@ theme's demo content class.
 
 ## 7. Screenshots (`docs/screenshots.json` + `docs/screenshots/`)
 
-- Real renders of the live `/theme-blog*` routes (via
-  `capell-screenshot-runner`), not synthetic fixtures — the retired
+- Real renders of the live `/theme-blog*` routes via the in-repo
+  Testbench/Workbench screenshot harness, not synthetic fixtures — the retired
   `*ScreenshotRenderer`/`routes/screenshot-fixtures.php` pattern from the
   pre-2026-06-28 rollout no longer exists anywhere in the catalogue.
 - Full surface coverage: homepage, directory (`essays`), detail, contact,
