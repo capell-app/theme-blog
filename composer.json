@@ -15,18 +15,18 @@
     },
     "autoload": {
         "psr-4": {
-            "Capell\\ThemeStudio\\Blog\\": "src/"
+            "Capell\\ThemeBlog\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Capell\\ThemeStudio\\Blog\\Tests\\": "tests/"
+            "Capell\\ThemeBlog\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Capell\\ThemeStudio\\Blog\\BlogThemeServiceProvider"
+                "Capell\\ThemeBlog\\BlogThemeServiceProvider"
             ]
         },
         "branch-alias": {

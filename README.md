@@ -16,7 +16,7 @@ Status details:
 - Tier: premium
 - Bundle: themes
 - Composer package: `capell-app/theme-blog`
-- Namespace: `Capell\ThemeStudio\Blog`
+- Namespace: `Capell\ThemeBlog`
 - Theme key: `blog`
 
 ## Why It Matters
@@ -53,12 +53,12 @@ Screenshot contract: `docs/screenshots.json`.
 
 ## Technical Shape
 
-- Service providers: `Capell\ThemeStudio\Blog\BlogThemeServiceProvider`.
+- Service providers: `Capell\ThemeBlog\BlogThemeServiceProvider`.
 - Actions: `InstallBlogThemeDemoAction`.
 - Command signatures: `capell:theme-blog-demo`.
 - Console command classes: `DemoCommand`.
-- Manifest contributions: `admin-page: Capell\ThemeStudio\Blog\Manifest\ThemeManagementPageContribution`.
-- Health checks: `Capell\ThemeStudio\Blog\Health\ThemeBlogHealthCheck`.
+- Manifest contributions: `admin-page: Capell\ThemeBlog\Manifest\ThemeManagementPageContribution`.
+- Health checks: `Capell\ThemeBlog\Health\ThemeBlogHealthCheck`.
 - Blade views: `packages/theme-blog/resources/views/livewire/page/page.blade.php`, `packages/theme-blog/resources/views/page.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles.blade.php`, `packages/theme-blog/resources/views/sections/content-listing.blade.php`, `packages/theme-blog/resources/views/sections/cta.blade.php`, `packages/theme-blog/resources/views/sections/editorial-statement.blade.php`, `packages/theme-blog/resources/views/sections/essay-index.blade.php`, `packages/theme-blog/resources/views/sections/features.blade.php`, `packages/theme-blog/resources/views/sections/hero.blade.php`, `packages/theme-blog/resources/views/sections/issue-archive.blade.php`, `packages/theme-blog/resources/views/sections/proof.blade.php`, `packages/theme-blog/resources/views/sections/subscription-panel.blade.php`.
 - Cache tags: `theme-blog`.
 

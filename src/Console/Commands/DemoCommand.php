@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Blog\Console\Commands;
+namespace Capell\ThemeBlog\Console\Commands;
 
 use Capell\FoundationTheme\Data\ThemeDemoInstallData;
-use Capell\ThemeStudio\Blog\Actions\InstallBlogThemeDemoAction;
+use Capell\ThemeBlog\Actions\InstallBlogThemeDemoAction;
 use Illuminate\Console\Command;
 
 final class DemoCommand extends Command

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Capell\ThemeStudio\Blog\BlogThemeServiceProvider;
-use Capell\ThemeStudio\Blog\Health\ThemeBlogHealthCheck;
+use Capell\ThemeBlog\BlogThemeServiceProvider;
+use Capell\ThemeBlog\Health\ThemeBlogHealthCheck;
 
 it('defines the blog renderer contract', function (): void {
     $definition = BlogThemeServiceProvider::definition();

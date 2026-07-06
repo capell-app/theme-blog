@@ -12,24 +12,28 @@
         "tier": "premium",
         "bundle": "themes"
     },
-    "namespace": "Capell\\ThemeStudio\\Blog",
+    "namespace": "Capell\\ThemeBlog",
     "surfaces": ["frontend"],
     "dependencies": {
-        "requires": ["capell-app/core", "capell-app/theme-foundation", "capell-app/frontend"],
+        "requires": [
+            "capell-app/core",
+            "capell-app/theme-foundation",
+            "capell-app/frontend"
+        ],
         "supports": [],
         "conflicts": []
     },
     "providers": {
         "metadata": [],
         "install": [],
-        "runtime": ["Capell\\ThemeStudio\\Blog\\BlogThemeServiceProvider"],
+        "runtime": ["Capell\\ThemeBlog\\BlogThemeServiceProvider"],
         "admin": [],
         "frontend": []
     },
     "contributes": [
         {
             "type": "admin-page",
-            "class": "Capell\\ThemeStudio\\Blog\\Manifest\\ThemeManagementPageContribution",
+            "class": "Capell\\ThemeBlog\\Manifest\\ThemeManagementPageContribution",
             "pageClass": "Capell\\Marketplace\\Filament\\Pages\\ThemeExtensionPage",
             "pageParameters": {
                 "themeKey": "blog"
@@ -105,7 +109,7 @@
         {
             "key": "theme-blog.package-health",
             "label": "Blog package surfaces, providers, and install health are discoverable by Diagnostics.",
-            "class": "Capell\\ThemeStudio\\Blog\\Health\\ThemeBlogHealthCheck",
+            "class": "Capell\\ThemeBlog\\Health\\ThemeBlogHealthCheck",
             "severity": "critical",
             "surface": "frontend"
         }

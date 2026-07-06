@@ -15,7 +15,7 @@ Start at the [package README](../README.md) when deciding whether to install thi
 
 | Need                   | Start here                                         |
 | ---------------------- | -------------------------------------------------- |
-| Theme service provider | `Capell\ThemeStudio\Blog\BlogThemeServiceProvider` |
+| Theme service provider | `Capell\ThemeBlog\BlogThemeServiceProvider`        |
 | Demo content install   | `capell:theme-blog-demo`                           |
 | Theme management entry | `src/Manifest/ThemeManagementPageContribution.php` |
 | Health diagnostics     | `src/Health`                                       |

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Blog\Manifest;
+namespace Capell\ThemeBlog\Manifest;
 
 use Capell\Core\Contracts\Extensions\ExtensionContribution;
 

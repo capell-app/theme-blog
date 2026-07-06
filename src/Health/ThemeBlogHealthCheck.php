@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Capell\ThemeStudio\Blog\Health;
+namespace Capell\ThemeBlog\Health;
 
 use Capell\Core\Contracts\Extensions\ChecksExtensionHealth;
 use Capell\Core\Data\Diagnostics\DoctorCheckResultData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
-use Capell\ThemeStudio\Blog\BlogThemeServiceProvider;
+use Capell\ThemeBlog\BlogThemeServiceProvider;
 use Illuminate\Support\Collection;
 
 final class ThemeBlogHealthCheck implements ChecksExtensionHealth

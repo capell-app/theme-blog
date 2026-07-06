@@ -26,11 +26,11 @@ per-family widget/section specs) when building or leveling up a theme.
 
 ## 2. Composer package (`composer.json`)
 
-- PSR-4 root: `Capell\ThemeStudio\Blog\` → `src/` (every _child_ theme
-  uses this `Capell\ThemeStudio\<Studio>\` convention — only
+- PSR-4 root: `Capell\ThemeBlog\` → `src/` (every _child_ theme
+  uses this `Capell\Theme<Studio>\` convention — only
   `theme-foundation` itself keeps the older `Capell\FoundationTheme\` root,
   since it predates the convention).
-- `autoload-dev`: `Capell\ThemeStudio\Blog\Tests\` → `tests/`.
+- `autoload-dev`: `Capell\ThemeBlog\Tests\` → `tests/`.
 - Register the package in the monorepo workflow per `CLAUDE.md`: root
   Composer autoload/autoload-dev, `composer.local.json` overlay mapping,
   root package index/docs, `docs/themes.json` catalogue entry, and
@@ -128,7 +128,7 @@ theme's demo content class.
   Wave 1.1/1.2).
 - `tests/Arch/ThemeDemoCompletenessContractTest.php` (fleet-wide, at the
   repo root) auto-discovers `BlogDemoContent` by the
-  `Capell\ThemeStudio\<Studio>\Support\Demo\<Studio>DemoContent` naming
+  `Capell\Theme<Studio>\Support\Demo\<Studio>DemoContent` naming
   convention and runs the full contract described in §5 — no
   blog-specific test file is needed for that coverage.
 - `packages/theme-foundation/tests/Unit/ThemeCatalogueTest.php` +
