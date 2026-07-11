@@ -4,24 +4,22 @@ declare(strict_types=1);
 
 namespace Capell\ThemeBlog;
 
-use Capell\Core\Data\VendorAssetData;
+use Capell\Core\Data\RenderableDefinitionData;
 use Capell\Core\Enums\FrontendRuntime;
-use Capell\Core\Enums\VendorAssetEnum;
-use Capell\Core\Facades\CapellCore;
-use Capell\Core\ThemeStudio\Contracts\SectionRenderer;
+use Capell\Core\Support\Renderables\RenderableRegistry;
 use Capell\Core\ThemeStudio\Data\ThemeDefinitionData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
-use Capell\Core\ThemeStudio\Rendering\ViewSectionRenderer;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
-use Capell\FoundationTheme\Rendering\ChromeSplitBladeThemeRenderer;
-use Capell\FoundationTheme\Rendering\VariantViewSectionRenderer;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
+use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
 use Capell\ThemeBlog\Console\Commands\DemoCommand;
 use Illuminate\Support\ServiceProvider;
 use Override;
 
 final class BlogThemeServiceProvider extends ServiceProvider
 {
+    use RegistersLayoutNativeThemeDefaults;
+
     public const string THEME_KEY = 'blog';
 
     public static string $packageName = 'capell-app/theme-blog';
@@ -116,103 +114,44 @@ final class BlogThemeServiceProvider extends ServiceProvider
             $this->commands([DemoCommand::class]);
         }
 
-        if (! CapellCore::isPackageInstalled(self::$packageName)) {
-            return;
-        }
-
-        $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'capell-theme-blog');
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'capell-theme-blog');
-        $this->registerVendorCssAssets();
-
-        $sectionRenderers = $this->sectionRenderers();
-
-        $registry->register(
+        $this->bootLayoutNativeThemeDefaults(
+            registry: $registry,
+            packageName: self::$packageName,
+            translationNamespace: 'capell-theme-blog',
+            translationsPath: __DIR__ . '/../resources/lang',
+            viewNamespace: 'capell-theme-blog',
+            viewsPath: __DIR__ . '/../resources/views',
+            cssSource: 'resources/css/theme-blog.css',
+            cssCondition: 'theme-css:blog',
             definition: self::definition(),
-            themeRenderer: new ChromeSplitBladeThemeRenderer(
-                themeKey: self::THEME_KEY,
-                layoutView: 'capell-theme-blog::page',
-                sectionRenderers: $sectionRenderers,
-            ),
-            sectionRenderers: array_values($sectionRenderers),
+            registerThemeRenderables: function (): void {
+                $this->registerThemeRenderables();
+            },
         );
     }
 
-    private function registerVendorCssAssets(): void
-    {
-        CapellCore::registerVendorAsset(new VendorAssetData(
-            type: VendorAssetEnum::TailwindImport,
-            value: 'resources/css/theme-blog.css',
-            packageName: self::$packageName,
-            condition: 'theme-css:blog',
-        ));
-        CapellCore::registerVendorAsset(VendorAssetData::tailwindSource('resources/views/**/*.blade.php', self::$packageName));
-    }
-
     /**
-     * @return array<string, SectionRenderer>
+     * Register only Blog-owned component keys so another theme's output
+     * cannot be changed by this provider's boot order.
      */
-    private function sectionRenderers(): array
+    private function registerThemeRenderables(): void
     {
-        return [
-            'navigation' => new ViewSectionRenderer(self::THEME_KEY, 'navigation', 'capell-theme-foundation::theme.chrome.navigation', failLoudly: true),
-            'hero' => new ViewSectionRenderer(self::THEME_KEY, 'hero', 'capell-theme-blog::sections.hero', failLoudly: true),
-            'essay-index' => new VariantViewSectionRenderer(
-                themeKey: self::THEME_KEY,
-                sectionKey: 'essay-index',
-                baseView: 'capell-theme-blog::sections.essay-index',
-                variantViews: ['marginalia' => 'capell-theme-blog::sections.essay-index--marginalia'],
-                failLoudly: true,
-            ),
-            'issue-archive' => new ViewSectionRenderer(self::THEME_KEY, 'issue-archive', 'capell-theme-blog::sections.issue-archive', failLoudly: true),
-            'author-profiles' => new VariantViewSectionRenderer(
-                themeKey: self::THEME_KEY,
-                sectionKey: 'author-profiles',
-                baseView: 'capell-theme-blog::sections.author-profiles',
-                variantViews: ['bibliography' => 'capell-theme-blog::sections.author-profiles--bibliography'],
-                failLoudly: true,
-            ),
-            'subscription-panel' => new ViewSectionRenderer(self::THEME_KEY, 'subscription-panel', 'capell-theme-blog::sections.subscription-panel', failLoudly: true),
-            'editorial-statement' => new ViewSectionRenderer(self::THEME_KEY, 'editorial-statement', 'capell-theme-blog::sections.editorial-statement', failLoudly: true),
-            'serialized-chapters' => new VariantViewSectionRenderer(
-                themeKey: self::THEME_KEY,
-                sectionKey: 'serialized-chapters',
-                baseView: 'capell-theme-blog::sections.serialized-chapters',
-                variantViews: ['compact' => 'capell-theme-blog::sections.serialized-chapters--compact'],
-                failLoudly: true,
-            ),
-            'issue-contents' => new VariantViewSectionRenderer(
-                themeKey: self::THEME_KEY,
-                sectionKey: 'issue-contents',
-                baseView: 'capell-theme-blog::sections.issue-contents',
-                variantViews: ['numbered' => 'capell-theme-blog::sections.issue-contents--numbered'],
-                failLoudly: true,
-            ),
-            'quote-context' => new VariantViewSectionRenderer(
-                themeKey: self::THEME_KEY,
-                sectionKey: 'quote-context',
-                baseView: 'capell-theme-blog::sections.quote-context',
-                variantViews: ['medallion-left' => 'capell-theme-blog::sections.quote-context--medallion-left'],
-                failLoudly: true,
-            ),
-            'contextual-glossary' => new VariantViewSectionRenderer(
-                themeKey: self::THEME_KEY,
-                sectionKey: 'contextual-glossary',
-                baseView: 'capell-theme-blog::sections.contextual-glossary',
-                variantViews: ['compact' => 'capell-theme-blog::sections.contextual-glossary--compact'],
-                failLoudly: true,
-            ),
-            'scroll-position-menu' => new VariantViewSectionRenderer(
-                themeKey: self::THEME_KEY,
-                sectionKey: 'scroll-position-menu',
-                baseView: 'capell-theme-blog::sections.scroll-position-menu',
-                variantViews: ['left-rail' => 'capell-theme-blog::sections.scroll-position-menu--left-rail'],
-                failLoudly: true,
-            ),
-            'features' => new ViewSectionRenderer(self::THEME_KEY, 'features', 'capell-theme-blog::sections.features', failLoudly: true),
-            'proof' => new ViewSectionRenderer(self::THEME_KEY, 'proof', 'capell-theme-blog::sections.proof', failLoudly: true),
-            'content-listing' => new ViewSectionRenderer(self::THEME_KEY, 'content-listing', 'capell-theme-blog::sections.content-listing', failLoudly: true),
-            'cta' => new ViewSectionRenderer(self::THEME_KEY, 'cta', 'capell-theme-blog::sections.cta', failLoudly: true),
-            'footer' => new ViewSectionRenderer(self::THEME_KEY, 'footer', 'capell-theme-foundation::theme.chrome.footer', failLoudly: true),
+        $views = [
+            'navigation', 'hero', 'essay-index', 'issue-archive',
+            'author-profiles', 'subscription-panel', 'editorial-statement', 'serialized-chapters',
+            'issue-contents', 'quote-context', 'contextual-glossary', 'scroll-position-menu',
+            'features', 'proof', 'content-listing', 'cta',
+            'footer',
         ];
+
+        $registry = resolve(RenderableRegistry::class);
+
+        foreach ($views as $section) {
+            $registry->register(new RenderableDefinitionData(
+                key: "capell.widget.blog.{$section}",
+                type: 'layout-widget',
+                blade: 'capell-theme-blog::widget.section',
+            ));
+        }
     }
 }
