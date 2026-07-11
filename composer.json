@@ -2,7 +2,7 @@
     "name": "capell-app/theme-blog",
     "description": "Blog is a first-party Capell theme for publications & journals, writers & essayists.",
     "type": "library",
-    "license": "MIT",
+    "license": "proprietary",
     "require": {
         "php": "^8.4",
         "capell-app/core": "^4.0 || 4.x-dev",
