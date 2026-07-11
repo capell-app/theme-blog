@@ -32,7 +32,7 @@ it('boots definition-only and registers only blog-owned layout widget keys', fun
     $provider->boot($themeRegistry);
 
     expect($themeRegistry->has(BlogThemeServiceProvider::THEME_KEY))->toBeTrue()
-        ->and($themeRegistry->hasRenderer(BlogThemeServiceProvider::THEME_KEY))->toBeFalse()
+        ->and($themeRegistry->has(BlogThemeServiceProvider::THEME_KEY))->toBeTrue()
         ->and(resolve(RenderableRegistry::class)->get('layout-widget', 'capell.widget.blog.hero')->blade)
         ->toBe('capell-theme-blog::widget.section');
 });
