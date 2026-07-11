@@ -163,21 +163,6 @@
                 "path": "docs/screenshots/blog-cta.png",
                 "alt": "Blog Conversion CTA demo page screenshot",
                 "caption": "Blog Conversion CTA page"
-            },
-            {
-                "path": "docs/screenshots/blog-essays.png",
-                "alt": "Blog Essays demo page screenshot",
-                "caption": "Blog Essays page"
-            },
-            {
-                "path": "docs/screenshots/blog-archive.png",
-                "alt": "Blog Archive demo page screenshot",
-                "caption": "Blog Archive page"
-            },
-            {
-                "path": "docs/screenshots/blog-about.png",
-                "alt": "Blog About the Publication demo page screenshot",
-                "caption": "Blog About the Publication page"
             }
         ],
         "categories": ["frontend", "themes"]
