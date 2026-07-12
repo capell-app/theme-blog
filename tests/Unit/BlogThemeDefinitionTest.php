@@ -16,5 +16,5 @@ it('defines the blog renderer contract', function (): void {
         ->and($definition->presets[0]->key)->toBe('blog')
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->extends)->toBe('default')
-        ->and(ThemeBlogHealthCheck::compatibleCapellApiVersion())->toBe('^0.0');
+        ->and(ThemeBlogHealthCheck::compatibleCapellApiVersion())->toBe('^4.0');
 });
