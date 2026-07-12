@@ -1,0 +1,172 @@
+{
+    "manifest-version": 3,
+    "name": "capell-app/theme-blog",
+    "slug": "theme-blog",
+    "displayName": "Theme Blog",
+    "kind": "theme",
+    "capellApiVersion": "^0.0.1",
+    "version": "0.0.x-dev",
+    "description": "Print-voice serif typography, generous measure, nothing shouting. For essayists and journals where the words are the design.",
+    "product": {
+        "group": "Capell Themes",
+        "tier": "premium",
+        "bundle": "themes"
+    },
+    "namespace": "Capell\\ThemeBlog",
+    "surfaces": ["frontend"],
+    "dependencies": {
+        "requires": [
+            "capell-app/core",
+            "capell-app/theme-foundation",
+            "capell-app/frontend"
+        ],
+        "supports": [],
+        "conflicts": []
+    },
+    "providers": {
+        "metadata": [],
+        "install": [],
+        "runtime": ["Capell\\ThemeBlog\\BlogThemeServiceProvider"],
+        "admin": [],
+        "frontend": []
+    },
+    "contributes": [
+        {
+            "type": "admin-page",
+            "class": "Capell\\ThemeBlog\\Manifest\\ThemeManagementPageContribution",
+            "pageClass": "Capell\\Marketplace\\Filament\\Pages\\ThemeExtensionPage",
+            "pageParameters": {
+                "themeKey": "blog"
+            },
+            "labelKey": "capell-marketplace::marketplace.theme_extension.management_entry_label"
+        }
+    ],
+    "database": {
+        "migrations": false,
+        "settings": false,
+        "requiredTables": []
+    },
+    "commands": {
+        "install": null,
+        "setup": null,
+        "demo": "capell:theme-blog-demo",
+        "demoParams": ["url", "languages", "sites"],
+        "doctor": null
+    },
+    "settings": [],
+    "permissions": [],
+    "capabilities": ["theme-blog", "theme-blog-frontend"],
+    "security": {
+        "riskTier": "low",
+        "publicSurface": {
+            "routeNames": [],
+            "auth": "none",
+            "csrfExemptRoutes": [],
+            "signedRoutes": [],
+            "tokenizedRoutes": [],
+            "webhookRoutes": [],
+            "throttledRoutes": []
+        },
+        "sensitiveData": {
+            "encryptedFields": [],
+            "hashedTokenFields": [],
+            "redactedOutputClasses": [],
+            "plaintextJustifications": []
+        },
+        "publicOutput": {
+            "cacheSafe": true,
+            "forbidAuthoringSurface": true,
+            "forbidSecrets": true,
+            "forbidPublicBladeQueries": true
+        },
+        "externalHttpClients": {
+            "requiresTimeouts": false,
+            "requiresSecretRedaction": false,
+            "clients": []
+        },
+        "adminSurface": {
+            "authorization": "none",
+            "permissions": []
+        }
+    },
+    "performance": {
+        "criticalCss": {
+            "required": true,
+            "parityViewports": ["mobile", "tablet", "desktop"]
+        },
+        "frontendRenderBudgetMs": 20,
+        "adminQueryBudget": 0,
+        "cacheTags": ["theme-blog"],
+        "cacheSafety": {
+            "cacheable": false,
+            "variesBy": ["site", "locale"],
+            "sensitiveOutput": false,
+            "invalidationSources": [],
+            "queueInvalidation": false
+        }
+    },
+    "healthChecks": [
+        {
+            "key": "theme-blog.package-health",
+            "label": "Blog package surfaces, providers, and install health are discoverable by Diagnostics.",
+            "class": "Capell\\ThemeBlog\\Health\\ThemeBlogHealthCheck",
+            "severity": "critical",
+            "surface": "frontend"
+        }
+    ],
+    "commercial": {
+        "proposedLicense": "paid",
+        "requestedCertification": "first-party",
+        "supportPolicy": "priority",
+        "privateDocsRequested": true
+    },
+    "marketplace": {
+        "summary": "Print-voice serif typography, generous measure, nothing shouting — for essayists and journals where the words are the design.",
+        "description": "Blog provides a distinct theme definition, demo command, marketplace metadata, and public-safe Blade views for essayists, journals, and newsletter-to-site writers who want a reading experience people finish.",
+        "screenshots": [
+            {
+                "path": "docs/assets/marketplace/extension-card.jpg",
+                "alt": "Blog marketplace card preview",
+                "caption": "Blog premium theme card"
+            },
+            {
+                "path": "docs/screenshots/blog-homepage.png",
+                "alt": "Blog Homepage demo page screenshot",
+                "caption": "Blog Homepage page"
+            },
+            {
+                "path": "docs/screenshots/blog-directory.png",
+                "alt": "Blog Directory demo page screenshot",
+                "caption": "Blog Directory page"
+            },
+            {
+                "path": "docs/screenshots/blog-detail.png",
+                "alt": "Blog Detail demo page screenshot",
+                "caption": "Blog Detail page"
+            },
+            {
+                "path": "docs/screenshots/blog-contact.png",
+                "alt": "Blog Contact demo page screenshot",
+                "caption": "Blog Contact page"
+            },
+            {
+                "path": "docs/screenshots/blog-empty.png",
+                "alt": "Blog Empty State demo page screenshot",
+                "caption": "Blog Empty State page"
+            },
+            {
+                "path": "docs/screenshots/blog-not-found.png",
+                "alt": "Blog 404 State demo page screenshot",
+                "caption": "Blog 404 State page"
+            },
+            {
+                "path": "docs/screenshots/blog-cta.png",
+                "alt": "Blog Conversion CTA demo page screenshot",
+                "caption": "Blog Conversion CTA page"
+            }
+        ],
+        "categories": ["frontend", "themes"]
+    },
+    "extends": "default",
+    "themeKey": "blog"
+}
