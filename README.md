@@ -2,7 +2,7 @@
 
 <!-- prettier-ignore-start -->
 
-## What This Extension Adds
+## What This Plugin Adds
 
 Theme Blog is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-blog` and extends these surfaces: frontend.
 
@@ -29,25 +29,29 @@ Status details:
 
 Screenshot contract: `docs/screenshots.json`.
 
-- Blog Homepage (frontend, optional).
+![Blog Homepage](docs/screenshots/blog-homepage.png)
+
+![Blog Directory](docs/screenshots/blog-directory.png)
+
+- Blog Homepage (frontend, required).
 - Blog Homepage - Tablet (frontend, optional).
 - Blog Homepage - Mobile (frontend, optional).
-- Blog Directory (frontend, optional).
+- Blog Directory (frontend, required).
 - Blog Directory - Tablet (frontend, optional).
 - Blog Directory - Mobile (frontend, optional).
-- Blog Detail Article (frontend, optional).
+- Blog Detail Article (frontend, required).
 - Blog Detail Article - Tablet (frontend, optional).
 - Blog Detail Article - Mobile (frontend, optional).
-- Blog Contact (frontend, optional).
+- Blog Contact (frontend, required).
 - Blog Contact - Tablet (frontend, optional).
 - Blog Contact - Mobile (frontend, optional).
-- Blog Empty State (frontend, optional).
+- Blog Empty State (frontend, required).
 - Blog Empty State - Tablet (frontend, optional).
 - Blog Empty State - Mobile (frontend, optional).
-- Blog Page Not Found (frontend, optional).
+- Blog Page Not Found (frontend, required).
 - Blog Page Not Found - Tablet (frontend, optional).
 - Blog Page Not Found - Mobile (frontend, optional).
-- Blog Call To Action (frontend, optional).
+- Blog Call To Action (frontend, required).
 - Blog Call To Action - Tablet (frontend, optional).
 - Blog Call To Action - Mobile (frontend, optional).
 
@@ -59,7 +63,7 @@ Screenshot contract: `docs/screenshots.json`.
 - Console command classes: `DemoCommand`.
 - Manifest contributions: `admin-page: Capell\ThemeBlog\Manifest\ThemeManagementPageContribution`.
 - Health checks: `Capell\ThemeBlog\Health\ThemeBlogHealthCheck`.
-- Blade views: `packages/theme-blog/resources/views/page.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles.blade.php`, `packages/theme-blog/resources/views/sections/content-listing.blade.php`, `packages/theme-blog/resources/views/sections/cta.blade.php`, `packages/theme-blog/resources/views/sections/editorial-statement.blade.php`, `packages/theme-blog/resources/views/sections/essay-index.blade.php`, `packages/theme-blog/resources/views/sections/features.blade.php`, `packages/theme-blog/resources/views/sections/hero.blade.php`, `packages/theme-blog/resources/views/sections/issue-archive.blade.php`, `packages/theme-blog/resources/views/sections/proof.blade.php`, `packages/theme-blog/resources/views/sections/subscription-panel.blade.php`.
+- Blade views: `packages/theme-blog/resources/views/page.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles--bibliography.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles.blade.php`, `packages/theme-blog/resources/views/sections/content-listing.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary--compact.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary.blade.php`, `packages/theme-blog/resources/views/sections/cta.blade.php`, `packages/theme-blog/resources/views/sections/editorial-statement.blade.php`, `packages/theme-blog/resources/views/sections/essay-index--marginalia.blade.php`, `packages/theme-blog/resources/views/sections/essay-index.blade.php`, `packages/theme-blog/resources/views/sections/features.blade.php`, `packages/theme-blog/resources/views/sections/hero.blade.php`, `and 12 more`.
 - Cache tags: `theme-blog`.
 
 ## Data Model
@@ -105,6 +109,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
+- Related packages: [Theme Foundation](../theme-foundation/README.md).
 - Focused tests: `vendor/bin/pest packages/theme-blog/tests --configuration=phpunit.xml`.
 
 <!-- prettier-ignore-end -->
