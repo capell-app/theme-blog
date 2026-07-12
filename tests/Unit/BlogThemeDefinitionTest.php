@@ -18,9 +18,18 @@ it('defines the blog layout-native contract', function (): void {
         ->and($definition->includedSections)->toContain('navigation', 'hero', 'features', 'proof', 'content-listing', 'cta', 'footer')
         ->and($definition->presets)->toHaveCount(2)
         ->and($definition->presets[0]->key)->toBe('blog')
+        ->and($definition->presets[0]->values['headingFont'])->toBe('playfair')
+        ->and($definition->presets[0]->values['bodyFont'])->toBe('playfair')
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->extends)->toBe('default')
         ->and(ThemeBlogHealthCheck::compatibleCapellApiVersion())->toBe('^0.0');
+});
+
+it('checks every live layout-native view without requiring inherited chrome', function (): void {
+    $result = (new ThemeBlogHealthCheck)->requiredViewsCheck();
+
+    expect($result->passed)->toBeTrue()
+        ->and($result->message)->toBe('All required theme Blade views are present.');
 });
 
 it('boots definition-only and registers only blog-owned layout widget keys', function (): void {
