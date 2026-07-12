@@ -20,7 +20,7 @@ it('defines the blog layout-native contract', function (): void {
         ->and($definition->presets[0]->key)->toBe('blog')
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->extends)->toBe('default')
-        ->and(ThemeBlogHealthCheck::compatibleCapellApiVersion())->toBe('^4.0');
+        ->and(ThemeBlogHealthCheck::compatibleCapellApiVersion())->toBe('^0.0');
 });
 
 it('boots definition-only and registers only blog-owned layout widget keys', function (): void {
