@@ -187,7 +187,7 @@
             "target": "/theme-blog-contact",
             "url": "/theme-blog-contact",
             "screenshotPath": "packages/theme-blog/docs/screenshots/blog-contact.png",
-            "required": true,
+            "required": false,
             "user": false,
             "notes": "Blog Contact seeded demo surface",
             "useCase": "A buyer reviews the Blog contact surface before selecting theme-blog.",
