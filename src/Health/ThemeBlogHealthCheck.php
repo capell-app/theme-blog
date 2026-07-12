@@ -14,24 +14,29 @@ final class ThemeBlogHealthCheck implements ChecksExtensionHealth
 {
     /** @var list<string> */
     private const array REQUIRED_VIEW_FILES = [
-        'resources/views/page.blade.php',
-        'resources/views/sections/navigation.blade.php',
+        'resources/views/widget/section.blade.php',
         'resources/views/sections/hero.blade.php',
         'resources/views/sections/essay-index.blade.php',
+        'resources/views/sections/essay-index--marginalia.blade.php',
         'resources/views/sections/issue-archive.blade.php',
         'resources/views/sections/author-profiles.blade.php',
+        'resources/views/sections/author-profiles--bibliography.blade.php',
         'resources/views/sections/subscription-panel.blade.php',
         'resources/views/sections/editorial-statement.blade.php',
         'resources/views/sections/serialized-chapters.blade.php',
+        'resources/views/sections/serialized-chapters--compact.blade.php',
         'resources/views/sections/issue-contents.blade.php',
+        'resources/views/sections/issue-contents--numbered.blade.php',
         'resources/views/sections/quote-context.blade.php',
+        'resources/views/sections/quote-context--medallion-left.blade.php',
         'resources/views/sections/contextual-glossary.blade.php',
+        'resources/views/sections/contextual-glossary--compact.blade.php',
         'resources/views/sections/scroll-position-menu.blade.php',
+        'resources/views/sections/scroll-position-menu--left-rail.blade.php',
         'resources/views/sections/features.blade.php',
         'resources/views/sections/proof.blade.php',
         'resources/views/sections/content-listing.blade.php',
         'resources/views/sections/cta.blade.php',
-        'resources/views/sections/footer.blade.php',
     ];
 
     public static function compatibleCapellApiVersion(): string
