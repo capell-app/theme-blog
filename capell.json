@@ -4,8 +4,8 @@
     "slug": "theme-blog",
     "displayName": "Theme Blog",
     "kind": "theme",
-    "capellApiVersion": "^4.0",
-    "version": "1.x-dev",
+    "capellApiVersion": "^0.0",
+    "version": "0.0.x-dev",
     "description": "Print-voice serif typography, generous measure, nothing shouting. For essayists and journals where the words are the design.",
     "product": {
         "group": "Capell Themes",
