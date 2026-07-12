@@ -18,5 +18,6 @@ it('keeps the @php block count within the frozen baseline and static calls white
     // contextual-glossary + its compact variant, scroll-position-menu + its
     // left-rail variant) each carry the same defaulting/prep @php blocks as
     // every existing blog section.
-    $this->assertPhpBlockPolicy(__DIR__ . '/../../resources/views', 37);
+    // Includes the audited layout-native widget adapter boundary.
+    $this->assertPhpBlockPolicy(__DIR__ . '/../../resources/views', 38);
 });
