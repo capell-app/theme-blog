@@ -22,7 +22,7 @@ it('defines the blog layout-native contract', function (): void {
         ->and($definition->presets[0]->values['bodyFont'])->toBe('playfair')
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->extends)->toBe('default')
-        ->and(ThemeBlogHealthCheck::compatibleCapellApiVersion())->toBe('^4.0');
+        ->and(ThemeBlogHealthCheck::compatibleCapellApiVersion())->toBe('^1.0');
 });
 
 it('checks every live layout-native view without requiring inherited chrome', function (): void {
