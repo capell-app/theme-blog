@@ -49,9 +49,6 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
         return array_map($this->toLayoutNativeDefinition(...), $definitions);
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
     private function toLayoutNativeDefinition(ThemeDemoPageDefinition $definition): ThemeDemoPageDefinition
     {
         $sections = $definition->sections();
@@ -100,6 +97,9 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
         );
     }
 
+    /**
+     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
+     */
     private function homepage(string $themeKey, array $media): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(

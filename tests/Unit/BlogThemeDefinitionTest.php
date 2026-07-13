@@ -52,13 +52,13 @@ it('seeds page-content first and package-owned widgets into every demo layout', 
     expect($definitions)->not->toBeEmpty();
 
     foreach ($definitions as $definition) {
-        expect($definition->containers['main']['widgets'][0])->toBe([
+        expect($definition->mainContainerWidgets()[0])->toBe([
             'widget_key' => 'page-content',
             'occurrence' => 1,
         ]);
 
-        foreach (array_slice($definition->widgets, 1) as $widget) {
-            expect($widget['args'][2])->toStartWith('capell.widget.blog.');
+        foreach ($definition->bespokeWidgetComponentKeys() as $componentKey) {
+            expect($componentKey)->toStartWith('capell.widget.blog.');
         }
     }
 });
