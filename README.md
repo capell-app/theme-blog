@@ -29,10 +29,6 @@ Status details:
 
 Screenshot contract: `docs/screenshots.json`.
 
-![Blog Homepage](docs/screenshots/blog-homepage.png)
-
-![Blog Directory](docs/screenshots/blog-directory.png)
-
 - Blog Homepage (frontend, required).
 - Blog Homepage - Tablet (frontend, optional).
 - Blog Homepage - Mobile (frontend, optional).
@@ -63,7 +59,7 @@ Screenshot contract: `docs/screenshots.json`.
 - Console command classes: `DemoCommand`.
 - Manifest contributions: `admin-page: Capell\ThemeBlog\Manifest\ThemeManagementPageContribution`.
 - Health checks: `Capell\ThemeBlog\Health\ThemeBlogHealthCheck`.
-- Blade views: `packages/theme-blog/resources/views/page.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles--bibliography.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles.blade.php`, `packages/theme-blog/resources/views/sections/content-listing.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary--compact.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary.blade.php`, `packages/theme-blog/resources/views/sections/cta.blade.php`, `packages/theme-blog/resources/views/sections/editorial-statement.blade.php`, `packages/theme-blog/resources/views/sections/essay-index--marginalia.blade.php`, `packages/theme-blog/resources/views/sections/essay-index.blade.php`, `packages/theme-blog/resources/views/sections/features.blade.php`, `packages/theme-blog/resources/views/sections/hero.blade.php`, `and 12 more`.
+- Blade views: `packages/theme-blog/resources/views/page.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles--bibliography.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles.blade.php`, `packages/theme-blog/resources/views/sections/content-listing.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary--compact.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary.blade.php`, `packages/theme-blog/resources/views/sections/cta.blade.php`, `packages/theme-blog/resources/views/sections/editorial-statement.blade.php`, `packages/theme-blog/resources/views/sections/essay-index--marginalia.blade.php`, `packages/theme-blog/resources/views/sections/essay-index.blade.php`, `packages/theme-blog/resources/views/sections/features.blade.php`, `packages/theme-blog/resources/views/sections/hero.blade.php`, `and 11 more`.
 - Cache tags: `theme-blog`.
 
 ## Data Model
