@@ -13,9 +13,7 @@
         "bundle": "themes"
     },
     "namespace": "Capell\\ThemeBlog",
-    "surfaces": [
-        "frontend"
-    ],
+    "surfaces": ["frontend"],
     "dependencies": {
         "requires": [
             "capell-app/core",
@@ -28,9 +26,7 @@
     "providers": {
         "metadata": [],
         "install": [],
-        "runtime": [
-            "Capell\\ThemeBlog\\BlogThemeServiceProvider"
-        ],
+        "runtime": ["Capell\\ThemeBlog\\BlogThemeServiceProvider"],
         "admin": [],
         "frontend": []
     },
@@ -54,19 +50,12 @@
         "install": null,
         "setup": null,
         "demo": "capell:theme-blog-demo",
-        "demoParams": [
-            "url",
-            "languages",
-            "sites"
-        ],
+        "demoParams": ["url", "languages", "sites"],
         "doctor": null
     },
     "settings": [],
     "permissions": [],
-    "capabilities": [
-        "theme-blog",
-        "theme-blog-frontend"
-    ],
+    "capabilities": ["theme-blog", "theme-blog-frontend"],
     "security": {
         "riskTier": "low",
         "publicSurface": {
@@ -103,23 +92,14 @@
     "performance": {
         "criticalCss": {
             "required": true,
-            "parityViewports": [
-                "mobile",
-                "tablet",
-                "desktop"
-            ]
+            "parityViewports": ["mobile", "tablet", "desktop"]
         },
         "frontendRenderBudgetMs": 20,
         "adminQueryBudget": 0,
-        "cacheTags": [
-            "theme-blog"
-        ],
+        "cacheTags": ["theme-blog"],
         "cacheSafety": {
             "cacheable": false,
-            "variesBy": [
-                "site",
-                "locale"
-            ],
+            "variesBy": ["site", "locale"],
             "sensitiveOutput": false,
             "invalidationSources": [],
             "queueInvalidation": false
@@ -180,10 +160,7 @@
                 "caption": "Blog Conversion CTA page"
             }
         ],
-        "categories": [
-            "frontend",
-            "themes"
-        ]
+        "categories": ["frontend", "themes"]
     },
     "extends": "default",
     "themeKey": "blog"
