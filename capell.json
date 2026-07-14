@@ -20,7 +20,7 @@
             "capell-app/theme-foundation",
             "capell-app/frontend"
         ],
-        "supports": [],
+        "supports": ["capell-app/newsletter"],
         "conflicts": []
     },
     "providers": {

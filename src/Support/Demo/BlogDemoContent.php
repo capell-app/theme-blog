@@ -148,8 +148,8 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
                         summary: 'Four issues a year, in print and online, with the full archive.',
                     ),
                     $this->proofSection(
-                        heading: 'Read by people who read closely',
-                        summary: 'A few numbers from a decade of quarterly publishing.',
+                        heading: 'Why readers stay with the Review',
+                        summary: 'A slower publishing rhythm, a durable archive, and editorial choices that respect a reader\'s attention.',
                     ),
                     $this->ctaSection(
                         heading: 'Start reading the current issue',
@@ -262,7 +262,7 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
                     ),
                     $this->proofSection(
                         heading: 'Why readers stay with the Review',
-                        summary: 'What a decade of close readers tells us.',
+                        summary: 'The editorial choices that make a long-form publication worth returning to.',
                     ),
                     $this->ctaSection(
                         heading: 'Keep reading the Review',
@@ -456,7 +456,7 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
                     ),
                     $this->proofSection(
                         heading: 'Why readers subscribe',
-                        summary: 'A decade of quarterly publishing, by the numbers.',
+                        summary: 'A considered print edition, a durable online archive, and no disposable feed.',
                     ),
                     $this->ctaSection(
                         heading: 'Subscribe today',
@@ -681,9 +681,9 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
             'heading' => $heading,
             'summary' => $summary,
             'items' => [
-                ['title' => '41 issues', 'summary' => 'A decade of quarterly publishing, every issue still in print and online.'],
-                ['title' => '18,000 readers', 'summary' => 'Subscribers in thirty countries who read to the end.'],
-                ['title' => '93% renew', 'summary' => 'Nearly everyone who subscribes for a year stays for another.'],
+                ['title' => 'Quarterly on purpose', 'summary' => 'Each issue gets the editing time it needs before it reaches print or the archive.'],
+                ['title' => 'Every issue remains available', 'summary' => 'Readers can return by author, subject, or season without chasing a disappearing feed.'],
+                ['title' => 'One calm reading experience', 'summary' => 'Print and online editions share the same complete essays, credits, and issue structure.'],
             ],
         ];
     }

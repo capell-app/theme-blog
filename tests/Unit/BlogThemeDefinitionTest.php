@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\Support\Renderables\RenderableRegistry;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
+use Capell\FoundationTheme\Support\Demo\ThemeDemoPageDefinition;
 use Capell\ThemeBlog\BlogThemeServiceProvider;
 use Capell\ThemeBlog\Health\ThemeBlogHealthCheck;
 use Capell\ThemeBlog\Support\Demo\BlogDemoContent;
@@ -61,4 +62,16 @@ it('seeds page-content first and package-owned widgets into every demo layout', 
             expect($componentKey)->toStartWith('capell.widget.blog.');
         }
     }
+});
+
+it('keeps demo proof free of invented publication metrics', function (): void {
+    $visibleDemoContent = collect((new BlogDemoContent)->definitions('blog', 'Blog', 'https://example.test'))
+        ->map(static fn (ThemeDemoPageDefinition $definition): string => json_encode($definition->renderData, JSON_THROW_ON_ERROR))
+        ->implode(' ');
+
+    expect($visibleDemoContent)
+        ->not->toContain('41 issues')
+        ->not->toContain('18,000 readers')
+        ->not->toContain('93% renew')
+        ->not->toContain('by the numbers');
 });

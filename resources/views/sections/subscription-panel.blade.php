@@ -34,9 +34,9 @@
             </div>
         @endif
 
-        <form
-            method="get"
-            action="{{ $formAction }}"
+        <x-capell::newsletter-form
+            :fallback-action="$formAction"
+            source="blog_subscription"
             class="eser-form"
         >
             <div class="eser-field">
@@ -51,7 +51,10 @@
                     class="eser-input"
                     type="email"
                     name="email"
+                    autocomplete="email"
                     placeholder="{{ __('capell-theme-blog::sections.subscription_panel.email_placeholder') }}"
+                    aria-describedby="eser-subscribe-privacy"
+                    required
                 />
             </div>
             <button
@@ -60,6 +63,12 @@
             >
                 {{ __('capell-theme-blog::sections.subscription_panel.button') }}
             </button>
-        </form>
+            <p
+                id="eser-subscribe-privacy"
+                class="eser-form-note"
+            >
+                {{ __('capell-theme-blog::sections.subscription_panel.form_note') }}
+            </p>
+        </x-capell::newsletter-form>
     </div>
 </section>

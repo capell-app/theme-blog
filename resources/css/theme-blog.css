@@ -646,6 +646,27 @@
     border-bottom-color: var(--eser-accent);
 }
 
+.eser-form-note {
+    color: var(--eser-muted);
+    flex: 1 0 100%;
+    margin: 0;
+    max-width: var(--eser-measure);
+}
+
+[data-newsletter-unavailable].eser-form {
+    align-items: start;
+    display: grid;
+}
+
+[data-newsletter-unavailable].eser-form
+    .theme-newsletter-unavailable__controls {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
 /* --------------------------------------------------------------------- cta */
 
 .eser-cta {

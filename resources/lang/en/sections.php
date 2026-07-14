@@ -34,6 +34,7 @@ return [
         'email_label' => 'Email address',
         'email_placeholder' => 'you@example.com',
         'button' => 'Subscribe',
+        'form_note' => 'Your address is used only to deliver the Review. Unsubscribe from any issue.',
     ],
     'editorial_statement' => [
         'eyebrow' => 'From the editors',
@@ -51,9 +52,9 @@ return [
         'summary' => 'Shorter notes, reviews, and dispatches from past issues.',
     ],
     'proof' => [
-        'eyebrow' => 'By the numbers',
-        'heading' => 'Read by people who read closely',
-        'summary' => 'A few numbers from a decade of quarterly publishing.',
+        'eyebrow' => 'Why readers stay',
+        'heading' => 'A publication designed for return visits',
+        'summary' => 'A slower publishing rhythm, a durable archive, and editorial choices that respect a reader\'s attention.',
     ],
     'cta' => [
         'eyebrow' => 'Keep reading',
