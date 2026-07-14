@@ -17,5 +17,7 @@
 @endphp
 
 @if ($view !== '' && view()->exists('capell-theme-blog::sections.' . $view))
-    @include ('capell-theme-blog::sections.' . $view, ['section' => $section])
+    <div class="eser-shell contents">
+        @include ('capell-theme-blog::sections.' . $view, ['section' => $section])
+    </div>
 @endif

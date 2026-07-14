@@ -3,6 +3,14 @@
 declare(strict_types=1);
 
 return [
+    'navigation' => [
+        'aria_label' => 'Publication',
+        'brand' => 'The Quire Review',
+        'edition' => 'Quarterly essays · Print & digital',
+    ],
+    'footer' => [
+        'note' => 'Independent publishing for attentive readers.',
+    ],
     'hero' => [
         'eyebrow' => 'Quarterly essays in print',
         'heading' => 'A publication a reader can settle into',

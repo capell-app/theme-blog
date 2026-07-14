@@ -17,8 +17,9 @@
        declaration — a curated counterpart, not a generic auto-invert. By night
        the essay reads as warm cream ink on near-black, and the quiet green
        accent warms to gold. Every derived token below is a color-mix() of
-       these, so the whole system flips with them; only color-scheme needs to
-       opt the shell into honouring the reader's preference. */
+       these, so the whole system flips with them. The explicit dark guard
+       below wins over Theme Studio's inline light-preset colours when the
+       reader asks for a night treatment. */
     color-scheme: light dark;
     --eser-ink: var(
         --theme-foreground,
@@ -63,6 +64,16 @@
     line-height: 1.7;
 }
 
+@media (prefers-color-scheme: dark) {
+    .eser-shell {
+        color-scheme: dark;
+        --eser-ink: oklch(90% 0.015 85);
+        --eser-paper: oklch(16% 0.012 265);
+        --eser-accent: oklch(74% 0.13 82);
+        --eser-maroon: oklch(60% 0.14 38);
+    }
+}
+
 .eser-shell h1,
 .eser-shell h2,
 .eser-shell h3 {
@@ -105,6 +116,207 @@
 .eser-shell ::selection {
     background: color-mix(in srgb, var(--eser-accent) 22%, #f5e29a);
     color: var(--eser-ink);
+}
+
+.eser-shell.contents {
+    display: contents;
+}
+
+/* Layout-native demos keep portable CMS copy visible as supporting editorial
+   context after the publication hero. The shared widget retains semantic
+   content while the theme owns its reading measure and presentation. */
+.eser-shell .capell-page-content {
+    background: var(--eser-paper-shade);
+    border-block: 1px solid var(--eser-rule);
+    color: var(--eser-muted);
+    margin-block: 0;
+    padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.eser-shell .capell-page-content .capell-standard-page {
+    max-width: 64rem;
+}
+
+.eser-shell .capell-page-content .capell-standard-page-content {
+    color: var(--eser-muted);
+    max-width: var(--eser-measure);
+}
+
+.eser-shell .capell-page-content .capell-standard-page-content :is(h2, h3) {
+    color: var(--eser-ink);
+}
+
+/* ------------------------------------------------------------- masthead */
+
+.eser-masthead {
+    border-block: 1px solid var(--eser-rule);
+}
+
+.eser-masthead-inner {
+    align-items: center;
+    display: grid;
+    gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(12rem, auto) minmax(0, 1fr) auto;
+    margin-inline: auto;
+    max-width: 76rem;
+    min-block-size: 6rem;
+    padding: 1rem clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.eser-masthead-brand {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+}
+
+.eser-masthead-wordmark {
+    font-family: var(--theme-heading-font, fraunces), georgia, serif;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+
+.eser-masthead-edition {
+    color: var(--eser-muted);
+    font-size: 0.72rem;
+    font-style: italic;
+    letter-spacing: 0.035em;
+    margin-block-start: 0.25rem;
+}
+
+.eser-masthead-links {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem clamp(0.75rem, 2vw, 1.5rem);
+    justify-content: flex-end;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-masthead-links a,
+.eser-masthead-cta {
+    align-items: center;
+    display: inline-flex;
+    font-size: 0.88rem;
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    text-underline-offset: 0.3em;
+}
+
+.eser-masthead-links a {
+    text-decoration-color: transparent;
+}
+
+.eser-masthead-links a:hover {
+    text-decoration-color: currentColor;
+}
+
+.eser-masthead-cta {
+    border: 1px solid var(--eser-ink);
+    justify-content: center;
+    padding-inline: 1rem;
+    text-decoration: none;
+}
+
+.eser-masthead-cta:hover {
+    background: var(--eser-ink);
+    color: var(--eser-paper);
+}
+
+@media (max-width: 52rem) {
+    .eser-masthead-inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .eser-masthead-inner nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .eser-masthead-links {
+        justify-content: flex-start;
+    }
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.eser-footer {
+    background: var(--eser-paper-shade);
+    border-block-start: 1px solid var(--eser-rule);
+}
+
+.eser-footer-inner {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: minmax(16rem, 2fr) repeat(2, minmax(9rem, 1fr));
+    margin-inline: auto;
+    max-width: 76rem;
+    padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.eser-footer-wordmark {
+    align-items: center;
+    display: inline-flex;
+    font-family: var(--theme-heading-font, fraunces), georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 3.25rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    min-block-size: 2.75rem;
+    text-decoration: none;
+}
+
+.eser-footer-summary {
+    color: var(--eser-muted);
+    margin-block: 1.25rem 0;
+    max-width: 32rem;
+}
+
+.eser-footer-note {
+    color: var(--eser-faint);
+    font-size: 0.82rem;
+    font-style: italic;
+    margin-block: 1rem 0;
+}
+
+.eser-footer-column h2 {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    margin: 0 0 1rem;
+    text-transform: uppercase;
+}
+
+.eser-footer-column ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-footer-column a {
+    align-items: center;
+    color: var(--eser-muted);
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    text-underline-offset: 0.3em;
+}
+
+.eser-footer-column a:hover {
+    color: var(--eser-ink);
+}
+
+@media (max-width: 44rem) {
+    .eser-footer-inner {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .eser-footer-publication {
+        grid-column: 1 / -1;
+    }
 }
 
 .eser-skip-link {
@@ -1205,6 +1417,7 @@
     .eser-shell .eser-form,
     .eser-shell .eser-cta,
     .eser-shell footer.eser-section,
+    .eser-shell .eser-footer,
     .eser-shell .theme-chrome-nav,
     .eser-shell .theme-chrome-footer,
     .eser-shell .eser-scroll-menu,

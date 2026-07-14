@@ -64,8 +64,9 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
         }
 
         $widgets = [['method' => 'pageContentWidget']];
-        $containerWidgets = [['widget_key' => 'page-content', 'occurrence' => 1]];
+        $containerWidgets = [];
         $occurrences = [];
+        $pageContentInserted = false;
 
         foreach ($sections as $section) {
             $type = $section['type'] ?? null;
@@ -81,6 +82,15 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
                 'args' => [$key, sprintf('Blog %s (%s)', ucfirst($type), $definition->surface), "capell.widget.blog.{$type}", $section],
             ];
             $containerWidgets[] = ['widget_key' => $key, 'occurrence' => 1];
+
+            if ($type === 'hero') {
+                $containerWidgets[] = $this->pageContentWidgetReference();
+                $pageContentInserted = true;
+            }
+        }
+
+        if (! $pageContentInserted) {
+            $containerWidgets[] = $this->pageContentWidgetReference();
         }
 
         return new ThemeDemoPageDefinition(
@@ -92,9 +102,29 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
             renderData: $definition->renderData,
             type: $definition->type,
             layout: $definition->layout,
-            containers: ['main' => ['widgets' => $containerWidgets]],
+            containers: [
+                'main' => [
+                    'meta' => ['html_class' => 'eser-shell'],
+                    'widgets' => $containerWidgets,
+                ],
+            ],
             widgets: $widgets,
         );
+    }
+
+    /**
+     * Keep portable database copy in the reading flow without repeating the
+     * publication hero's primary heading.
+     *
+     * @return array{widget_key: string, occurrence: int, meta: array{page_content: list<string>}}
+     */
+    private function pageContentWidgetReference(): array
+    {
+        return [
+            'widget_key' => 'page-content',
+            'occurrence' => 1,
+            'meta' => ['page_content' => ['content']],
+        ];
     }
 
     /**
@@ -719,14 +749,14 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
     {
         return [
             'brandName' => self::BRAND,
+            'homeUrl' => '/theme-blog',
             'items' => [
-                ['label' => 'Essays', 'url' => '/'],
-                ['label' => 'Archive', 'url' => '/'],
-                ['label' => 'Authors', 'url' => '/'],
-                ['label' => 'Subscribe', 'url' => '/'],
+                ['label' => 'Essays', 'url' => '/theme-blog-directory'],
+                ['label' => 'Archive', 'url' => '/theme-blog-directory#issue-archive'],
+                ['label' => 'Authors', 'url' => '/theme-blog#author-profiles'],
             ],
             'ctaLabel' => 'Subscribe',
-            'ctaUrl' => '/',
+            'ctaUrl' => '/theme-blog-cta',
         ];
     }
 
@@ -737,13 +767,15 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
     {
         return [
             'brandName' => self::BRAND,
+            'homeUrl' => '/theme-blog',
             'summary' => 'A quarterly publication of long-form essays on craft, culture, and ideas worth a reader\'s full attention.',
             'columns' => [
                 [
                     'heading' => 'Read',
                     'links' => [
-                        ['label' => 'Homepage', 'url' => '/'],
-                        ['label' => 'About the Review', 'url' => '/'],
+                        ['label' => 'Current issue', 'url' => '/theme-blog'],
+                        ['label' => 'Essay archive', 'url' => '/theme-blog-directory'],
+                        ['label' => 'About the Review', 'url' => '/theme-blog-detail'],
                     ],
                 ],
                 [
@@ -751,6 +783,7 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
                     'links' => [
                         ['label' => 'Pitch an essay', 'url' => 'mailto:' . self::EDITORS_EMAIL],
                         ['label' => self::EDITORS_EMAIL, 'url' => 'mailto:' . self::EDITORS_EMAIL],
+                        ['label' => 'Subscription help', 'url' => '/theme-blog-contact'],
                     ],
                 ],
             ],
