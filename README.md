@@ -6,9 +6,11 @@
 
 Theme Blog is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-blog` and extends these surfaces: frontend.
 
-Print-voice serif typography, generous measure, nothing shouting. For essayists and journals where the words are the design.
+Theme Blog provides a reading-first Blade presentation with serif typography, publication page patterns, editorial sections, and a focused content measure.
 
-After install, admins can select the theme through the core theme management surface. Editors keep using normal Capell content workflows while the package controls public presentation.
+Admins select Blog through theme management, preview it, and adjust shared theme settings. Public pages use its editorial presets and package-owned publication widgets.
+
+Evidence: [`src/BlogThemeServiceProvider.php`](src/BlogThemeServiceProvider.php), [`src/Support/Demo/BlogDemoContent.php`](src/Support/Demo/BlogDemoContent.php), [`tests/Unit/BlogThemeDefinitionTest.php`](tests/Unit/BlogThemeDefinitionTest.php), [`capell.json`](capell.json), [`src/Manifest/ThemeManagementPageContribution.php`](src/Manifest/ThemeManagementPageContribution.php), [`docs/overview.admin.md`](docs/overview.admin.md).
 
 Status details:
 
@@ -21,9 +23,11 @@ Status details:
 
 ## Why It Matters
 
-**For developers:** The package gives developers package-owned service providers, Actions, and Blade views instead of pushing this behaviour into core or application code.
+**For developers:** The provider extends the Foundation default theme and registers Blog definitions, presets, assets, and layout-widget renderables through shared registries.
 
-**For teams:** Print-voice serif typography, generous measure, nothing shouting - for essayists and journals where the words are the design.
+**For teams:** Writers and publication teams get a consistent long-form reading layout while keeping text and images in normal Capell content records.
+
+Evidence: [`src/BlogThemeServiceProvider.php`](src/BlogThemeServiceProvider.php), [`tests/Unit/BlogThemeDefinitionTest.php`](tests/Unit/BlogThemeDefinitionTest.php), [`tests/Unit/PublicOutputSafetyTest.php`](tests/Unit/PublicOutputSafetyTest.php), [`docs/overview.admin.md`](docs/overview.admin.md), [`src/Support/Demo/BlogDemoContent.php`](src/Support/Demo/BlogDemoContent.php).
 
 ## Screens And Workflow
 
@@ -33,27 +37,15 @@ Screenshot contract: `docs/screenshots.json`.
 
 ![Blog Directory](docs/screenshots/blog-directory.png)
 
+Desktop, tablet, and mobile variants remain defined in the screenshot contract; this list groups them by workflow.
+
 - Blog Homepage (frontend, required).
-- Blog Homepage - Tablet (frontend, optional).
-- Blog Homepage - Mobile (frontend, optional).
 - Blog Directory (frontend, required).
-- Blog Directory - Tablet (frontend, optional).
-- Blog Directory - Mobile (frontend, optional).
 - Blog Detail Article (frontend, required).
-- Blog Detail Article - Tablet (frontend, optional).
-- Blog Detail Article - Mobile (frontend, optional).
 - Blog Contact (frontend, optional).
-- Blog Contact - Tablet (frontend, optional).
-- Blog Contact - Mobile (frontend, optional).
 - Blog Empty State (frontend, required).
-- Blog Empty State - Tablet (frontend, optional).
-- Blog Empty State - Mobile (frontend, optional).
 - Blog Page Not Found (frontend, required).
-- Blog Page Not Found - Tablet (frontend, optional).
-- Blog Page Not Found - Mobile (frontend, optional).
 - Blog Call To Action (frontend, required).
-- Blog Call To Action - Tablet (frontend, optional).
-- Blog Call To Action - Mobile (frontend, optional).
 
 ## Technical Shape
 
@@ -72,38 +64,42 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 
 ## Install Impact
 
-- Admin navigation: contributes admin extension points through `capell.json`.
+- Required packages: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`.
+- Admin navigation: declares `admin-page: ThemeManagementPageContribution`; each Filament page or resource controls its own navigation visibility.
+- Admin/editor extensions: none declared.
 - Permissions: none declared in `capell.json`.
-- Public routes: none detected in package route files.
+- Public routes: none declared.
 - Database changes: no package migrations declared.
+- Config: no package config files.
 - Settings: no package settings declared.
-- Queues or schedules: none detected in standard package paths.
+- Queues or schedules: none declared.
 - Cache tags: `theme-blog`.
 - Commands: `capell:theme-blog-demo`.
 
 ## Common Pitfalls
 
+- Keep required Capell packages on compatible v4 releases: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`.
 - Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
-- Keep `composer.json`, `composer.local.json`, `capell.json`, docs, screenshots, and tests aligned when the package surface changes.
+- Custom write integrations must preserve invalidation for `theme-blog` cache tags.
 
 ## Troubleshooting
 
 | Symptom | Likely cause | Check | Fix |
 | --- | --- | --- | --- |
 | Package surface is missing after install | Provider or manifest is not loaded | Confirm `capell.json`, package `composer.json`, and provider registration | Reinstall the package, refresh Composer autoload, and clear host caches |
-| Background work does not run | Queue worker or scheduled command is not active | Check package jobs, commands, and host scheduler configuration | Start the queue or scheduler, then run the focused command or package test |
 | Public output leaks unexpected state | Render data, cache variation, or authoring boundary has regressed | Check public Blade, cache tags, and public-output safety tests | Move data loading out of Blade and rerun the package public-output tests |
 
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-blog`.
-2. Run the required setup: `php artisan capell:theme-blog-demo`.
-3. Verify the package provider is registered and the related frontend, command, or extension point is active.
+2. No package-specific setup command or migrations are declared.
+3. Open the Blog Homepage and confirm the public output renders without admin state.
 
 ## Next Steps
 
 - [Package docs](docs/README.md)
 - [Overview](docs/overview.md)
+- [Troubleshooting](#troubleshooting)
 - [Screenshot contract](docs/screenshots.json)
 - [Marketplace assets](docs/assets/marketplace/)
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
