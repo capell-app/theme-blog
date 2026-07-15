@@ -76,11 +76,13 @@ it('posts through the Newsletter integration without exposing email in the URL',
 });
 
 it('declares Newsletter as an optional integration', function (): void {
-    $manifest = json_decode(
-        file_get_contents(dirname(__DIR__, 2) . '/capell.json'),
-        true,
-        flags: JSON_THROW_ON_ERROR,
-    );
+    $contents = file_get_contents(dirname(__DIR__, 2) . '/capell.json');
+
+    throw_unless(is_string($contents), RuntimeException::class, 'Unable to read the Theme Blog manifest.');
+
+    $manifest = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
+
+    throw_unless(is_array($manifest), RuntimeException::class, 'Theme Blog manifest must contain a JSON object.');
 
     expect(data_get($manifest, 'dependencies.supports'))
         ->toContain('capell-app/newsletter');

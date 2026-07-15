@@ -58,9 +58,13 @@ it('seeds a scoped publication frame with portable page copy after the hero', fu
         expect($mainContainer)->toBeArray()
             ->and(data_get($mainContainer, 'meta.html_class'))->toBe('eser-shell');
 
+        throw_unless(is_array($mainContainer), RuntimeException::class, 'Blog demo main container must be an array.');
+
         $widgets = $mainContainer['widgets'] ?? null;
 
         expect($widgets)->toBeArray();
+
+        throw_unless(is_array($widgets), RuntimeException::class, 'Blog demo widgets must be an array.');
 
         expect(data_get($widgets, '0.widget_key'))->toStartWith('blog-navigation-')
             ->and(data_get($widgets, '1.widget_key'))->toStartWith('blog-hero-')
@@ -78,8 +82,11 @@ it('seeds a scoped publication frame with portable page copy after the hero', fu
 
 it('links the publication navigation to real demo journeys', function (): void {
     $homepage = (new BlogDemoContent)->definitions('blog', 'Blog', 'https://example.test')[0];
+    $navigationItems = data_get($homepage->renderData, 'navigation.items');
 
-    expect(collect(data_get($homepage->renderData, 'navigation.items'))->pluck('url')->all())->toBe([
+    throw_unless(is_array($navigationItems), RuntimeException::class, 'Blog demo navigation items must be an array.');
+
+    expect(collect($navigationItems)->pluck('url')->all())->toBe([
         '/theme-blog-directory',
         '/theme-blog-directory#issue-archive',
         '/theme-blog#author-profiles',
