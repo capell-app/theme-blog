@@ -55,7 +55,7 @@ Desktop, tablet, and mobile variants remain defined in the screenshot contract; 
 - Console command classes: `DemoCommand`.
 - Manifest contributions: `admin-page: Capell\ThemeBlog\Manifest\ThemeManagementPageContribution`.
 - Health checks: `Capell\ThemeBlog\Health\ThemeBlogHealthCheck`.
-- Blade views: `packages/theme-blog/resources/views/page.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles--bibliography.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles.blade.php`, `packages/theme-blog/resources/views/sections/content-listing.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary--compact.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary.blade.php`, `packages/theme-blog/resources/views/sections/cta.blade.php`, `packages/theme-blog/resources/views/sections/editorial-statement.blade.php`, `packages/theme-blog/resources/views/sections/essay-index--marginalia.blade.php`, `packages/theme-blog/resources/views/sections/essay-index.blade.php`, `packages/theme-blog/resources/views/sections/features.blade.php`, `packages/theme-blog/resources/views/sections/hero.blade.php`, `and 12 more`.
+- Blade views: `packages/theme-blog/resources/views/page.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles--bibliography.blade.php`, `packages/theme-blog/resources/views/sections/author-profiles.blade.php`, `packages/theme-blog/resources/views/sections/content-listing.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary--compact.blade.php`, `packages/theme-blog/resources/views/sections/contextual-glossary.blade.php`, `packages/theme-blog/resources/views/sections/cta.blade.php`, `packages/theme-blog/resources/views/sections/editorial-statement.blade.php`, `packages/theme-blog/resources/views/sections/essay-index--marginalia.blade.php`, `packages/theme-blog/resources/views/sections/essay-index.blade.php`, `packages/theme-blog/resources/views/sections/features.blade.php`, `packages/theme-blog/resources/views/sections/footer.blade.php`, `and 14 more`.
 - Cache tags: `theme-blog`.
 
 ## Data Model
@@ -105,7 +105,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
-- Related packages: [Theme Foundation](../theme-foundation/README.md).
+- Related packages: [Theme Foundation](../theme-foundation/README.md), [Newsletter](../newsletter/README.md).
 - Focused tests: `vendor/bin/pest packages/theme-blog/tests --configuration=phpunit.xml`.
 
 <!-- prettier-ignore-end -->

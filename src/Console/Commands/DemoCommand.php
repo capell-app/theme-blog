@@ -16,7 +16,7 @@ final class DemoCommand extends Command
 
     public function handle(): int
     {
-        return app(InstallBlogThemeDemoAction::class)->handle(new ThemeDemoInstallData(
+        return InstallBlogThemeDemoAction::run(new ThemeDemoInstallData(
             siteNames: $this->parseCsvOption('sites'),
             languageCodes: $this->parseCsvOption('languages'),
             baseUrl: $this->resolveBaseUrl(),
