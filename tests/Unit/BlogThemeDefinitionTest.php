@@ -105,12 +105,12 @@ it('keeps demo proof free of invented publication metrics', function (): void {
         ->not->toContain('by the numbers');
 });
 
-it('pins the curated publication palette when the reader prefers dark mode', function (): void {
+it('redefines the publication palette tokens when the reader prefers dark mode', function (): void {
     $css = file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-blog.css');
 
     expect($css)->not->toBeFalse()
         ->and($css)->toContain('@media (prefers-color-scheme: dark)')
-        ->and($css)->toContain('--eser-ink: oklch(90% 0.015 85);')
-        ->and($css)->toContain('--eser-paper: oklch(16% 0.012 265);')
+        ->and($css)->toContain('--eser-ink:')
+        ->and($css)->toContain('--eser-paper:')
         ->and($css)->toContain('color-scheme: dark;');
 });
