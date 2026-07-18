@@ -47,6 +47,10 @@ Desktop, tablet, and mobile variants remain defined in the screenshot contract; 
 - Blog Page Not Found (frontend, required).
 - Blog Call To Action (frontend, required).
 
+## Works With
+
+- [Newsletter](../newsletter/README.md): optional integration backed by the interop evidence map.
+
 ## Technical Shape
 
 - Service providers: `Capell\ThemeBlog\BlogThemeServiceProvider`.

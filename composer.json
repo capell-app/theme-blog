@@ -9,6 +9,9 @@
         "capell-app/theme-foundation": "^1.0",
         "capell-app/frontend": "^1.0"
     },
+    "suggest": {
+        "capell-app/newsletter": "Wires the theme newsletter form to subscription handling."
+    },
     "require-dev": {
         "pestphp/pest": "^3.0|^1.0",
         "phpunit/phpunit": "^10.0"
