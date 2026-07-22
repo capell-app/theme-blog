@@ -16,7 +16,7 @@
     $view = $variantViews[$type . ':' . $variant] ?? $type;
 @endphp
 
-@if ($view !== '' && view()->exists('capell-theme-blog::sections.' . $view))
+@if (($optionalSectionAvailable ?? true) && $view !== '' && view()->exists('capell-theme-blog::sections.' . $view))
     <div class="eser-shell contents">
         @include ('capell-theme-blog::sections.' . $view, ['section' => $section])
     </div>

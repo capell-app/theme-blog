@@ -12,6 +12,7 @@ use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
+use Capell\FoundationTheme\Support\Providers\RegistersOptionalThemeSectionAvailability;
 use Capell\ThemeBlog\Console\Commands\DemoCommand;
 use Illuminate\Support\ServiceProvider;
 use Override;
@@ -19,6 +20,7 @@ use Override;
 final class BlogThemeServiceProvider extends ServiceProvider
 {
     use RegistersLayoutNativeThemeDefaults;
+    use RegistersOptionalThemeSectionAvailability;
 
     public const string THEME_KEY = 'blog';
 
@@ -113,6 +115,11 @@ final class BlogThemeServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([DemoCommand::class]);
         }
+
+        $this->registerOptionalThemeSectionAvailability(
+            viewName: 'capell-theme-blog::widget.section',
+            packageBySection: ['subscription-panel' => 'capell-app/newsletter'],
+        );
 
         $this->bootLayoutNativeThemeDefaults(
             registry: $registry,
