@@ -9,14 +9,10 @@
             </a>
 
             @if (filled(data_get($section, 'summary')))
-                <p class="eser-footer-summary">
-                    {{ data_get($section, 'summary') }}
-                </p>
+                <p class="eser-footer-summary">{{ data_get($section, 'summary') }}</p>
             @endif
 
-            <p class="eser-footer-note">
-                {{ __('capell-theme-blog::sections.footer.note') }}
-            </p>
+            <p class="eser-footer-note">{{ __('capell-theme-blog::sections.footer.note') }}</p>
         </div>
 
         @foreach (data_get($section, 'columns', []) as $column)

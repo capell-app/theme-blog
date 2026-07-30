@@ -21,9 +21,7 @@
     class="eser-section eser-cta"
 >
     <div class="eser-section-inner">
-        <p class="eser-eyebrow">
-            {{ __('capell-theme-blog::sections.cta.eyebrow') }}
-        </p>
+        <p class="eser-eyebrow">{{ __('capell-theme-blog::sections.cta.eyebrow') }}</p>
         <h2>{{ $heading }}</h2>
         <hr class="eser-heading-rule eser-heading-rule-accent" />
         @if (filled($summary))

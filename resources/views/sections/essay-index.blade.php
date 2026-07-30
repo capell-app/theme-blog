@@ -9,9 +9,7 @@
     class="eser-section eser-section-wide"
 >
     <div class="eser-section-inner">
-        <p class="eser-eyebrow">
-            {{ __('capell-theme-blog::sections.essay_index.eyebrow') }}
-        </p>
+        <p class="eser-eyebrow">{{ __('capell-theme-blog::sections.essay_index.eyebrow') }}</p>
         <h2>{{ $heading }}</h2>
         <hr class="eser-heading-rule" />
         @if (filled($summary))
@@ -71,9 +69,7 @@
                                 @endif
                             </h3>
 
-                            <p class="eser-index-dek">
-                                {{ data_get($item, 'summary', data_get($item, 'dek', '')) }}
-                            </p>
+                            <p class="eser-index-dek">{{ data_get($item, 'summary', data_get($item, 'dek', '')) }}</p>
                         </div>
                     </article>
                 @endforeach

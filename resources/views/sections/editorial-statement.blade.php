@@ -9,9 +9,7 @@
     class="eser-section"
 >
     <div class="eser-section-inner">
-        <p class="eser-eyebrow">
-            {{ __('capell-theme-blog::sections.editorial_statement.eyebrow') }}
-        </p>
+        <p class="eser-eyebrow">{{ __('capell-theme-blog::sections.editorial_statement.eyebrow') }}</p>
         <h2>{{ $heading }}</h2>
         <hr class="eser-heading-rule" />
         @if (filled($summary))

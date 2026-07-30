@@ -15,9 +15,7 @@
     class="eser-section"
 >
     <div class="eser-section-inner">
-        <p class="eser-eyebrow">
-            {{ __('capell-theme-blog::sections.author_profiles.eyebrow') }}
-        </p>
+        <p class="eser-eyebrow">{{ __('capell-theme-blog::sections.author_profiles.eyebrow') }}</p>
         <h2>{{ $heading }}</h2>
         <hr class="eser-heading-rule" />
         @if (filled($summary))
@@ -49,9 +47,7 @@
                         <h3 class="eser-portrait-name">
                             {{ data_get($item, 'title', data_get($item, 'name', '')) }}
                         </h3>
-                        <p class="eser-portrait-bio">
-                            {{ data_get($item, 'summary', data_get($item, 'bio', '')) }}
-                        </p>
+                        <p class="eser-portrait-bio">{{ data_get($item, 'summary', data_get($item, 'bio', '')) }}</p>
 
                         @if ($bibliography->isNotEmpty())
                             <ul class="eser-bibliography">

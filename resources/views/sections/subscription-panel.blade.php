@@ -10,9 +10,7 @@
     class="eser-section eser-section-shade"
 >
     <div class="eser-section-inner">
-        <p class="eser-eyebrow">
-            {{ __('capell-theme-blog::sections.subscription_panel.eyebrow') }}
-        </p>
+        <p class="eser-eyebrow">{{ __('capell-theme-blog::sections.subscription_panel.eyebrow') }}</p>
         <h2>{{ $heading }}</h2>
         <hr class="eser-heading-rule" />
         @if (filled($summary))
@@ -63,10 +61,7 @@
             >
                 {{ __('capell-theme-blog::sections.subscription_panel.button') }}
             </button>
-            <p
-                id="eser-subscribe-privacy"
-                class="eser-form-note"
-            >
+            <p id="eser-subscribe-privacy" class="eser-form-note">
                 {{ __('capell-theme-blog::sections.subscription_panel.form_note') }}
             </p>
         </x-capell::newsletter-form>
