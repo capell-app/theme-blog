@@ -39,13 +39,13 @@ Screenshot contract: `docs/screenshots.json`.
 
 Desktop, tablet, and mobile variants remain defined in the screenshot contract; this list groups them by workflow.
 
-- Blog Homepage (frontend, required).
-- Blog Directory (frontend, required).
-- Blog Detail Article (frontend, required).
-- Blog Contact (frontend, optional).
-- Blog Empty State (frontend, required).
-- Blog Page Not Found (frontend, required).
-- Blog Call To Action (frontend, required).
+- Blog Homepage (frontend, required evidence).
+- Blog Directory (frontend, required evidence).
+- Blog Detail Article (frontend, required evidence).
+- Blog Contact (frontend, supplementary evidence).
+- Blog Empty State (frontend, required evidence).
+- Blog Page Not Found (frontend, required evidence).
+- Blog Call To Action (frontend, required evidence).
 
 ## Works With
 
@@ -97,7 +97,7 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 
 1. Install the package: `composer require capell-app/theme-blog`.
 2. No package-specific setup command or migrations are declared.
-3. Open the Blog Homepage and confirm the public output renders without admin state.
+3. Open `/theme-blog` and confirm the public output renders without admin state.
 
 ## Next Steps
 
