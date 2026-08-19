@@ -678,9 +678,9 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
         $images = array_values(array_unique(array_merge($media['listing'], $media['proof'])));
 
         $entries = [
-            ['title' => 'A Note on Footnotes', 'summary' => 'A short defence of the aside, the digression, and the line of type that runs along the bottom of the page.'],
-            ['title' => 'Reviewed: Three Slim Novels', 'summary' => 'Marcus Whitfield on a season of books that say more in two hundred pages than most do in five.'],
-            ['title' => 'Dispatch: The Paper Mill', 'summary' => 'Priya Anand reports from a mill that still makes paper by hand for a handful of stubborn publishers.'],
+            ['title' => 'A Note on Footnotes', 'summary' => 'A short defence of the aside, the digression, and the line of type that runs along the bottom of the page.', 'author' => 'Eleanor Vance', 'publishedAt' => '2026-06-03'],
+            ['title' => 'Reviewed: Three Slim Novels', 'summary' => 'Marcus Whitfield on a season of books that say more in two hundred pages than most do in five.', 'author' => 'Marcus Whitfield', 'publishedAt' => '2026-05-21'],
+            ['title' => 'Dispatch: The Paper Mill', 'summary' => 'Priya Anand reports from a mill that still makes paper by hand for a handful of stubborn publishers.', 'author' => 'Priya Anand', 'publishedAt' => '2026-05-08'],
         ];
 
         $items = [];

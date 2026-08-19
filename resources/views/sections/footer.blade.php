@@ -34,4 +34,6 @@
             </div>
         @endforeach
     </div>
+
+    <x-capell::layout.area area="footer" />
 </footer>

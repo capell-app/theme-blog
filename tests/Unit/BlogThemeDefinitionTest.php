@@ -9,6 +9,7 @@ use Capell\FoundationTheme\Support\Demo\ThemeDemoPageDefinition;
 use Capell\ThemeBlog\BlogThemeServiceProvider;
 use Capell\ThemeBlog\Health\ThemeBlogHealthCheck;
 use Capell\ThemeBlog\Support\Demo\BlogDemoContent;
+use Illuminate\Support\Facades\View;
 
 it('defines the blog layout-native contract', function (): void {
     $definition = BlogThemeServiceProvider::definition();
@@ -91,6 +92,17 @@ it('links the publication navigation to real demo journeys', function (): void {
         '/theme-blog-directory#issue-archive',
         '/theme-blog#author-profiles',
     ])->and(data_get($homepage->renderData, 'navigation.ctaUrl'))->toBe('/theme-blog-cta');
+});
+
+it('renders dated blog posts with BlogPosting and Person JSON-LD', function (): void {
+    $html = View::file(dirname(__DIR__, 2) . '/resources/views/sections/content-listing.blade.php', [
+        'section' => ['items' => [['title' => 'A dated post', 'summary' => 'A summary.', 'url' => '/post', 'author' => 'Eleanor Vance', 'publishedAt' => '2026-06-03']]],
+    ])->render();
+
+    expect($html)
+        ->toContain('datetime="2026-06-03"')
+        ->toContain('"@type":"BlogPosting"')
+        ->toContain('"@type":"Person"');
 });
 
 it('keeps demo proof free of invented publication metrics', function (): void {
