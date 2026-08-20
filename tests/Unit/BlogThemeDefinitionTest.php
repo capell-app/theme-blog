@@ -126,3 +126,29 @@ it('redefines the publication palette tokens when the reader prefers dark mode',
         ->and($css)->toContain('--eser-paper:')
         ->and($css)->toContain('color-scheme: dark;');
 });
+
+it('exposes the blog identity control and consumes it in CSS', function (): void {
+    $definition = BlogThemeServiceProvider::definition();
+    $schema = $definition->frontend['editor'];
+
+    expect($schema['groups']['identity'])->toBe(['readingMeasure'])
+        ->and($schema['tokens']['readingMeasure']['options'])->toBe(['intimate', 'classic', 'wide']);
+
+    foreach ($definition->presets as $preset) {
+        expect($preset->values['readingMeasure'] ?? null)->toBe('classic');
+    }
+
+    $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-blog.css');
+
+    foreach (['intimate', 'classic', 'wide'] as $option) {
+        $block = 'style(--theme-reading-measure: ' . $option . ')';
+
+        if ($option === 'classic') {
+            expect($css)->not->toContain($block);
+
+            continue;
+        }
+
+        expect($css)->toContain($block);
+    }
+});

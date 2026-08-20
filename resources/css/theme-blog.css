@@ -1735,3 +1735,23 @@
         animation: none !important;
     }
 }
+
+/* --theme-reading-measure (Theme Studio identity control, this theme only).
+   Blog is a long-form essay theme whose entire layout hangs off one number:
+   --eser-measure, the width of the reading column (lede, article body, pull
+   quotes, notes). Publishers disagree about it more than about anything else
+   in a serif reading theme, so it is the control worth exposing. Options are
+   intimate | classic | wide; `classic` (42rem) is the unconditioned default,
+   so an unset value renders exactly as before. The variable is set on the
+   shell's children and inherits down to every consumer. */
+@container eser-tokens style(--theme-reading-measure: intimate) {
+    .eser-shell > * {
+        --eser-measure: 34rem;
+    }
+}
+
+@container eser-tokens style(--theme-reading-measure: wide) {
+    .eser-shell > * {
+        --eser-measure: 52rem;
+    }
+}

@@ -61,6 +61,7 @@ final class BlogThemeServiceProvider extends ServiceProvider
                         'radius' => 'none',
                         'headingScale' => 'expressive',
                         'cardDensity' => 'comfortable',
+                        'readingMeasure' => 'classic',
                     ],
                 ),
                 new ThemePresetData(
@@ -86,6 +87,7 @@ final class BlogThemeServiceProvider extends ServiceProvider
                         'radius' => 'none',
                         'headingScale' => 'expressive',
                         'cardDensity' => 'comfortable',
+                        'readingMeasure' => 'classic',
                     ],
                 ),
             ],
@@ -102,7 +104,10 @@ final class BlogThemeServiceProvider extends ServiceProvider
                     'contextual-glossary' => ['default', 'compact'],
                     'scroll-position-menu' => ['default', 'left-rail'],
                 ],
-                'editor' => StandardThemeEditorSchema::definition(),
+                'editor' => StandardThemeEditorSchema::withExtraTokens(
+                    groups: ['identity' => ['readingMeasure']],
+                    tokens: ['readingMeasure' => ['options' => ['intimate', 'classic', 'wide']]],
+                ),
             ],
         );
     }
