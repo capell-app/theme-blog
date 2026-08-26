@@ -1,9 +1,13 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $heading = data_get($section, 'heading', __('capell-theme-blog::sections.serialized_chapters.heading'));
     $summary = data_get($section, 'summary', __('capell-theme-blog::sections.serialized_chapters.summary'));
     $currentTitle = data_get($section, 'currentTitle', data_get($section, 'current_title'));
     $previous = data_get($section, 'previous');
     $next = data_get($section, 'next');
+    $previousUrl = PublicUrlSanitizer::sanitize(data_get($previous, 'url', '#')) ?? '#';
+    $nextUrl = PublicUrlSanitizer::sanitize(data_get($next, 'url', '#')) ?? '#';
     $chapters = collect(data_get($section, 'chapters', []));
 @endphp
 
@@ -34,7 +38,7 @@
         >
             <a
                 class="eser-chapter-pager-link {{ blank($previous) ? 'eser-chapter-pager-link-disabled' : '' }}"
-                @if (filled($previous)) href="{{ data_get($previous, 'url', '#') }}" @endif
+                @if (filled($previous)) href="{{ $previousUrl }}" @endif
             >
                 <span
                     class="eser-chapter-pager-direction"
@@ -52,7 +56,7 @@
 
             <a
                 class="eser-chapter-pager-link eser-chapter-pager-link-next {{ blank($next) ? 'eser-chapter-pager-link-disabled' : '' }}"
-                @if (filled($next)) href="{{ data_get($next, 'url', '#') }}" @endif
+                @if (filled($next)) href="{{ $nextUrl }}" @endif
             >
                 <span
                     class="eser-chapter-pager-direction"
@@ -69,7 +73,7 @@
             <ol class="eser-chapter-index">
                 @foreach ($chapters as $chapter)
                     @php
-                        $chapterUrl = data_get($chapter, 'url', data_get($chapter, 'href'));
+                        $chapterUrl = PublicUrlSanitizer::sanitize(data_get($chapter, 'url', data_get($chapter, 'href')));
                         $isCurrent = data_get($chapter, 'current', false) === true;
                     @endphp
                     <li>

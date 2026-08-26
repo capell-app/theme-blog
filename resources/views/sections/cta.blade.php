@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $heading = data_get($section, 'heading', __('capell-theme-blog::sections.cta.heading'));
     $summary = data_get($section, 'summary', __('capell-theme-blog::sections.cta.summary'));
     $actions = collect(data_get($section, 'actions', []))
@@ -30,9 +32,13 @@
 
         <div class="eser-actions">
             @foreach ($actions as $action)
+                @php
+                    $safeActionUrl = PublicUrlSanitizer::sanitize(data_get($action, 'url', '/')) ?? '/';
+                @endphp
+
                 <a
                     class="eser-button {{ data_get($action, 'style') === 'secondary' ? 'eser-button-quiet' : '' }}"
-                    href="{{ data_get($action, 'url', '/') }}"
+                    href="{{ $safeActionUrl }}"
                 >
                     {{ data_get($action, 'label') }}
                 </a>

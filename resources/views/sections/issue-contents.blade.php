@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $heading = data_get($section, 'heading', __('capell-theme-blog::sections.issue_contents.heading'));
     $summary = data_get($section, 'summary', __('capell-theme-blog::sections.issue_contents.summary'));
     $issueLabel = data_get($section, 'issueLabel', data_get($section, 'issue_label'));
@@ -42,7 +44,7 @@
                     <ul class="eser-toc-list">
                         @foreach ($groupItems as $item)
                             @php
-                                $itemUrl = data_get($item, 'url', data_get($item, 'href'));
+                                $itemUrl = PublicUrlSanitizer::sanitize(data_get($item, 'url', data_get($item, 'href')));
                                 $author = data_get($item, 'author', data_get($item, 'byline'));
                             @endphp
                             <li class="eser-toc-item">

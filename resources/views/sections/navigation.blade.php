@@ -1,8 +1,15 @@
+@php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
+    $homeUrl = PublicUrlSanitizer::sanitize(data_get($section, 'homeUrl', '/theme-blog')) ?? '/theme-blog';
+    $ctaUrl = PublicUrlSanitizer::sanitize(data_get($section, 'ctaUrl'));
+@endphp
+
 <header class="eser-masthead">
     <div class="eser-masthead-inner">
         <a
             class="eser-masthead-brand"
-            href="{{ data_get($section, 'homeUrl', '/theme-blog') }}"
+            href="{{ $homeUrl }}"
         >
             <span class="eser-masthead-wordmark">
                 {{ data_get($section, 'brandName', __('capell-theme-blog::sections.navigation.brand')) }}
@@ -18,9 +25,13 @@
             >
                 <ul class="eser-masthead-links">
                     @foreach (data_get($section, 'items', []) as $link)
-                        @if (filled(data_get($link, 'label')) && filled(data_get($link, 'url')))
+                        @php
+                            $safeLinkUrl = PublicUrlSanitizer::sanitize(data_get($link, 'url'));
+                        @endphp
+
+                        @if (filled(data_get($link, 'label')) && filled($safeLinkUrl))
                             <li>
-                                <a href="{{ data_get($link, 'url') }}">
+                                <a href="{{ $safeLinkUrl }}">
                                     {{ data_get($link, 'label') }}
                                 </a>
                             </li>
@@ -30,10 +41,10 @@
             </nav>
         @endif
 
-        @if (filled(data_get($section, 'ctaLabel')) && filled(data_get($section, 'ctaUrl')))
+        @if (filled(data_get($section, 'ctaLabel')) && filled($ctaUrl))
             <a
                 class="eser-masthead-cta"
-                href="{{ data_get($section, 'ctaUrl') }}"
+                href="{{ $ctaUrl }}"
             >
                 {{ data_get($section, 'ctaLabel') }}
             </a>

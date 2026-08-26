@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $heading = data_get($section, 'heading', __('capell-theme-blog::sections.content_listing.heading'));
     $summary = data_get($section, 'summary', __('capell-theme-blog::sections.content_listing.summary'));
     $items = collect(data_get($section, 'items', data_get($section, 'posts', [])));
@@ -20,8 +22,8 @@
             <div class="eser-index">
                 @foreach ($items as $item)
                     @php
-                        $itemUrl = data_get($item, 'url', data_get($item, 'href'));
-                        $itemImage = data_get($item, 'image', data_get($item, 'imageUrl'));
+                        $itemUrl = PublicUrlSanitizer::sanitize(data_get($item, 'url', data_get($item, 'href')));
+                        $itemImage = PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')));
                         $itemAlt = data_get($item, 'imageAlt', data_get($item, 'title', ''));
                         $itemPublishedAt = data_get($item, 'publishedAt', data_get($item, 'datePublished'));
                         $itemAuthor = data_get($item, 'author', data_get($item, 'authorName'));

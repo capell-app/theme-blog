@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $heading = data_get($section, 'heading', __('capell-theme-blog::sections.issue_archive.heading'));
     $summary = data_get($section, 'summary', __('capell-theme-blog::sections.issue_archive.summary'));
     $items = collect(data_get($section, 'items', data_get($section, 'issues', [])));
@@ -20,7 +22,7 @@
             <div class="eser-list">
                 @foreach ($items as $item)
                     @php
-                        $itemUrl = data_get($item, 'url', data_get($item, 'href'));
+                        $itemUrl = PublicUrlSanitizer::sanitize(data_get($item, 'url', data_get($item, 'href')));
                     @endphp
 
                     <article class="eser-list-item">

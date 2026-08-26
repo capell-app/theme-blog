@@ -1,8 +1,10 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $quote = data_get($section, 'quote', data_get($section, 'text', ''));
     $attributionName = data_get($section, 'attributionName', data_get($section, 'name'));
     $attributionRole = data_get($section, 'attributionRole', data_get($section, 'role'));
-    $attributionImage = data_get($section, 'attributionImage', data_get($section, 'image'));
+    $attributionImage = PublicUrlSanitizer::sanitize(data_get($section, 'attributionImage', data_get($section, 'image')));
 @endphp
 
 {{--

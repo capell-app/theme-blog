@@ -1,4 +1,6 @@
 @php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
     $heading = data_get($section, 'heading', __('capell-theme-blog::sections.author_profiles.heading'));
     $summary = data_get($section, 'summary', __('capell-theme-blog::sections.author_profiles.summary'));
     $items = collect(data_get($section, 'items', data_get($section, 'authors', [])));
@@ -20,7 +22,7 @@
             <div class="eser-portrait-grid">
                 @foreach ($items as $item)
                     @php
-                        $itemImage = data_get($item, 'image', data_get($item, 'imageUrl'));
+                        $itemImage = PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')));
                         $itemAlt = data_get($item, 'imageAlt', data_get($item, 'title', ''));
                     @endphp
 

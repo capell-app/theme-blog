@@ -1,9 +1,15 @@
+@php
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
+    $homeUrl = PublicUrlSanitizer::sanitize(data_get($section, 'homeUrl', '/theme-blog')) ?? '/theme-blog';
+@endphp
+
 <footer class="eser-footer">
     <div class="eser-footer-inner">
         <div class="eser-footer-publication">
             <a
                 class="eser-footer-wordmark"
-                href="{{ data_get($section, 'homeUrl', '/theme-blog') }}"
+                href="{{ $homeUrl }}"
             >
                 {{ data_get($section, 'brandName', __('capell-theme-blog::sections.navigation.brand')) }}
             </a>
@@ -22,9 +28,13 @@
                 </h2>
                 <ul>
                     @foreach (data_get($column, 'links', []) as $link)
-                        @if (filled(data_get($link, 'label')) && filled(data_get($link, 'url')))
+                        @php
+                            $safeFooterLinkUrl = PublicUrlSanitizer::sanitize(data_get($link, 'url'));
+                        @endphp
+
+                        @if (filled(data_get($link, 'label')) && filled($safeFooterLinkUrl))
                             <li>
-                                <a href="{{ data_get($link, 'url') }}">
+                                <a href="{{ $safeFooterLinkUrl }}">
                                     {{ data_get($link, 'label') }}
                                 </a>
                             </li>
