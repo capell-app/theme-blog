@@ -1,6 +1,4 @@
 @php
-    use Capell\Core\Support\Security\PublicUrlSanitizer;
-
     $eyebrow = data_get($section, 'eyebrow', data_get($section, 'kicker', __('capell-theme-blog::sections.hero.eyebrow')));
     $heading = data_get($section, 'heading', data_get($section, 'title', __('capell-theme-blog::sections.hero.heading')));
     $summary = data_get($section, 'summary', data_get($section, 'description', __('capell-theme-blog::sections.hero.summary')));
@@ -23,7 +21,7 @@
         ]);
     }
 
-    $mediaUrl = PublicUrlSanitizer::sanitize(data_get($section, 'mediaUrl', data_get($section, 'media_url')));
+    $mediaUrl = \Capell\Core\Support\Security\PublicUrlSanitizer::sanitize(data_get($section, 'mediaUrl', data_get($section, 'media_url')));
     $mediaAlt = data_get($section, 'mediaAlt', data_get($section, 'media_alt'));
 @endphp
 
@@ -36,13 +34,9 @@
 
         <div class="eser-actions">
             @foreach ($actions as $action)
-                @php
-                    $safeActionUrl = PublicUrlSanitizer::sanitize(data_get($action, 'url', '/')) ?? '/';
-                @endphp
-
                 <a
                     class="eser-button {{ data_get($action, 'style') === 'secondary' ? 'eser-button-quiet' : '' }}"
-                    href="{{ $safeActionUrl }}"
+                    href="{{ \Capell\Core\Support\Security\PublicUrlSanitizer::sanitize(data_get($action, 'url', '/')) ?? '/' }}"
                 >
                     {{ data_get($action, 'label') }}
                 </a>

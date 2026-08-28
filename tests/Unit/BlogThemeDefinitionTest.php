@@ -129,10 +129,11 @@ it('redefines the publication palette tokens when the reader prefers dark mode',
 
 it('exposes the blog identity control and consumes it in CSS', function (): void {
     $definition = BlogThemeServiceProvider::definition();
-    $schema = $definition->frontend['editor'];
+    $groups = $definition->frontendEditorGroups();
+    $tokens = $definition->frontendEditorTokens();
 
-    expect($schema['groups']['identity'])->toBe(['readingMeasure'])
-        ->and($schema['tokens']['readingMeasure']['options'])->toBe(['intimate', 'classic', 'wide']);
+    expect($groups['identity'])->toBe(['readingMeasure'])
+        ->and($tokens['readingMeasure']['options'])->toBe(['intimate', 'classic', 'wide']);
 
     foreach ($definition->presets as $preset) {
         expect($preset->values['readingMeasure'] ?? null)->toBe('classic');
