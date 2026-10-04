@@ -10,8 +10,6 @@ Theme Blog provides a reading-first Blade presentation with serif typography, pu
 
 Admins select Blog through theme management, preview it, and adjust shared theme settings. Public pages use its editorial presets and package-owned publication widgets.
 
-Evidence: [`src/BlogThemeServiceProvider.php`](src/BlogThemeServiceProvider.php), [`src/Support/Demo/BlogDemoContent.php`](src/Support/Demo/BlogDemoContent.php), [`tests/Unit/BlogThemeDefinitionTest.php`](tests/Unit/BlogThemeDefinitionTest.php), [`capell.json`](capell.json), [`src/Manifest/ThemeManagementPageContribution.php`](src/Manifest/ThemeManagementPageContribution.php), [`docs/overview.admin.md`](docs/overview.admin.md).
-
 Status details:
 
 - Status: Available
@@ -26,8 +24,6 @@ Status details:
 **For developers:** The provider extends the Foundation default theme and registers Blog definitions, presets, assets, and layout-widget renderables through shared registries.
 
 **For teams:** Writers and publication teams get a consistent long-form reading layout while keeping text and images in normal Capell content records.
-
-Evidence: [`src/BlogThemeServiceProvider.php`](src/BlogThemeServiceProvider.php), [`tests/Unit/BlogThemeDefinitionTest.php`](tests/Unit/BlogThemeDefinitionTest.php), [`tests/Unit/PublicOutputSafetyTest.php`](tests/Unit/PublicOutputSafetyTest.php), [`docs/overview.admin.md`](docs/overview.admin.md), [`src/Support/Demo/BlogDemoContent.php`](src/Support/Demo/BlogDemoContent.php).
 
 ## Screens And Workflow
 
@@ -159,6 +155,5 @@ This theme has no schema impact. It relies on core Capell site, page, locale, an
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
 - Related packages: [Theme Foundation](../theme-foundation/README.md), [Newsletter](../newsletter/README.md).
-- Focused tests: `vendor/bin/pest packages/theme-blog/tests --configuration=phpunit.xml`.
 
 <!-- prettier-ignore-end -->
