@@ -52,6 +52,7 @@ Desktop, tablet, and mobile variants remain defined in the screenshot contract; 
 ### Service providers
 
 - `Capell\ThemeBlog\BlogThemeServiceProvider`
+- `Capell\ThemeBlog\Providers\ConsoleServiceProvider`
 
 ### Actions
 

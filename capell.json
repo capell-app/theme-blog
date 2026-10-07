@@ -24,8 +24,8 @@
         "conflicts": []
     },
     "providers": {
-        "metadata": [],
-        "install": [],
+        "metadata": ["Capell\\ThemeBlog\\BlogThemeServiceProvider"],
+        "install": ["Capell\\ThemeBlog\\Providers\\ConsoleServiceProvider"],
         "runtime": ["Capell\\ThemeBlog\\BlogThemeServiceProvider"],
         "admin": [],
         "frontend": []

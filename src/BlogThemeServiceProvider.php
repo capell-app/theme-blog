@@ -11,13 +11,13 @@ use Capell\Core\ThemeStudio\Data\ThemeDefinitionData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
+use Capell\FoundationTheme\Support\Providers\AbstractThemeServiceProvider;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
 use Capell\FoundationTheme\Support\Providers\RegistersOptionalThemeSectionAvailability;
-use Capell\ThemeBlog\Console\Commands\DemoCommand;
-use Illuminate\Support\ServiceProvider;
+use Capell\ThemeBlog\Providers\ConsoleServiceProvider;
 use Override;
 
-final class BlogThemeServiceProvider extends ServiceProvider
+final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
 {
     use RegistersLayoutNativeThemeDefaults;
     use RegistersOptionalThemeSectionAvailability;
@@ -36,7 +36,6 @@ final class BlogThemeServiceProvider extends ServiceProvider
             previewImage: '/vendor/capell/themes/blog.webp',
             tags: ['Editorial', 'Serif', 'Typography', 'Style', 'Print'],
             bestFit: ['Publications & journals', 'Writers & essayists', 'Design studios', 'Editorial brands', 'Any site wanting a print-grade serif voice'],
-            includedSections: ['navigation', 'hero', 'essay-index', 'issue-archive', 'author-profiles', 'subscription-panel', 'editorial-statement', 'serialized-chapters', 'issue-contents', 'quote-context', 'contextual-glossary', 'scroll-position-menu', 'features', 'proof', 'content-listing', 'cta', 'footer'],
             presets: [
                 new ThemePresetData(
                     key: self::THEME_KEY,
@@ -91,9 +90,9 @@ final class BlogThemeServiceProvider extends ServiceProvider
                     ],
                 ),
             ],
+            includedSections: ['navigation', 'hero', 'essay-index', 'issue-archive', 'author-profiles', 'subscription-panel', 'editorial-statement', 'serialized-chapters', 'issue-contents', 'quote-context', 'contextual-glossary', 'scroll-position-menu', 'features', 'proof', 'content-listing', 'cta', 'footer'],
             assets: ['css' => 'vendor/capell/themes/blog.css'],
             runtime: FrontendRuntime::Blade,
-            extends: 'default',
             frontend: [
                 'sectionVariants' => [
                     'essay-index' => ['default', 'marginalia'],
@@ -109,18 +108,21 @@ final class BlogThemeServiceProvider extends ServiceProvider
                     tokens: ['readingMeasure' => ['options' => ['intimate', 'classic', 'wide']]],
                 ),
             ],
+            extends: 'default',
         );
     }
 
     #[Override]
-    public function register(): void {}
-
-    public function boot(ThemeRegistry $registry): void
+    public function register(): void
     {
-        if ($this->app->runningInConsole()) {
-            $this->commands([DemoCommand::class]);
-        }
+        parent::register();
 
+        $this->app->register(ConsoleServiceProvider::class);
+    }
+
+    #[Override]
+    protected function bootTheme(ThemeRegistry $registry): void
+    {
         $this->registerOptionalThemeSectionAvailability(
             viewName: 'capell-theme-blog::widget.section',
             packageBySection: ['subscription-panel' => 'capell-app/newsletter'],

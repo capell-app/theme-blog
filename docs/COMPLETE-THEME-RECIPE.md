@@ -31,10 +31,8 @@ per-family widget/section specs) when building or leveling up a theme.
   `theme-foundation` itself keeps the older `Capell\FoundationTheme\` root,
   since it predates the convention).
 - `autoload-dev`: `Capell\ThemeBlog\Tests\` → `tests/`.
-- Register the package in the monorepo workflow per `CLAUDE.md`: root
-  Composer autoload/autoload-dev, `composer.local.json` overlay mapping,
-  root package index/docs, `docs/themes.json` catalogue entry, and
-  `tests/Pest.php`.
+- Install the theme in your Capell application through Composer; Laravel
+  discovers the service provider declared in the package metadata.
 
 ## 3. Service provider (`BlogThemeServiceProvider.php`)
 
