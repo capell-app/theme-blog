@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\Support\Renderables\RenderableRegistry;
+use Capell\Core\ThemeStudio\Actions\ResolveBrandProfileAction;
+use Capell\Core\ThemeStudio\Assets\ThemeTokenRenderer;
+use Capell\Core\ThemeStudio\Data\BrandProfileData;
+use Capell\Core\ThemeStudio\Data\ThemeOverrideData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageDefinition;
+use Capell\LayoutBuilder\Models\Widget;
+use Capell\Tests\Support\RenderedHtml;
 use Capell\ThemeBlog\BlogThemeServiceProvider;
 use Capell\ThemeBlog\Health\ThemeBlogHealthCheck;
 use Capell\ThemeBlog\Support\Demo\BlogDemoContent;
@@ -34,7 +40,8 @@ it('checks every live layout-native view without requiring inherited chrome', fu
         ->and($result->message)->toBe('All required theme Blade views are present.');
 });
 
-it('boots definition-only and registers only blog-owned layout widget keys', function (): void {
+it('renders editor copy through the registered blog widget handlers', function (): void {
+    CapellCore::forcePackageInstalled('capell-app/theme-foundation');
     CapellCore::forcePackageInstalled(BlogThemeServiceProvider::$packageName);
 
     $themeRegistry = resolve(ThemeRegistry::class);
@@ -42,10 +49,23 @@ it('boots definition-only and registers only blog-owned layout widget keys', fun
     $provider->register();
     $provider->boot($themeRegistry);
 
-    expect($themeRegistry->has(BlogThemeServiceProvider::THEME_KEY))->toBeTrue()
-        ->and($themeRegistry->has(BlogThemeServiceProvider::THEME_KEY))->toBeTrue()
-        ->and(resolve(RenderableRegistry::class)->get('layout-widget', 'capell.widget.blog.hero')->blade)
-        ->toBe('capell-theme-blog::widget.section');
+    expect($themeRegistry->has(BlogThemeServiceProvider::THEME_KEY))->toBeTrue();
+
+    foreach (['hero'] as $type) {
+        $entry = resolve(RenderableRegistry::class)->get('layout-widget', 'capell.widget.blog.' . $type);
+        $widget = new Widget(['meta' => [
+            'type' => $type,
+            'heading' => 'An editor-owned section',
+            'summary' => 'Visible copy from the registered widget.',
+            'items' => [],
+        ]]);
+        $viewName = $entry->blade;
+        throw_unless(is_string($viewName) && view()->exists($viewName), RuntimeException::class, 'Expected a renderable widget view.');
+        $document = new RenderedHtml(view($viewName, ['widget' => $widget])->render());
+
+        expect($document->count('//*[self::h1 or self::h2][normalize-space(.)="An editor-owned section"]'))->toBe(1)
+            ->and($document->count('//p[normalize-space(.)="Visible copy from the registered widget."]'))->toBe(1);
+    }
 });
 
 it('seeds a scoped publication frame with portable page copy after the hero', function (): void {
@@ -127,7 +147,7 @@ it('redefines the publication palette tokens when the reader prefers dark mode',
         ->and($css)->toContain('color-scheme: dark;');
 });
 
-it('exposes the blog identity control and consumes it in CSS', function (): void {
+it('renders each blog identity choice and rejects unsupported choices', function (): void {
     $definition = BlogThemeServiceProvider::definition();
     $groups = $definition->frontendEditorGroups();
     $tokens = $definition->frontendEditorTokens();
@@ -139,6 +159,28 @@ it('exposes the blog identity control and consumes it in CSS', function (): void
         expect($preset->values['readingMeasure'] ?? null)->toBe('classic');
     }
 
+    foreach ($tokens['readingMeasure']['options'] as $option) {
+        $profile = ResolveBrandProfileAction::run(
+            new BrandProfileData,
+            $definition,
+            new ThemeOverrideData(themeKey: $definition->key, values: ['readingMeasure' => $option]),
+        );
+        $rendered = (new ThemeTokenRenderer)->css($profile);
+        preg_match('/--theme-reading-measure\s*:\s*([^;]+);/', $rendered, $declaration);
+
+        expect($declaration[1] ?? null)->toBe($option);
+    }
+
+    $invalid = ResolveBrandProfileAction::run(
+        new BrandProfileData,
+        $definition,
+        new ThemeOverrideData(themeKey: $definition->key, values: ['readingMeasure' => 'unsupported-choice']),
+    );
+
+    expect((new ThemeTokenRenderer)->css($invalid))->not->toContain('--theme-reading-measure');
+});
+
+it('consumes the blog identity options in the theme stylesheet', function (): void {
     $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-blog.css');
 
     foreach (['intimate', 'classic', 'wide'] as $option) {
