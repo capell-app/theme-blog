@@ -45,8 +45,8 @@
 
         @if (filled($mediaUrl))
             <figure class="eser-hero-figure">
-                <img
-                    src="{{ $mediaUrl }}"
+                <x-capell::image-source
+                    :image="$mediaUrl"
                     alt="{{ $mediaAlt ?? $heading }}"
                     width="1600"
                     height="900"

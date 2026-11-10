@@ -29,8 +29,8 @@
                         title="{{ trim(($attributionRole ? $attributionRole . ' — ' : '') . $attributionName) }}"
                     >
                         @if (filled($attributionImage))
-                            <img
-                                src="{{ $attributionImage }}"
+                            <x-capell::image-source
+                                :image="$attributionImage"
                                 alt="{{ $attributionName }}"
                                 width="56"
                                 height="56"

@@ -9,7 +9,7 @@
     "description": "Print-voice serif typography, generous measure, nothing shouting. For essayists and journals where the words are the design.",
     "product": {
         "group": "Capell Themes",
-        "tier": "premium",
+        "tier": "free",
         "bundle": "themes"
     },
     "namespace": "Capell\\ThemeBlog",
@@ -115,19 +115,35 @@
         }
     ],
     "commercial": {
-        "proposedLicense": "paid",
+        "proposedLicense": "free",
         "requestedCertification": "first-party",
-        "supportPolicy": "priority",
-        "privateDocsRequested": true
+        "supportPolicy": "capell-first-party",
+        "privateDocsRequested": false
     },
     "marketplace": {
         "summary": "Print-voice serif typography, generous measure, nothing shouting, for essayists and journals where the words are the design.",
         "description": "Blog provides a distinct theme definition, demo command, marketplace metadata, and public-safe Blade views for essayists, journals, and newsletter-to-site writers who want a reading experience people finish.",
+        "problem": "Essayists find it difficult to give longer writing a comfortable home on the web.",
+        "outcome": "A writer’s site has a focused reading environment for published essays.",
+        "faq": [
+            {
+                "question": "How does Blog present long articles?",
+                "answer": "It uses a reading-focused layout with serif typography and a focused content measure."
+            },
+            {
+                "question": "Can Blog be previewed before applying it?",
+                "answer": "Yes. Preview the theme on existing content before applying it to the selected site."
+            },
+            {
+                "question": "Will Blog let me restore the previous theme?",
+                "answer": "Reapply the site’s previous theme to restore its selection. Shared Theme Studio settings saves can affect public pages."
+            }
+        ],
         "screenshots": [
             {
                 "path": "docs/assets/marketplace/extension-card.jpg",
                 "alt": "Blog marketplace card preview",
-                "caption": "Blog premium theme card"
+                "caption": "Blog theme card"
             },
             {
                 "path": "docs/screenshots/blog-homepage.webp",

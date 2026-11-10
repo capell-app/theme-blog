@@ -43,8 +43,8 @@
 
                         <div>
                             @if ($isFeatured)
-                                <img
-                                    src="{{ $itemImage }}"
+                                <x-capell::image-source
+                                    :image="$itemImage"
                                     alt="{{ $itemAlt }}"
                                     width="1400"
                                     height="600"

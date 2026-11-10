@@ -28,8 +28,8 @@
 
                     <article>
                         @if (filled($itemImage))
-                            <img
-                                src="{{ $itemImage }}"
+                            <x-capell::image-source
+                                :image="$itemImage"
                                 alt="{{ $itemAlt }}"
                                 width="104"
                                 height="104"

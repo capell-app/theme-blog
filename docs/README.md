@@ -1,6 +1,6 @@
 # Theme Blog Docs
 
-A premium Capell theme with print-voice serif typography and a generous measure — for essayists and journals where the words are the design.
+A free Capell theme with print-voice serif typography and a generous measure — for essayists and journals where the words are the design.
 
 Start at the [package README](../README.md) when deciding whether to install this package. Use the docs below for setup, extension, debugging, and verification details.
 
