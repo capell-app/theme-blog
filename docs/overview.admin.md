@@ -23,7 +23,7 @@ To recover the previous design, reopen the previous theme's management entry, se
 
 - Built on **Foundation Theme** - install that first.
 - Private theme preview keeps the current site theme selected until you choose **Apply**.
-- Pairs well with Blog for your articles.
+- The separate Blog package has no built-in connection to this theme; install it only if you also want its article features.
 
 ## Try fictional demo content safely
 

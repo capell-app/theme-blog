@@ -6,7 +6,7 @@
     "kind": "theme",
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
-    "description": "Print-voice serif typography, generous measure, nothing shouting. For essayists and journals where the words are the design.",
+    "description": "Single-column essay theme in book-style serif lettering on cream, with a dark Midnight Edition look.",
     "product": {
         "group": "Capell Themes",
         "tier": "free",
@@ -55,7 +55,7 @@
     },
     "settings": [],
     "permissions": [],
-    "capabilities": ["theme-blog", "theme-blog-frontend"],
+    "capabilities": [],
     "security": {
         "riskTier": "low",
         "publicSurface": {
@@ -121,63 +121,160 @@
         "privateDocsRequested": false
     },
     "marketplace": {
-        "summary": "Print-voice serif typography, generous measure, nothing shouting, for essayists and journals where the words are the design.",
-        "description": "Blog provides a distinct theme definition, demo command, marketplace metadata, and public-safe Blade views for essayists, journals, and newsletter-to-site writers who want a reading experience people finish.",
-        "problem": "Essayists find it difficult to give longer writing a comfortable home on the web.",
-        "outcome": "A writer’s site has a focused reading environment for published essays.",
+        "summary": "Your essays read in one plain column, with back-issue lists, author profiles and pull quotes to go with them.",
+        "description": "Writers and small journals whose essays are the whole page get one plain column of serif lettering, in cream or in the dark Midnight Edition look. Sections cover numbered essay lists, back issues, author profiles, pull quotes and a glossary, and you add each essay to a list by hand. Sections left empty print nothing, and the subscription panel needs the Newsletter package.",
+        "problem": "I write long essays and I want them to read like a printed page, not a web template.",
+        "outcome": "Readers get each essay in one plain column of book-style lettering, with back issues and author profiles to follow.",
         "faq": [
             {
-                "question": "How does Blog present long articles?",
-                "answer": "It uses a reading-focused layout with serif typography and a focused content measure."
+                "question": "Is there a dark look?",
+                "answer": "Yes. The dark look puts cream text on a warm near-black page. On a device set to dark mode, either look shows cream text on near-black with gold touches."
             },
             {
-                "question": "Can Blog be previewed before applying it?",
-                "answer": "Yes. Preview the theme on existing content before applying it to the selected site."
+                "question": "Do new essays appear in the lists on their own?",
+                "answer": "No. You add each new essay to a list by hand. A section left empty prints nothing."
             },
             {
-                "question": "Will Blog let me restore the previous theme?",
-                "answer": "Reapply the site’s previous theme to restore its selection. Shared Theme Studio settings saves can affect public pages."
+                "question": "Do I need the Newsletter package for the subscribe panel?",
+                "answer": "Yes. The subscription panel appears only when the Newsletter package is installed, and its email label and Subscribe button are fixed wording."
+            },
+            {
+                "question": "Can I preview Blog before applying it?",
+                "answer": "Yes. Preview the theme on existing content before applying it to the selected site, and its current theme stays selected until you choose Apply."
+            },
+            {
+                "question": "Can I go back to my old theme after applying Blog?",
+                "answer": "Yes. Reapply the site's previous theme to restore its selection. Saving shared Theme Studio settings can still change public pages that use the theme, so treat those edits as live."
             }
         ],
         "screenshots": [
             {
                 "path": "docs/assets/marketplace/extension-card.jpg",
-                "alt": "Blog marketplace card preview",
-                "caption": "Blog theme card"
+                "alt": "Blog listing card drawn as a green wireframe page with a header bar, lines of text, an image block and an orange card",
+                "caption": "Generic listing artwork for the package, not the theme's real look."
             },
             {
                 "path": "docs/screenshots/blog-homepage.webp",
-                "alt": "Blog Homepage demo page screenshot",
-                "caption": "Blog Homepage page"
+                "alt": "Essay journal homepage on a cream page with a featured essay, back issues, author profiles and a subscribe panel",
+                "caption": "Essays, back issues, authors and a subscribe panel run down a single column."
             },
             {
                 "path": "docs/screenshots/blog-directory.webp",
-                "alt": "Blog Directory demo page screenshot",
-                "caption": "Blog Directory page"
+                "alt": "Essay index page with a featured essay and wide photograph, a numbered list of essays and an archive list with photos",
+                "caption": "The essay index lists each piece with its author and date."
             },
             {
                 "path": "docs/screenshots/blog-detail.webp",
-                "alt": "Blog Detail demo page screenshot",
-                "caption": "Blog Detail page"
+                "alt": "Single essay page with a title, byline, wide photograph, more essays from the issue and author profiles",
+                "caption": "An essay page links on to the rest of its issue and to its authors."
             },
             {
                 "path": "docs/screenshots/blog-empty.webp",
-                "alt": "Blog Empty State demo page screenshot",
-                "caption": "Blog Empty State page"
+                "alt": "Essay index with a Nothing published here yet message, a list of back issues and a link to browse the archive",
+                "caption": "An empty index shows a message and points readers to past issues."
             },
             {
                 "path": "docs/screenshots/blog-not-found.webp",
-                "alt": "Blog 404 State demo page screenshot",
-                "caption": "Blog 404 State page"
+                "alt": "Not-found page headed That page could not be found with buttons home and to the essays and a list of suggested pages",
+                "caption": "A missing page sends readers back to the homepage or the essays."
             },
             {
                 "path": "docs/screenshots/blog-cta.webp",
-                "alt": "Blog Conversion CTA demo page screenshot",
-                "caption": "Blog Conversion CTA page"
+                "alt": "Subscription page with a heading, three subscription options with prices and an email address field",
+                "caption": "Subscription options and an email field, shown when the Newsletter package is installed."
             }
         ],
         "categories": ["frontend", "themes"]
     },
     "extends": "default",
-    "themeKey": "blog"
+    "themeKey": "blog",
+    "contributionTraceability": {
+        "contributions": [
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.author-profiles",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.content-listing",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.contextual-glossary",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.cta",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.editorial-statement",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.essay-index",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.features",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.footer",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.hero",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.issue-archive",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.issue-contents",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.navigation",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.proof",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.quote-context",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.scroll-position-menu",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.serialized-chapters",
+                "providerBucket": "runtime"
+            },
+            {
+                "type": "content-widget",
+                "key": "renderable:layout-widget:capell.widget.blog.subscription-panel",
+                "providerBucket": "runtime"
+            }
+        ]
+    }
 }

@@ -27,7 +27,7 @@ it('defines the blog layout-native contract', function (): void {
         ->and($definition->presets)->toHaveCount(2)
         ->and($definition->presets[0]->key)->toBe('blog')
         ->and($definition->presets[0]->values['headingFont'])->toBe('playfair')
-        ->and($definition->presets[0]->values['bodyFont'])->toBe('playfair')
+        ->and($definition->presets[0]->values['bodyFont'])->toBe('source-serif')
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->extends)->toBe('default')
         ->and(ThemeBlogHealthCheck::compatibleCapellApiVersion())->toBe('^1.0');

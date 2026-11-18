@@ -55,7 +55,7 @@
     background: var(--eser-paper);
     color: var(--eser-ink);
     container: eser-tokens / normal;
-    font-family: var(--theme-body-font, 'Playfair Display'), Georgia, serif;
+    font-family: var(--theme-body-font, 'Source Serif 4'), Georgia, serif;
     font-kerning: normal;
     font-optical-sizing: auto;
     font-size: 1.0625rem;
@@ -92,7 +92,7 @@
  * to read as "undesigned"; supporting browsers apply it, others silently
  * keep today's spacing.
  */
-.eser-hero h1 {
+.eser-hero :is(h1, h2) {
     text-box: trim-both cap alphabetic;
 }
 
@@ -395,7 +395,7 @@
 
 .eser-eyebrow {
     color: var(--eser-accent-quiet);
-    font-family: var(--theme-body-font, 'Playfair Display'), Georgia, serif;
+    font-family: var(--theme-body-font, 'Source Serif 4'), Georgia, serif;
     font-size: 0.9rem;
     font-style: italic;
     letter-spacing: 0.02em;
@@ -425,7 +425,7 @@
 
 /* -------------------------------------------------------------------- hero */
 
-.eser-hero h1 {
+.eser-hero :is(h1, h2) {
     font-size: clamp(2.6rem, 6vw, 4.25rem);
     letter-spacing: -0.025em;
     line-height: 1.05;
@@ -440,7 +440,7 @@
  * cut (not an interpolated mid-point) rather than trusting interpolation.
  */
 @supports (font-variation-settings: 'opsz' 144) {
-    .eser-hero h1 {
+    .eser-hero :is(h1, h2) {
         font-variation-settings: 'opsz' 144;
     }
 }
@@ -1212,7 +1212,7 @@
    fallback. Pure CSS; `:focus-visible` keeps it keyboard-reachable (§0.5). */
 .eser-quote-context-medallion-trigger::after {
     background: var(--eser-ink);
-    border-radius: 0.2rem;
+    border-radius: var(--theme-radius-value, 0.2rem);
     bottom: calc(100% + 0.6rem);
     color: var(--eser-paper);
     content: attr(title);
@@ -1262,7 +1262,7 @@
    reading the same string from the mirrored `data-definition` attribute. */
 .eser-glossary-term::after {
     background: var(--eser-ink);
-    border-radius: 0.2rem;
+    border-radius: var(--theme-radius-value, 0.2rem);
     bottom: calc(100% + 0.4rem);
     color: var(--eser-paper);
     content: attr(data-definition);
@@ -1379,20 +1379,13 @@
 /*
  * A beautiful printed essay: quiet ink-on-paper, the lead drop cap intact,
  * chrome (nav, CTA, forms, skip link, scroll-progress bar) stripped out
- * entirely, and a running footer carrying the site's URL so a printed page
- * always finds its way back online. `.eser-dropcap::first-letter` needs no
+ * entirely. `.eser-dropcap::first-letter` needs no
  * changes here — `::first-letter` is a static, print-safe pseudo-element
  * and renders identically on paper.
  */
 @media print {
     @page {
         margin: 2.5cm 1.75cm;
-
-        @bottom-center {
-            color: #555555;
-            content: 'Editorial \2014 printed from ' string(site-url);
-            font-size: 8pt;
-        }
     }
 
     .eser-shell {
@@ -1479,25 +1472,6 @@
         content: ' (' attr(href) ')';
         font-size: 0.85em;
         font-weight: 400;
-    }
-
-    /*
-     * In-flow printed byline fallback for engines that don't honour `@page`
-     * margin boxes or the `string()` running-content function (Safari's
-     * print pipeline, some PDF renderers). Hidden on screen, shown only
-     * in print, so no Blade change is needed — no existing footer anchor
-     * in page.blade.php carries the site URL, and adding one purely for a
-     * CSS fallback would be overkill next to a pseudo-element.
-     */
-    .eser-shell::after {
-        border-top: 1px solid #cccccc;
-        color: #555555;
-        content: 'Printed essay \2014 view online at capell.app';
-        display: block;
-        font-size: 8pt;
-        margin-top: 2rem;
-        padding-top: 0.75rem;
-        text-align: center;
     }
 }
 

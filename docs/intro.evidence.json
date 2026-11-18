@@ -1,0 +1,77 @@
+[
+    {
+        "claim": "An essay here runs down a single column of book-style lettering on a warm cream page, for a writer or a small journal whose words are the site.",
+        "evidence": [
+            "resources/css/theme-blog.css",
+            "src/BlogThemeServiceProvider.php",
+            "resources/views/page.blade.php"
+        ]
+    },
+    {
+        "claim": "The everyday look has near-black text with rust-brown and deep green touches.",
+        "evidence": ["src/BlogThemeServiceProvider.php"]
+    },
+    {
+        "claim": "The dark look puts cream text on a warm near-black page.",
+        "evidence": ["src/BlogThemeServiceProvider.php"]
+    },
+    {
+        "claim": "Around the essays you get numbered essay lists, back-issue lists, author profiles and a glossary whose terms show their definitions when a reader points at them.",
+        "evidence": [
+            "src/BlogThemeServiceProvider.php",
+            "resources/views/sections/essay-index.blade.php",
+            "resources/views/sections/issue-archive.blade.php",
+            "resources/views/sections/author-profiles.blade.php",
+            "resources/views/sections/contextual-glossary.blade.php",
+            "resources/css/theme-blog.css"
+        ]
+    },
+    {
+        "claim": "A pull quote is set large in the running text, with a small portrait or the speaker's initial beside it.",
+        "evidence": [
+            "resources/views/sections/quote-context.blade.php",
+            "resources/css/theme-blog.css"
+        ]
+    },
+    {
+        "claim": "You can make the text column narrow, classic or wide.",
+        "evidence": [
+            "src/BlogThemeServiceProvider.php",
+            "resources/css/theme-blog.css"
+        ]
+    },
+    {
+        "claim": "You build pages from these sections in Layout Builder, the page builder, and add each new essay to a list by hand.",
+        "evidence": [
+            "composer.json",
+            "src/BlogThemeServiceProvider.php",
+            "resources/views/widget/section.blade.php",
+            "resources/views/sections/essay-index.blade.php",
+            "resources/views/sections/issue-archive.blade.php",
+            "resources/views/sections/content-listing.blade.php"
+        ]
+    },
+    {
+        "claim": "A section left empty prints nothing.",
+        "evidence": [
+            "resources/views/sections/essay-index.blade.php",
+            "resources/views/sections/issue-archive.blade.php",
+            "resources/views/widget/section.blade.php"
+        ]
+    },
+    {
+        "claim": "The subscription panel appears only when the Newsletter package is installed, and its email label and Subscribe button are fixed wording.",
+        "evidence": [
+            "src/BlogThemeServiceProvider.php",
+            "resources/views/sections/subscription-panel.blade.php",
+            "resources/lang/en/sections.php"
+        ]
+    },
+    {
+        "claim": "On a device set to dark mode, either look shows cream text on near-black with gold touches.",
+        "evidence": [
+            "resources/css/theme-blog.css",
+            "resources/views/page.blade.php"
+        ]
+    }
+]

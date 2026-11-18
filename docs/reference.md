@@ -6,7 +6,7 @@ Developer reference for `capell-app/theme-blog`. Start with the [README](../READ
 
 ## Package Details
 
-Theme Blog is an **Available**, **No schema impact** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-blog` and extends these surfaces: frontend.
+Theme Blog is an **Available** Capell theme in the **Capell Themes** product group. It ships as `capell-app/theme-blog` and extends these surfaces: frontend.
 
 - Status: Available
 - Tier: free

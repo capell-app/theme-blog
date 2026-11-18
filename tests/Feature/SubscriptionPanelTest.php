@@ -35,6 +35,7 @@ it('renders a disabled recovery state when Newsletter is unavailable', function 
         'section' => [
             'heading' => 'Subscribe to the Review',
             'action' => '/subscribe',
+            'formNote' => 'Your address is used only to deliver the Review.',
         ],
     ])->render();
 
@@ -62,6 +63,7 @@ it('posts through the Newsletter integration without exposing email in the URL',
         'section' => [
             'heading' => 'Subscribe to the Review',
             'action' => '/subscribe',
+            'formNote' => 'Your address is used only to deliver the Review.',
         ],
     ])->render();
 

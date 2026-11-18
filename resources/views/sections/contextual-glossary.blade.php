@@ -1,7 +1,9 @@
 @php
-    $heading = data_get($section, 'heading', __('capell-theme-blog::sections.contextual_glossary.heading'));
-    $summary = data_get($section, 'summary', __('capell-theme-blog::sections.contextual_glossary.summary'));
+    $heading = data_get($section, 'heading');
+    $summary = data_get($section, 'summary');
     $terms = collect(data_get($section, 'terms', []));
+    $eyebrow = data_get($section, 'eyebrow', data_get($section, 'kicker'));
+    $hasContent = filled($heading) || filled($summary) || $terms->isNotEmpty();
 @endphp
 
 {{--
@@ -21,47 +23,53 @@
     `compact` variant (contextual-glossary--compact.blade.php) renders the
     same terms as a dense two-column strip for a shorter aside placement.
 --}}
-<section
-    id="contextual-glossary"
-    class="eser-section"
->
-    <div class="eser-section-inner">
-        <p class="eser-eyebrow">{{ __('capell-theme-blog::sections.contextual_glossary.eyebrow') }}</p>
-        <h2>{{ $heading }}</h2>
-        <hr class="eser-heading-rule" />
-        @if (filled($summary))
-            <p class="eser-summary">{{ $summary }}</p>
-        @endif
+@if ($hasContent)
+    <section
+        id="contextual-glossary"
+        class="eser-section"
+    >
+        <div class="eser-section-inner">
+            @if (filled($eyebrow))
+                <p class="eser-eyebrow">{{ $eyebrow }}</p>
+            @endif
+            @if (filled($heading))
+                <h2>{{ $heading }}</h2>
+                <hr class="eser-heading-rule" />
+            @endif
+            @if (filled($summary))
+                <p class="eser-summary">{{ $summary }}</p>
+            @endif
 
-        @if ($terms->isNotEmpty())
-            <p class="eser-glossary-run-in">
-                @foreach ($terms as $term)
-                    @php
+            @if ($terms->isNotEmpty())
+                <p class="eser-glossary-run-in">
+                    @foreach ($terms as $term)
+                        @php
                         $termLabel = data_get($term, 'term', '');
                         $definition = data_get($term, 'definition', '');
                     @endphp
-                    <dfn
-                        class="eser-glossary-term"
-                        tabindex="0"
-                        title="{{ $definition }}"
-                        data-definition="{{ $definition }}"
-                        >{{ $termLabel }}</dfn
-                    >{{ $loop->last ? '.' : ', ' }}
-                @endforeach
-            </p>
+                        <dfn
+                            class="eser-glossary-term"
+                            tabindex="0"
+                            title="{{ $definition }}"
+                            data-definition="{{ $definition }}"
+                            >{{ $termLabel }}</dfn
+                        >{{ $loop->last ? '.' : ', ' }}
+                    @endforeach
+                </p>
 
-            <dl class="eser-glossary-list">
-                @foreach ($terms as $term)
-                    <div class="eser-glossary-list-item">
-                        <dt class="eser-glossary-list-term">
-                            {{ data_get($term, 'term', '') }}
-                        </dt>
-                        <dd class="eser-glossary-list-definition">
-                            {{ data_get($term, 'definition', '') }}
-                        </dd>
-                    </div>
-                @endforeach
-            </dl>
-        @endif
-    </div>
-</section>
+                <dl class="eser-glossary-list">
+                    @foreach ($terms as $term)
+                        <div class="eser-glossary-list-item">
+                            <dt class="eser-glossary-list-term">
+                                {{ data_get($term, 'term', '') }}
+                            </dt>
+                            <dd class="eser-glossary-list-definition">
+                                {{ data_get($term, 'definition', '') }}
+                            </dd>
+                        </div>
+                    @endforeach
+                </dl>
+            @endif
+        </div>
+    </section>
+@endif

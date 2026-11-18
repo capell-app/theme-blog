@@ -2,8 +2,10 @@
     // §0.3 payload cap: a heading map is a short curated list well under any
     // §0.3 cap; no explicit cap needed. §0.1 determinism: link order is
     // plain document order from the payload, never computed/randomised.
-    $heading = data_get($section, 'heading', __('capell-theme-blog::sections.scroll_position_menu.heading'));
-    $items = collect(data_get($section, 'items', data_get($section, 'headings', [])));
+    $heading = data_get($section, 'heading');
+    $items = collect(data_get($section, 'items', data_get($section, 'headings', [])))
+        ->filter(fn (mixed $item): bool => filled(data_get($item, 'anchor', data_get($item, 'id'))) && filled(data_get($item, 'label', data_get($item, 'title'))))
+        ->values();
 @endphp
 
 {{--
@@ -18,28 +20,32 @@
     end (right); the `left-rail` variant (scroll-position-menu--left-rail.blade.php)
     docks it to the start.
 --}}
-<nav
-    id="scroll-position-menu"
-    class="eser-section eser-scroll-menu eser-scroll-menu-end"
-    data-scroll-spy
-    aria-label="{{ __('capell-theme-blog::sections.scroll_position_menu.aria_label') }}"
->
-    <div class="eser-section-inner eser-scroll-menu-inner">
-        <p class="eser-eyebrow">{{ $heading }}</p>
+@if ($items->isNotEmpty())
+    <nav
+        id="scroll-position-menu"
+        class="eser-section eser-scroll-menu eser-scroll-menu-end"
+        data-scroll-spy
+        aria-label="{{ __('capell-theme-blog::sections.scroll_position_menu.aria_label') }}"
+    >
+        <div class="eser-section-inner eser-scroll-menu-inner">
+            @if (filled($heading))
+                <p class="eser-eyebrow">{{ $heading }}</p>
+            @endif
 
-        @if ($items->isNotEmpty())
-            <ol class="eser-scroll-menu-list">
-                @foreach ($items as $item)
-                    @php
+            @if ($items->isNotEmpty())
+                <ol class="eser-scroll-menu-list">
+                    @foreach ($items as $item)
+                        @php
                         $anchor = ltrim((string) data_get($item, 'anchor', data_get($item, 'id', '')), '#');
                     @endphp
-                    <li>
-                        <a href="#{{ $anchor }}">
-                            {{ data_get($item, 'label', data_get($item, 'title', '')) }}
-                        </a>
-                    </li>
-                @endforeach
-            </ol>
-        @endif
-    </div>
-</nav>
+                        <li>
+                            <a href="#{{ $anchor }}">
+                                {{ data_get($item, 'label', data_get($item, 'title', '')) }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ol>
+            @endif
+        </div>
+    </nav>
+@endif

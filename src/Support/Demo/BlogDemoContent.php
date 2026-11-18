@@ -30,6 +30,24 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
     private const string EDITORS_EMAIL = 'editors@quire.example';
 
     /**
+     * The kicker line each section type carries in the demo. The views publish
+     * a kicker only when the owner supplies one.
+     *
+     * @var array<string, string>
+     */
+    private const array EYEBROWS = [
+        'essay-index' => 'The current issue',
+        'issue-archive' => 'Back issues',
+        'author-profiles' => 'The masthead',
+        'subscription-panel' => 'Subscribe',
+        'editorial-statement' => 'From the editors',
+        'features' => 'Long reads',
+        'content-listing' => 'More from the archive',
+        'proof' => 'Why readers stay',
+        'cta' => 'Keep reading',
+    ];
+
+    /**
      * @return array<int, ThemeDemoPageDefinition>
      */
     public function definitions(string $themeKey, string $themeName, string $baseUrl): array
@@ -75,6 +93,7 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
                 continue;
             }
 
+            $section = $this->withDemoCopy($type, $section);
             $occurrences[$type] = ($occurrences[$type] ?? 0) + 1;
             $key = sprintf('blog-%s-%s-%d', $type, $definition->surface, $occurrences[$type]);
             $widgets[] = [
@@ -110,6 +129,24 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
             ],
             widgets: $widgets,
         );
+    }
+
+    /**
+     * @param  array<string, mixed>  $section
+     * @return array<string, mixed>
+     */
+    private function withDemoCopy(string $type, array $section): array
+    {
+        if (isset(self::EYEBROWS[$type])) {
+            $section['eyebrow'] ??= self::EYEBROWS[$type];
+        }
+
+        return match ($type) {
+            'navigation' => [...$section, 'edition' => 'Quarterly essays · Print & digital'],
+            'footer' => [...$section, 'note' => 'Independent publishing for attentive readers.'],
+            'subscription-panel' => [...$section, 'formNote' => 'Your address is used only to deliver the Review. Unsubscribe from any issue.'],
+            default => $section,
+        };
     }
 
     /**

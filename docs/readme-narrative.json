@@ -1,36 +1,10 @@
 {
-    "whatThisPluginAdds": {
-        "text": "Theme Blog provides a reading-first Blade presentation with serif typography, publication page patterns, editorial sections, and a focused content measure.",
-        "evidence": [
-            "src/BlogThemeServiceProvider.php",
-            "src/Support/Demo/BlogDemoContent.php",
-            "tests/Unit/BlogThemeDefinitionTest.php",
-            "capell.json"
-        ]
-    },
-    "surfaceOutcome": {
-        "text": "Use Preview Theme Blog on existing content before Apply Theme Blog, which changes the selected site's public design; reapply its previous theme to restore that selection. Shared Theme Studio settings saves can affect public pages. For fictional demo content, name a disposable target with --sites and review --url and --languages; unscoped setup refuses existing sites, scoped repeats preserve site configuration unless --force deliberately replaces its theme, enabled state, requested site translations and domains, while demo pages, widgets and demo layouts are rewritten on scoped repeats.",
-        "evidence": [
-            "src/Manifest/ThemeManagementPageContribution.php",
-            "src/BlogThemeServiceProvider.php",
-            "tests/Unit/BlogThemeDefinitionTest.php",
-            "docs/overview.admin.md"
-        ]
-    },
     "whyItMatters": {
         "developers": {
             "text": "The provider extends the Foundation default theme and registers Blog definitions, presets, assets, and layout-widget renderables through shared registries.",
             "evidence": [
                 "src/BlogThemeServiceProvider.php",
                 "tests/Unit/BlogThemeDefinitionTest.php",
-                "tests/Unit/PublicOutputSafetyTest.php"
-            ]
-        },
-        "teams": {
-            "text": "Writers and publication teams get a consistent long-form reading layout while keeping text and images in normal Capell content records.",
-            "evidence": [
-                "docs/overview.admin.md",
-                "src/Support/Demo/BlogDemoContent.php",
                 "tests/Unit/PublicOutputSafetyTest.php"
             ]
         }

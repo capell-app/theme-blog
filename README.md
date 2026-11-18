@@ -2,28 +2,26 @@
 
 <!-- prettier-ignore-start -->
 
-## What It Does
+An essay here runs down a single column of book-style lettering on a warm cream page, for a writer or a small journal whose words are the site. The everyday look has near-black text with rust-brown and deep green touches. The dark look puts cream text on a warm near-black page.
 
-Theme Blog provides a reading-first Blade presentation with serif typography, publication page patterns, editorial sections, and a focused content measure.
+Around the essays you get numbered essay lists, back-issue lists, author profiles and a glossary whose terms show their definitions when a reader points at them. A pull quote is set large in the running text, with a small portrait or the speaker's initial beside it. You can make the text column narrow, classic or wide.
+
+You build pages from these sections in Layout Builder, the page builder, and add each new essay to a list by hand. A section left empty prints nothing. The subscription panel appears only when the Newsletter package is installed, and its email label and Subscribe button are fixed wording. On a device set to dark mode, either look shows cream text on near-black with gold touches.
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/extensions/theme-blog).
 - **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/extensions/theme-blog).
 - **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.72`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`.
 - **Install:** `composer require capell-app/theme-blog`.
 
-Use Preview Theme Blog on existing content before Apply Theme Blog, which changes the selected site's public design; reapply its previous theme to restore that selection. Shared Theme Studio settings saves can affect public pages. For fictional demo content, name a disposable target with --sites and review --url and --languages; unscoped setup refuses existing sites, scoped repeats preserve site configuration unless --force deliberately replaces its theme, enabled state, requested site translations and domains, while demo pages, widgets and demo layouts are rewritten on scoped repeats.
-
-## Who It Is For
-
-**For developers:** The provider extends the Foundation default theme and registers Blog definitions, presets, assets, and layout-widget renderables through shared registries.
-
-**For teams:** Writers and publication teams get a consistent long-form reading layout while keeping text and images in normal Capell content records.
-
 ## Quick Start
 
 1. Install the package: `composer require capell-app/theme-blog`.
 2. See it working on a disposable site: run `php artisan capell:theme-blog-demo --sites="Theme demo"`. Choose a new site name for your demo; keep customer sites for the Preview → Apply workflow above.
 3. Run `php artisan list` and verify the package command signatures are registered.
+
+## For Developers
+
+The provider extends the Foundation default theme and registers Blog definitions, presets, assets, and layout-widget renderables through shared registries.
 
 ## Configure
 

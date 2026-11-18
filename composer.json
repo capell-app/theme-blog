@@ -1,6 +1,6 @@
 {
     "name": "capell-app/theme-blog",
-    "description": "Blog is a first-party Capell theme for publications & journals, writers & essayists.",
+    "description": "Serif essay theme for writers and journals, with a cream look and a dark look, for Capell sites.",
     "type": "library",
     "license": "proprietary",
     "require": {

@@ -1,6 +1,9 @@
 @php
-    $heading = data_get($section, 'heading', __('capell-theme-blog::sections.cta.heading'));
-    $summary = data_get($section, 'summary', __('capell-theme-blog::sections.cta.summary'));
+    use Capell\Core\Support\Security\PublicUrlSanitizer;
+
+    $eyebrow = data_get($section, 'eyebrow', data_get($section, 'kicker'));
+    $heading = data_get($section, 'heading');
+    $summary = data_get($section, 'summary');
     $actions = collect(data_get($section, 'actions', []))
         ->filter(fn (mixed $action): bool => filled(data_get($action, 'label')))
         ->values();
@@ -8,35 +11,53 @@
     if ($actions->isEmpty()) {
         $actions = collect([
             [
-                'label' => data_get($section, 'label', __('capell-theme-blog::sections.cta.primary_label')),
-                'url' => data_get($section, 'url', '/'),
+                'label' => data_get($section, 'label'),
+                'url' => data_get($section, 'url'),
                 'style' => 'primary',
             ],
         ]);
     }
+
+    $actions = $actions
+        ->map(fn (mixed $action): array => [
+            'label' => data_get($action, 'label'),
+            'url' => PublicUrlSanitizer::sanitize(data_get($action, 'url', data_get($action, 'href'))),
+            'style' => data_get($action, 'style'),
+        ])
+        ->filter(fn (array $action): bool => filled($action['label']) && filled($action['url']))
+        ->values();
+    $hasContent = filled($eyebrow) || filled($heading) || filled($summary) || $actions->isNotEmpty();
 @endphp
 
-<section
-    id="cta"
-    class="eser-section eser-cta"
->
-    <div class="eser-section-inner">
-        <p class="eser-eyebrow">{{ __('capell-theme-blog::sections.cta.eyebrow') }}</p>
-        <h2>{{ $heading }}</h2>
-        <hr class="eser-heading-rule eser-heading-rule-accent" />
-        @if (filled($summary))
-            <p class="eser-summary">{{ $summary }}</p>
-        @endif
+@if ($hasContent)
+    <section
+        id="cta"
+        class="eser-section eser-cta"
+    >
+        <div class="eser-section-inner">
+            @if (filled($eyebrow))
+                <p class="eser-eyebrow">{{ $eyebrow }}</p>
+            @endif
+            @if (filled($heading))
+                <h2>{{ $heading }}</h2>
+                <hr class="eser-heading-rule eser-heading-rule-accent" />
+            @endif
+            @if (filled($summary))
+                <p class="eser-summary">{{ $summary }}</p>
+            @endif
 
-        <div class="eser-actions">
-            @foreach ($actions as $action)
-                <a
-                    class="eser-button {{ data_get($action, 'style') === 'secondary' ? 'eser-button-quiet' : '' }}"
-                    href="{{ \Capell\Core\Support\Security\PublicUrlSanitizer::sanitize(data_get($action, 'url', '/')) ?? '/' }}"
-                >
-                    {{ data_get($action, 'label') }}
-                </a>
-            @endforeach
+            @if ($actions->isNotEmpty())
+                <div class="eser-actions">
+                    @foreach ($actions as $action)
+                        <a
+                            class="eser-button {{ $action['style'] === 'secondary' ? 'eser-button-quiet' : '' }}"
+                            href="{{ $action['url'] }}"
+                        >
+                            {{ $action['label'] }}
+                        </a>
+                    @endforeach
+                </div>
+            @endif
         </div>
-    </div>
-</section>
+    </section>
+@endif

@@ -4,10 +4,10 @@
     "scenarios": {
         "default": {
             "source": {
-                "ref": "HEAD",
-                "commit": "adac26b4ce1e9e1de545f68a1ff272ff73111696",
+                "ref": "5e96d97fd7",
+                "commit": "5e96d97fd71723c621cc0fd4bd07217b2d799087",
                 "providers": {
-                    "BlogThemeServiceProvider.php": "a5452cde62e91cd76a9d86cf7b39bc25f4e4da8b7b19d7106cd33f5e8ebbe31e",
+                    "BlogThemeServiceProvider.php": "0f15ca76d29ffe460a58eafc200035fd2c98caa433f4cdd1ac1e7c75a5294077",
                     "Providers/ConsoleServiceProvider.php": "7e54272feb03c0317235a17e909d975a06e8d42d1972c9c0ac49b1dd4b0ac0b5"
                 },
                 "configure": null
@@ -676,12 +676,15 @@
                                             {
                                                 "description": "Blog visual preset for Capell Theme Studio.",
                                                 "key": "blog",
+                                                "layout": null,
                                                 "name": "Blog",
                                                 "previewImage": "/vendor/capell/themes/blog.webp",
+                                                "sectionVariants": [],
+                                                "typePairing": null,
                                                 "values": {
                                                     "accentColor": "#166534",
                                                     "alignment": "left",
-                                                    "bodyFont": "playfair",
+                                                    "bodyFont": "source-serif",
                                                     "cardDensity": "comfortable",
                                                     "cardStyle": "flat",
                                                     "foregroundColor": "#1a1a1a",
@@ -697,7 +700,8 @@
                                                     "readingMeasure": "classic",
                                                     "spacing": "airy",
                                                     "surfaceColor": "#faf8f4"
-                                                }
+                                                },
+                                                "version": 1
                                             }
                                         ],
                                         [
@@ -705,16 +709,17 @@
                                             {
                                                 "description": "A warm, inverted counterpart for late-night reading \u2014 cream ink on near-black with a warmed ember accent, keeping the serif, dramatic, airy, flat-card identity intact.",
                                                 "key": "midnight",
+                                                "layout": null,
                                                 "name": "Midnight Edition",
                                                 "previewImage": "/vendor/capell/themes/blog.webp",
+                                                "sectionVariants": [],
+                                                "typePairing": "newsreader+source-serif",
                                                 "values": {
                                                     "accentColor": "#c2703d",
                                                     "alignment": "left",
-                                                    "bodyFont": "playfair",
                                                     "cardDensity": "comfortable",
                                                     "cardStyle": "flat",
                                                     "foregroundColor": "#f3ede2",
-                                                    "headingFont": "playfair",
                                                     "headingScale": "expressive",
                                                     "layoutPresentation": "editorial",
                                                     "mediaTreatment": "framed",
@@ -726,7 +731,8 @@
                                                     "readingMeasure": "classic",
                                                     "spacing": "airy",
                                                     "surfaceColor": "#141110"
-                                                }
+                                                },
+                                                "version": 1
                                             }
                                         ]
                                     ],
@@ -990,7 +996,7 @@
                     ]
                 ],
                 "views": {
-                    "capell-theme-blog": ["<package>/src/../resources/views"]
+                    "capell-theme-blog": ["<package>/resources/views"]
                 }
             },
             "uninstalledSurfaces": {
