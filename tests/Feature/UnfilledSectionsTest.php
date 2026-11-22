@@ -10,12 +10,8 @@ use Capell\Tests\Support\UnfilledThemeSections;
  */
 $unfilled = UnfilledThemeSections::for(dirname(__DIR__, 2));
 
-it('publishes nothing for a content section placed without content', function (string $view) use ($unfilled): void {
-    expect($unfilled->published($view))->toBe(['text' => '', 'links' => [], 'media' => 0, 'controls' => 0]);
-})->with($unfilled->contentViews());
-
-it('publishes no placeholder or demo-page link, and no functional-section link or media, when unfilled', function (string $view) use ($unfilled): void {
-    expect($unfilled->violations($view))->toBe([]);
+it('publishes only allowed output when the section is unfilled', function (string $view) use ($unfilled): void {
+    $unfilled->assertUnfilledOutput($view);
 })->with($unfilled->views());
 
 it('renders owner data in a filled section', function (): void {

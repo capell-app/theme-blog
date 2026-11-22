@@ -1,7 +1,8 @@
 {
     "package": "theme-blog",
     "composerName": "capell-app/theme-blog",
-    "generatedFor": "deployment-screenshot-runner",
+    "generatedFor": "shared-capell-screenshot-runner",
+    "provenancePolicy": "runner-only-v1",
     "requiresInstalledPackage": true,
     "outputDirectory": "packages/theme-blog/docs/screenshots",
     "entries": [
