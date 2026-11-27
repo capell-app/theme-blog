@@ -6,6 +6,7 @@
     "kind": "theme",
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
+    "launchStatus": "hidden",
     "description": "Single-column essay theme in book-style serif lettering on cream, with a dark Midnight Edition look.",
     "product": {
         "group": "Capell Themes",
