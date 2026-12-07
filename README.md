@@ -10,7 +10,7 @@ You build pages from these sections in Layout Builder, the page builder, and add
 
 - **Price and availability:** Not yet listed on the Capell Marketplace; price and availability are published with the listing.
 - **Licence:** Published with the Marketplace listing.
-- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.72`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`.
+- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.87`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`.
 - **Install:** `composer require capell-app/theme-blog`.
 
 ## Quick Start
@@ -29,7 +29,7 @@ The provider extends the Foundation default theme and registers Blog definitions
 
 ## Limits And Pitfalls
 
-- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.72`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`.
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.87`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`.
 - Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
 - Custom write integrations must preserve invalidation for `theme-blog` cache tags.
 
