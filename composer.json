@@ -2,7 +2,7 @@
     "name": "capell-app/theme-blog",
     "description": "Serif essay theme for writers and journals, with a cream look and a dark look, for Capell sites.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": "^8.4",
         "capell-app/core": "^1.0.87",

@@ -9,7 +9,7 @@ Around the essays you get numbered essay lists, back-issue lists, author profile
 You build pages from these sections in Layout Builder, the page builder, and add each new essay to a list by hand. A section left empty prints nothing. The subscription panel appears only when the Newsletter package is installed, and its email label and Subscribe button are fixed wording. On a device set to dark mode, either look shows cream text on near-black with gold touches.
 
 - **Price and availability:** Not yet listed on the Capell Marketplace; price and availability are published with the listing.
-- **Licence:** Published with the Marketplace listing.
+- **Licence:** Published under MIT in `composer.json`.
 - **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.87`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`.
 - **Install:** `composer require capell-app/theme-blog`.
 
