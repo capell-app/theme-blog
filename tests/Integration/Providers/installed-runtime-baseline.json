@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "3c096a9940bb7f6d79d427014b15d6d3c7b7fcd2",
+                "commit": "f4496ed834caaa730118316f193a9933be650f64",
                 "providers": {
                     "BlogThemeServiceProvider.php": "9b38a523889813151cd53406c4bd8329e507cbf3633df216662f99b2927ea447",
                     "Providers/ConsoleServiceProvider.php": "7e54272feb03c0317235a17e909d975a06e8d42d1972c9c0ac49b1dd4b0ac0b5"
@@ -561,15 +561,8 @@
                                                 "cardStyle": {
                                                     "options": [
                                                         "flat",
-                                                        "outlined",
-                                                        "raised",
                                                         "bordered",
-                                                        "elevated",
-                                                        "hairline",
-                                                        "raw",
-                                                        "scoreboard",
-                                                        "sharp",
-                                                        "understated"
+                                                        "hairline"
                                                     ]
                                                 },
                                                 "headingScale": {
@@ -583,7 +576,6 @@
                                                     "options": [
                                                         "structured",
                                                         "editorial",
-                                                        "grid",
                                                         "full-bleed"
                                                     ]
                                                 },
@@ -591,9 +583,7 @@
                                                     "options": [
                                                         "none",
                                                         "subtle",
-                                                        "strong",
-                                                        "scrim",
-                                                        "gradient"
+                                                        "strong"
                                                     ]
                                                 },
                                                 "readingMeasure": {
@@ -606,13 +596,8 @@
                                                 "spacing": {
                                                     "options": [
                                                         "compact",
-                                                        "snug",
-                                                        "tight",
                                                         "balanced",
-                                                        "relaxed",
-                                                        "generous",
-                                                        "airy",
-                                                        "spacious"
+                                                        "airy"
                                                     ]
                                                 }
                                             }
@@ -977,21 +962,21 @@
                     [
                         "Capell\\Core\\Data\\VendorAssetData",
                         {
-                            "condition": null,
-                            "packageName": "capell-app/theme-blog",
-                            "secondaryValue": null,
-                            "type": "tailwind_source",
-                            "value": "resources/views/**/*.blade.php"
-                        }
-                    ],
-                    [
-                        "Capell\\Core\\Data\\VendorAssetData",
-                        {
                             "condition": "theme-css:blog",
                             "packageName": "capell-app/theme-blog",
                             "secondaryValue": null,
                             "type": "tailwind_import",
                             "value": "resources/css/theme-blog.css"
+                        }
+                    ],
+                    [
+                        "Capell\\Core\\Data\\VendorAssetData",
+                        {
+                            "condition": null,
+                            "packageName": "capell-app/theme-blog",
+                            "secondaryValue": null,
+                            "type": "tailwind_source",
+                            "value": "resources/views/**/*.blade.php"
                         }
                     ]
                 ],

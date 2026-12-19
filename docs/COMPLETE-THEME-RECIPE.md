@@ -1,19 +1,15 @@
 # Complete Theme Recipe — theme-blog
 
-> Supersedes the deleted `theme-agency` pilot recipe (Wave 0.2 of
-> `docs/theme-improvement-programme-2026-h2.md`). `theme-agency` no longer
-> exists — it was folded into `theme-agency`'s hand-picked preset during
-> the 75→19 theme catalogue consolidation. `theme-blog` is the current
-> reference recipe: a "classic-with-intent" theme that reuses Foundation's
-> navigation/footer chrome rather than owning bespoke chrome, and ships a
-> complete, real-render demo across all seven Foundation surfaces.
+> `theme-blog` is the reference recipe: a "classic-with-intent" theme that
+> reuses Foundation's navigation/footer chrome rather than owning bespoke
+> chrome, and ships a complete, real-render demo across all seven Foundation
+> surfaces.
 
 This is a worked example of what every theme in the catalogue should look
 like end to end — manifest, provider, sections, demo content, tests, and
 screenshots — using `theme-blog` as the concrete reference. Use it
-alongside `docs/creating-a-theme.md` (general steps) and
-`docs/theme-improvement-programme-2026-h2.md` §Waves 4a–4c/5–7 Part 2 (the
-per-family widget/section specs) when building or leveling up a theme.
+alongside `docs/creating-a-theme.md` (general steps) when building or
+levelling up a theme.
 
 ## 1. Manifest (`capell.json`, manifest v3)
 
@@ -47,7 +43,7 @@ per-family widget/section specs) when building or leveling up a theme.
   pattern, distinct from themes that own their own header/footer (most of
   the catalogue) and from layout-native themes that render through
   Layout Builder containers instead of section renderers (platform,
-  liquid-glass).
+  knowledge).
 
 ## 4. Sections
 
