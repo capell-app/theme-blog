@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "f4496ed834caaa730118316f193a9933be650f64",
+                "commit": "d779a5d222fb34cbaed8ccb7133e0c8a9f6e1d5d",
                 "providers": {
-                    "BlogThemeServiceProvider.php": "9b38a523889813151cd53406c4bd8329e507cbf3633df216662f99b2927ea447",
+                    "BlogThemeServiceProvider.php": "8e66374e4272dcf632b476de9f38a9e5ee44870fd4f52bbe10b394cfe6f5f7d9",
                     "Providers/ConsoleServiceProvider.php": "7e54272feb03c0317235a17e909d975a06e8d42d1972c9c0ac49b1dd4b0ac0b5"
                 },
                 "configure": null
@@ -732,6 +732,503 @@
                                     ]
                                 }
                             ]
+                        }
+                    },
+                    "Capell\\LayoutBuilder\\Support\\Widgets\\WidgetPickerCopyRegistry": {
+                        "copy": {
+                            "capell.widget.blog.author-profiles": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "author-profiles",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "author-profiles",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.content-listing": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "content-listing",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "content-listing",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.contextual-glossary": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "contextual-glossary",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "contextual-glossary",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.cta": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "cta",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "cta",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.editorial-statement": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "editorial-statement",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "editorial-statement",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.essay-index": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "essay-index",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "essay-index",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.features": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "features",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "features",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.footer": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "footer",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "footer",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.hero": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "hero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "hero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.issue-archive": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "issue-archive",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "issue-archive",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.issue-contents": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "issue-contents",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "issue-contents",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.navigation": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "navigation",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "navigation",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.proof": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "proof",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "proof",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.quote-context": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "quote-context",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "quote-context",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.scroll-position-menu": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "scroll-position-menu",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "scroll-position-menu",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.serialized-chapters": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "serialized-chapters",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "serialized-chapters",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            },
+                            "capell.widget.blog.subscription-panel": {
+                                "description": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "subscription-panel",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider(string $stored):bool",
+                                    {
+                                        "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
+                                    }
+                                ],
+                                "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "subscription-panel",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            }
                         }
                     }
                 },

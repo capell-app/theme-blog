@@ -14,6 +14,7 @@ use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
 use Capell\FoundationTheme\Support\Providers\AbstractThemeServiceProvider;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
 use Capell\FoundationTheme\Support\Providers\RegistersOptionalThemeSectionAvailability;
+use Capell\FoundationTheme\Support\Providers\RegistersWidgetPickerCopy;
 use Capell\ThemeBlog\Providers\ConsoleServiceProvider;
 use Override;
 
@@ -21,8 +22,18 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
 {
     use RegistersLayoutNativeThemeDefaults;
     use RegistersOptionalThemeSectionAvailability;
+    use RegistersWidgetPickerCopy;
 
     public const string THEME_KEY = 'blog';
+
+    /** @var list<string> */
+    private const array WIDGET_SECTIONS = [
+        'navigation', 'hero', 'essay-index', 'issue-archive',
+        'author-profiles', 'subscription-panel', 'editorial-statement', 'serialized-chapters',
+        'issue-contents', 'quote-context', 'contextual-glossary', 'scroll-position-menu',
+        'features', 'proof', 'content-listing', 'cta',
+        'footer',
+    ];
 
     public static string $packageName = 'capell-app/theme-blog';
 
@@ -65,7 +76,6 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
                 ),
                 new ThemePresetData(
                     key: 'midnight',
-                    typePairing: 'newsreader+source-serif',
                     name: 'Midnight Edition',
                     description: 'A warm, inverted counterpart for late-night reading — cream ink on near-black with a warmed ember accent, keeping the serif, dramatic, airy, flat-card identity intact.',
                     previewImage: '/vendor/capell/themes/blog.webp',
@@ -87,6 +97,7 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
                         'cardDensity' => 'comfortable',
                         'readingMeasure' => 'classic',
                     ],
+                    typePairing: 'newsreader+source-serif',
                 ),
             ],
             includedSections: ['navigation', 'hero', 'essay-index', 'issue-archive', 'author-profiles', 'subscription-panel', 'editorial-statement', 'serialized-chapters', 'issue-contents', 'quote-context', 'contextual-glossary', 'scroll-position-menu', 'features', 'proof', 'content-listing', 'cta', 'footer'],
@@ -141,6 +152,14 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
                 $this->registerThemeRenderables();
             },
         );
+
+        // After the theme's translations are loaded, so the registry reads them even when it was resolved first.
+        $this->registerWidgetPickerCopy(
+            'capell-theme-blog',
+            'Blog',
+            array_combine(self::WIDGET_SECTIONS, array_map(static fn (string $section): string => "capell.widget.blog.{$section}", self::WIDGET_SECTIONS)),
+            static fn (string $key, string $field): mixed => trans('capell-theme-blog::widget_picker.' . $key . '.' . $field),
+        );
     }
 
     /**
@@ -149,17 +168,9 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
      */
     private function registerThemeRenderables(): void
     {
-        $views = [
-            'navigation', 'hero', 'essay-index', 'issue-archive',
-            'author-profiles', 'subscription-panel', 'editorial-statement', 'serialized-chapters',
-            'issue-contents', 'quote-context', 'contextual-glossary', 'scroll-position-menu',
-            'features', 'proof', 'content-listing', 'cta',
-            'footer',
-        ];
-
         $registry = resolve(RenderableRegistry::class);
 
-        foreach ($views as $section) {
+        foreach (self::WIDGET_SECTIONS as $section) {
             $registry->register(new RenderableDefinitionData(
                 key: "capell.widget.blog.{$section}",
                 type: 'layout-widget',
