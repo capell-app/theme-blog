@@ -32,7 +32,7 @@
 @if ($hasContent)
     <section
         id="cta"
-        class="eser-section eser-cta"
+        class="eser-section eser-section-tint eser-cta"
     >
         <div class="eser-section-inner">
             @if (filled($eyebrow))
@@ -40,7 +40,6 @@
             @endif
             @if (filled($heading))
                 <h2>{{ $heading }}</h2>
-                <hr class="eser-heading-rule eser-heading-rule-accent" />
             @endif
             @if (filled($summary))
                 <p class="eser-summary">{{ $summary }}</p>

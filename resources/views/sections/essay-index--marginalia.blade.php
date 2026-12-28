@@ -1,5 +1,6 @@
 @php
     use Capell\Core\Support\Security\PublicUrlSanitizer;
+    use Illuminate\Support\Str;
 
     $heading = data_get($section, 'heading');
     $summary = data_get($section, 'summary');
@@ -28,7 +29,6 @@
             @endif
             @if (filled($heading))
                 <h2>{{ $heading }}</h2>
-                <hr class="eser-heading-rule" />
             @endif
             @if (filled($summary))
                 <p class="eser-summary">{{ $summary }}</p>
@@ -92,7 +92,9 @@
                                     </h3>
 
                                     @if ($isFeatured)
-                                        <p class="eser-index-dek eser-dropcap">
+                                        <p
+                                            class="eser-index-dek {{ Str::length((string) data_get($item, 'summary', data_get($item, 'dek', ''))) >= 200 ? 'eser-dropcap' : '' }}"
+                                        >
                                             {{ data_get($item, 'summary', data_get($item, 'dek', '')) }}
                                         </p>
                                     @else

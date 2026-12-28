@@ -1,38 +1,26 @@
 @php
-    $heading = data_get($section, 'heading');
-    $summary = data_get($section, 'summary');
     $items = collect(data_get($section, 'items', data_get($section, 'principles', [])));
-    $eyebrow = data_get($section, 'eyebrow', data_get($section, 'kicker'));
-    $hasContent = filled($heading) || filled($summary) || $items->isNotEmpty();
+    $hasContent = filled(data_get($section, 'heading')) || filled(data_get($section, 'summary')) || $items->isNotEmpty();
 @endphp
 
 @if ($hasContent)
     <section
         id="editorial-statement"
-        class="eser-section"
+        class="eser-section eser-section-ruled"
     >
-        <div class="eser-section-inner">
-            @if (filled($eyebrow))
-                <p class="eser-eyebrow">{{ $eyebrow }}</p>
-            @endif
-            @if (filled($heading))
-                <h2>{{ $heading }}</h2>
-                <hr class="eser-heading-rule" />
-            @endif
-            @if (filled($summary))
-                <p class="eser-summary eser-dropcap">{{ $summary }}</p>
-            @endif
+        <div class="eser-section-inner eser-topics">
+            <div>
+                @include('capell-theme-blog::sections.partials.head')
+            </div>
 
             @if ($items->isNotEmpty())
                 <div class="eser-list">
                     @foreach ($items as $item)
                         <article class="eser-list-item">
-                            <h3 class="eser-list-title">
-                                {{ data_get($item, 'title', data_get($item, 'name', '')) }}
+                            <h3 class="eser-story-title">
+                                @include('capell-theme-blog::sections.partials.story-title')
                             </h3>
-                            <p class="eser-list-body">
-                                {{ data_get($item, 'summary', data_get($item, 'description', '')) }}
-                            </p>
+                            <p class="eser-topic-text">{{ data_get($item, 'summary', data_get($item, 'description', '')) }}</p>
                         </article>
                     @endforeach
                 </div>

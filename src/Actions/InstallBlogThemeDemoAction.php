@@ -7,6 +7,7 @@ namespace Capell\ThemeBlog\Actions;
 use Capell\FoundationTheme\Contracts\InstallsThemeDemo;
 use Capell\FoundationTheme\Data\ThemeDemoInstallData;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageInstaller;
+use Capell\ThemeBlog\BlogThemeServiceProvider;
 use Capell\ThemeBlog\Support\Demo\BlogDemoContent;
 use Lorisleiva\Actions\Concerns\AsFake;
 use Lorisleiva\Actions\Concerns\AsObject;
@@ -18,6 +19,6 @@ final class InstallBlogThemeDemoAction implements InstallsThemeDemo
 
     public function handle(ThemeDemoInstallData $data): int
     {
-        return ThemeDemoPageInstaller::run($data, 'blog', 'Blog', new BlogDemoContent);
+        return ThemeDemoPageInstaller::run($data, BlogThemeServiceProvider::THEME_KEY, 'Blog', new BlogDemoContent);
     }
 }

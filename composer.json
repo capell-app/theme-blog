@@ -1,13 +1,14 @@
 {
     "name": "capell-app/theme-blog",
-    "description": "Serif essay theme for writers and journals, with a cream look and a dark look, for Capell sites.",
+    "description": "Magazine theme for writers and journals, with a white look and a dark look, for Capell sites.",
     "type": "library",
     "license": "MIT",
     "require": {
         "php": "^8.4",
-        "capell-app/core": "^1.0.87",
-        "capell-app/theme-foundation": "^1.0",
-        "capell-app/frontend": "^1.0"
+        "capell-app/core": "^1.0.100",
+        "capell-app/theme-foundation": "^1.0.66",
+        "capell-app/frontend": "^1.0",
+        "capell-app/layout-builder": "^1.0.67"
     },
     "suggest": {
         "capell-app/newsletter": "Wires the theme newsletter form to subscription handling."

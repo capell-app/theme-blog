@@ -2,11 +2,11 @@
 
 <!-- prettier-ignore-start -->
 
-An essay here runs down a single column of book-style lettering on a warm cream page, for a writer or a small journal whose words are the site. The everyday look has near-black text with rust-brown and deep green touches. The dark look puts cream text on a warm near-black page.
+This theme lays a site out like a printed magazine, for a writer or a small journal. The front page opens on a lead story with its picture, then sets the other essays in three columns. The everyday look has dark ink on white paper with deep green touches. The dark look puts cream text on a warm near-black page.
 
-Around the essays you get numbered essay lists, back-issue lists, author profiles and a glossary whose terms show their definitions when a reader points at them. A pull quote is set large in the running text, with a small portrait or the speaker's initial beside it. You can make the text column narrow, classic or wide.
+Around the essays you get the contents of an issue with its cover, back-issue lists and author profiles. A glossary shows the meaning of a term when a reader points at it. An article opens with its writer, date, reading time and topic, and a pull quote can stand large on a dark band. You can make the text column narrow, classic or wide.
 
-You build pages from these sections in Layout Builder, the page builder, and add each new essay to a list by hand. A section left empty prints nothing. The subscription panel appears only when the Newsletter package is installed, and its email label and Subscribe button are fixed wording. On a device set to dark mode, either look shows cream text on near-black with gold touches.
+You build pages from these sections in Layout Builder, the page builder, and add each new essay to a list by hand. A section left empty prints nothing. The subscription panel appears only when the Newsletter package is installed, and its email label and Subscribe button are fixed wording. On a device set to dark mode, either look shows pale text on blue-black with light green touches.
 
 ## What this theme gives you
 
@@ -39,7 +39,7 @@ To recover the previous design, reopen the previous theme's management entry, se
 
 Use private theme Preview for existing content. Ask a developer to follow [safe demo setup](../../theme-foundation/docs/demo-setup.md) in a disposable local site when you want fictional sample pages instead.
 
-A scoped demo run writes sample pages, widgets and demo layouts, including on repeats, and can adopt the site recovery page. An unscoped run refuses existing sites; a scoped run preserves site configuration unless the developer deliberately chooses the documented overwrite option. Review the target, languages and domains together before setup.
+A scoped demo run writes sample pages, sections and demo layouts for that site, and can fill the site recovery page while it still has its first text. A repeat refreshes what nobody has changed and leaves everything else alone. An unscoped run refuses existing sites; a scoped run preserves site configuration unless the developer deliberately chooses the documented overwrite option. Review the target, languages and domains together before setup.
 
 ---
 

@@ -67,3 +67,13 @@ it('renders a complete publication masthead and footer', function (): void {
         ->toContain('Quarterly long-form essays.')
         ->toContain('href="mailto:editors@quire.example"');
 });
+
+it('lets a long address in the footer go onto the next line', function (): void {
+    $footer = view('capell-theme-blog::sections.footer', [
+        'section' => ['columns' => [['heading' => 'Contact', 'links' => [['label' => 'editors@thequirereview.example', 'url' => 'mailto:editors@thequirereview.example']]]]],
+    ])->render();
+
+    // Catches: on a phone the address ran into the column beside it.
+    expect($footer)->toContain('>editors@<wbr>thequirereview.<wbr>example</span')
+        ->toContain('href="mailto:editors@thequirereview.example"');
+});

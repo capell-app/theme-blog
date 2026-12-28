@@ -7,109 +7,75 @@ namespace Capell\ThemeBlog\Support\Demo;
 use Capell\Core\Enums\LayoutEnum;
 use Capell\Core\Enums\PageTypeEnum;
 use Capell\FoundationTheme\Contracts\ProvidesThemeDemoContent;
-use Capell\FoundationTheme\Support\Demo\ThemeDemoMedia;
 use Capell\FoundationTheme\Support\Demo\ThemeDemoPageDefinition;
 
 /**
- * Complete, vertical-authentic demo content for the Blog theme.
+ * The demo site of the Blog theme: "Offcuts", an invented quarterly of essays on craft, work and repair.
  *
- * Each surface is seeded as an ordered `render_data['sections']` list so the
- * page adapter emits the publication's signature renderers (essay-index /
- * issue-archive / author-profiles / editorial-statement / subscription-panel)
- * alongside the standard hero/proof/cta — giving every surface a full,
- * print-grade editorial site rather than the shared skeleton.
+ * Every link leads to a page of the demo, a part of one, or a mail address. The six pieces of the issue are real pages
+ * with their full text, see BlogDemoEssays.
  *
- * Anchors are kept surface-local: a CTA only points at a section id that
- * actually renders on the same page, a real theme route, or a mailto link —
- * never a same-page hash that only exists on the homepage.
+ * @phpstan-import-type Essay from BlogDemoEssays
  */
 final class BlogDemoContent implements ProvidesThemeDemoContent
 {
-    private const string BRAND = 'The Quire Review';
+    private const string BRAND = 'Offcuts';
 
-    private const string EDITORS_EMAIL = 'editors@quire.example';
+    private const string EDITORS_EMAIL = 'editors@offcuts.example';
 
-    /**
-     * The kicker line each section type carries in the demo. The views publish
-     * a kicker only when the owner supplies one.
-     *
-     * @var array<string, string>
-     */
-    private const array EYEBROWS = [
-        'essay-index' => 'The current issue',
-        'issue-archive' => 'Back issues',
-        'author-profiles' => 'The masthead',
-        'subscription-panel' => 'Subscribe',
-        'editorial-statement' => 'From the editors',
-        'features' => 'Long reads',
-        'content-listing' => 'More from the archive',
-        'proof' => 'Why readers stay',
-        'cta' => 'Keep reading',
-    ];
+    /** Where the page's own text stands among the sections. Without it, the text follows the opening section. */
+    private const string PAGE_CONTENT = 'page-content';
 
     /**
      * @return array<int, ThemeDemoPageDefinition>
      */
     public function definitions(string $themeKey, string $themeName, string $baseUrl): array
     {
-        $media = ThemeDemoMedia::groupedForTheme($themeKey);
+        $essays = BlogDemoEssays::all();
 
-        $definitions = [
-            $this->homepage($themeKey, $media),
-            $this->directory($themeKey, $media),
-            $this->detail($themeKey, $media),
-            $this->contact($themeKey, $media),
-            $this->empty($themeKey, $media),
-            $this->notFound($themeKey, $media),
-            $this->cta($themeKey, $media),
-        ];
-
-        return array_map($this->toLayoutNativeDefinition(...), $definitions);
+        return array_map($this->toLayoutNativeDefinition(...), [
+            $this->homepage($essays),
+            $this->directory($essays),
+            $this->article($essays[0], $essays),
+            $this->contact(),
+            $this->empty($essays),
+            $this->notFound($essays),
+            $this->subscribe(),
+            ...array_map(fn (array $essay): ThemeDemoPageDefinition => $this->article($essay, $essays), array_slice($essays, 1)),
+        ]);
     }
 
     private function toLayoutNativeDefinition(ThemeDemoPageDefinition $definition): ThemeDemoPageDefinition
     {
-        $sections = $definition->sections();
-        $navigation = $definition->renderData['navigation'] ?? null;
-        $footer = $definition->renderData['footer'] ?? null;
+        $sections = [
+            ['type' => 'navigation', ...$this->navigation()],
+            ...$definition->sections(),
+            ['type' => 'footer', ...$this->footer()],
+        ];
 
-        if (is_array($navigation)) {
-            array_unshift($sections, ['type' => 'navigation', ...$navigation]);
-        }
-
-        if (is_array($footer)) {
-            $sections[] = ['type' => 'footer', ...$footer];
+        // The not-found page keeps the site's own text for errors, which says the same as its opening.
+        if ($definition->type !== PageTypeEnum::NotFound && ! in_array(self::PAGE_CONTENT, array_column($sections, 'type'), true)) {
+            array_splice($sections, 2, 0, [['type' => self::PAGE_CONTENT]]);
         }
 
         $widgets = [['method' => 'pageContentWidget']];
         $containerWidgets = [];
-        $occurrences = [];
-        $pageContentInserted = false;
 
         foreach ($sections as $section) {
-            $type = $section['type'] ?? null;
+            $type = is_string($section['type'] ?? null) ? $section['type'] : '';
 
-            if (! is_string($type) || $type === 'form') {
+            if ($type === self::PAGE_CONTENT) {
+                $containerWidgets[] = ['widget_key' => 'page-content', 'occurrence' => 1, 'meta' => ['page_content' => ['content']]];
+
                 continue;
             }
 
-            $section = $this->withDemoCopy($type, $section);
-            $occurrences[$type] = ($occurrences[$type] ?? 0) + 1;
-            $key = sprintf('blog-%s-%s-%d', $type, $definition->surface, $occurrences[$type]);
+            $key = sprintf('blog-%s-%s-1', $type, $definition->surface);
             $widgets[] = [
                 'method' => 'bespokeContentWidget',
                 'args' => [$key, sprintf('Blog %s (%s)', ucfirst($type), $definition->surface), "capell.widget.blog.{$type}", $section],
             ];
             $containerWidgets[] = ['widget_key' => $key, 'occurrence' => 1];
-
-            if ($type === 'hero') {
-                $containerWidgets[] = $this->pageContentWidgetReference();
-                $pageContentInserted = true;
-            }
-        }
-
-        if (! $pageContentInserted) {
-            $containerWidgets[] = $this->pageContentWidgetReference();
         }
 
         return new ThemeDemoPageDefinition(
@@ -118,114 +84,83 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
             title: $definition->title,
             slug: $definition->slug,
             content: $definition->content,
-            renderData: $definition->renderData,
+            renderData: ['navigation' => $this->navigation(), 'footer' => $this->footer(), ...$definition->renderData],
             type: $definition->type,
             layout: $definition->layout,
-            containers: [
-                'main' => [
-                    'meta' => ['html_class' => 'eser-shell'],
-                    'widgets' => $containerWidgets,
-                ],
-            ],
+            containers: ['main' => ['meta' => ['html_class' => 'eser-shell'], 'widgets' => $containerWidgets]],
             widgets: $widgets,
         );
     }
 
-    /**
-     * @param  array<string, mixed>  $section
-     * @return array<string, mixed>
-     */
-    private function withDemoCopy(string $type, array $section): array
+    /** @param  list<Essay>  $essays */
+    private function homepage(array $essays): ThemeDemoPageDefinition
     {
-        if (isset(self::EYEBROWS[$type])) {
-            $section['eyebrow'] ??= self::EYEBROWS[$type];
-        }
+        [$library, $glaze, $dullTool, $ledger, $kettle, $letters] = $essays;
 
-        return match ($type) {
-            'navigation' => [...$section, 'edition' => 'Quarterly essays · Print & digital'],
-            'footer' => [...$section, 'note' => 'Independent publishing for attentive readers.'],
-            'subscription-panel' => [...$section, 'formNote' => 'Your address is used only to deliver the Review. Unsubscribe from any issue.'],
-            default => $section,
-        };
-    }
-
-    /**
-     * Keep portable database copy in the reading flow without repeating the
-     * publication hero's primary heading.
-     *
-     * @return array{widget_key: string, occurrence: int, meta: array{page_content: list<string>}}
-     */
-    private function pageContentWidgetReference(): array
-    {
-        return [
-            'widget_key' => 'page-content',
-            'occurrence' => 1,
-            'meta' => ['page_content' => ['content']],
-        ];
-    }
-
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function homepage(string $themeKey, array $media): ThemeDemoPageDefinition
-    {
         return new ThemeDemoPageDefinition(
             surface: 'homepage',
             name: self::BRAND . ' Home',
-            title: self::BRAND . ' — Essays, Issues & Authors',
-            slug: 'theme-' . $themeKey,
-            content: $this->prose(
-                'A publication a reader can settle into',
-                'The Quire Review publishes long-form essays on craft, culture, and the slow art of thinking in print.',
-            ),
+            title: self::BRAND . ', essays on craft, work and repair',
+            slug: 'theme-blog',
+            content: '<h2>Made slowly, in Sheffield</h2>'
+                . '<p>Offcuts is a quarterly of essays about people who make things and people who mend them. Four of us edit it from a room above a joinery, and everything in it is written by somebody who has done the work or has spent a week beside the person who does.</p>'
+                . '<p>An issue costs what it costs to print and post, and every essay is free to read here from the day it comes out. We carry no advertising. Subscribers pay for the writing.</p>'
+                . '<p><a href="/theme-blog-contact">More about the magazine, and how to write for us</a></p>',
             renderData: [
-                'summary' => 'The Quire Review is a quarterly publication of long-form essays on craft, culture, and ideas worth a reader\'s full attention.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
+                'summary' => 'A quarterly of essays on craft, work and repair, edited in Sheffield and free to read online.',
+                'page_image' => 'journal/branch-1',
                 'sections' => [
-                    $this->heroSection(
-                        eyebrow: 'Quarterly essays in print',
-                        heading: 'A publication a reader can settle into',
-                        summary: 'Considered essays, a browsable archive of past issues, and the writers behind the work — gathered into one quiet, print-grade home.',
-                        primaryLabel: 'Subscribe',
-                        primaryUrl: '#subscription-panel',
-                        secondaryLabel: 'Read the essays',
-                        secondaryUrl: '#essay-index',
-                    ),
-                    $this->essayIndexSection(
-                        heading: 'Essays from the current issue',
-                        summary: 'The pieces our editors are reading this season, set in type built for the long form.',
-                        media: $media,
-                    ),
-                    $this->issueArchiveSection(
-                        heading: 'Issues from the archive',
-                        summary: 'Every issue stays in print and online. Browse the back catalogue by season.',
-                    ),
-                    $this->authorProfilesSection(
-                        heading: 'The writers behind the work',
-                        summary: 'Essayists, critics, and reporters who write for the Review.',
-                        media: $media,
-                    ),
-                    $this->editorialStatementSection(
-                        heading: 'Why we publish slowly',
-                        summary: 'A short note from the editors on what the Review is for.',
-                    ),
-                    $this->subscriptionPanelSection(
-                        heading: 'Subscribe to the Review',
-                        summary: 'Four issues a year, in print and online, with the full archive.',
-                    ),
-                    $this->proofSection(
-                        heading: 'Why readers stay with the Review',
-                        summary: 'A slower publishing rhythm, a durable archive, and editorial choices that respect a reader\'s attention.',
-                    ),
-                    $this->ctaSection(
-                        heading: 'Start reading the current issue',
-                        summary: 'Subscribe today and the latest issue lands in your hands and your inbox.',
-                        primaryLabel: 'Subscribe',
-                        primaryUrl: '#subscription-panel',
-                        secondaryLabel: 'Read the essays',
-                        secondaryUrl: '#essay-index',
-                    ),
+                    [
+                        'type' => 'hero',
+                        ...$this->byline($library),
+                        'heading' => $library['title'],
+                        'summary' => $library['summary'],
+                        'url' => '/' . $library['slug'],
+                        'mediaUrl' => BlogDemoEssays::picture($library['picture']),
+                        'mediaAlt' => $library['pictureAlt'],
+                    ],
+                    [
+                        'type' => 'essay-index',
+                        'heading' => 'Also in issue 14',
+                        'items' => [
+                            $this->undated(BlogDemoEssays::item($glaze, picture: true)),
+                            $this->undated(BlogDemoEssays::item($dullTool)),
+                            $this->undated(BlogDemoEssays::item($ledger, summary: false)),
+                            $this->undated(BlogDemoEssays::item($kettle, summary: false)),
+                            $this->undated([...BlogDemoEssays::item($letters, summary: false), 'title' => 'Letters: on sharpening, and on not sharpening']),
+                        ],
+                    ],
+                    [
+                        'type' => 'quote-context',
+                        'quote' => 'A sharp chisel hides your mistakes for you. A dull one hands them back, one at a time, until you stop making them.',
+                        'attributionName' => 'Tobias Ferreira',
+                        'attributionRole' => 'From The case for the dull tool, in issue 14',
+                    ],
+                    $this->topics(),
+                    [
+                        'type' => 'issue-contents',
+                        'heading' => 'In issue 14',
+                        'summary' => 'Six pieces on shared rooms and worn tools. Posted to subscribers on 2 November 2026, and free to read here, one a week, from the same day.',
+                        'image' => BlogDemoEssays::picture('wheel'),
+                        'imageAlt' => 'The cover of issue 14: two hands shaping a bowl on a potter\'s wheel',
+                        'caption' => 'The cover of issue 14, photographed at the wheel.',
+                        'items' => array_map(static fn (array $essay): array => [
+                            'section' => $essay['kind'],
+                            'title' => $essay['title'],
+                            'author' => $essay['author'],
+                            'url' => '/' . $essay['slug'],
+                        ], [$library, $dullTool, $glaze, $ledger, $kettle, $letters]),
+                    ],
+                    [
+                        'type' => 'author-profiles',
+                        'heading' => 'Writers in this issue',
+                        'items' => array_map(
+                            static fn (string $name): array => ['title' => $name, 'summary' => BlogDemoEssays::WRITERS[$name]],
+                            ['Imogen Rask', 'Kofi Adeyemi', 'Tobias Ferreira', 'Hana Whitlow'],
+                        ),
+                    ],
+                    ['type' => self::PAGE_CONTENT],
+                    $this->subscribeLine(),
                 ],
             ],
             type: PageTypeEnum::Home,
@@ -233,53 +168,36 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function directory(string $themeKey, array $media): ThemeDemoPageDefinition
+    /** @param  list<Essay>  $essays */
+    private function directory(array $essays): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'directory',
             name: self::BRAND . ' Essays',
-            title: 'Essays — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-directory',
-            content: $this->prose(
-                'An index of essays built to be read',
-                'Browse the full run of essays published in the Review, grouped by issue and subject.',
-            ),
+            title: 'Essays',
+            slug: 'theme-blog-directory',
+            content: '',
             renderData: [
-                'summary' => 'An index of every essay the Review has published, grouped by issue and subject so readers can find their way in.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
+                'summary' => 'Every piece in the current issue, newest first, and the issues before it.',
                 'sections' => [
-                    $this->heroSection(
-                        eyebrow: 'The essay index',
-                        heading: 'An index of essays built to be read',
-                        summary: 'The full run of the Review, from the current issue back to our first. Filter by subject, or start at the top and read down.',
-                        primaryLabel: 'Browse the index',
-                        primaryUrl: '#essay-index',
-                        secondaryLabel: 'More from the archive',
-                        secondaryUrl: '#content-listing',
-                    ),
-                    $this->essayIndexSection(
-                        heading: 'Featured essays',
-                        summary: 'The pieces our editors return to most often.',
-                        media: $media,
-                    ),
-                    $this->contentListingSection(
-                        heading: 'More from the archive',
-                        summary: 'Shorter notes, reviews, and dispatches from past issues.',
-                        media: $media,
-                    ),
-                    $this->ctaSection(
-                        heading: 'Found an essay worth keeping?',
-                        summary: 'Subscribers get every essay in print and the full searchable archive online.',
-                        primaryLabel: 'Subscribe',
-                        primaryUrl: 'theme-' . $themeKey . '-contact',
-                        primaryIsPath: true,
-                        secondaryLabel: 'Back to the index',
-                        secondaryUrl: '#essay-index',
-                    ),
+                    $this->pageHead('Essays', 'Every piece in the current issue, newest first, and the issues before it.'),
+                    [
+                        'type' => 'content-listing',
+                        'heading' => 'Issue 14, winter 2026',
+                        'items' => array_map(static fn (array $essay): array => [...BlogDemoEssays::item($essay, picture: true), 'topic' => $essay['topic']], array_reverse($essays)),
+                    ],
+                    [
+                        'type' => 'issue-archive',
+                        'heading' => 'Earlier issues',
+                        'summary' => 'Back issues are kept in print. Write to us for a copy.',
+                        'items' => [
+                            ['title' => 'Issue 13, autumn 2026: Weather', 'summary' => 'Thatchers, sailmakers and a lighthouse painter on work that waits for a dry day.'],
+                            ['title' => 'Issue 12, summer 2026: Hands', 'summary' => 'What typists, bakers and bell-ringers know that they cannot write down.'],
+                            ['title' => 'Issue 11, spring 2026: Borrowed', 'summary' => 'Tool libraries, shared allotments and a village with one good ladder.'],
+                            ['title' => 'Issue 10, winter 2025: Second lives', 'summary' => 'Buildings, boats and coats that are on at least their third owner.'],
+                        ],
+                    ],
+                    $this->subscribeLine(),
                 ],
             ],
             layout: LayoutEnum::Results,
@@ -287,200 +205,142 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
     }
 
     /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
+     * @param  Essay  $essay
+     * @param  list<Essay>  $essays
      */
-    private function detail(string $themeKey, array $media): ThemeDemoPageDefinition
+    private function article(array $essay, array $essays): ThemeDemoPageDefinition
     {
+        $others = array_values(array_filter($essays, static fn (array $other): bool => $other['slug'] !== $essay['slug']));
+        $writer = BlogDemoEssays::WRITERS[$essay['author']] ?? null;
+
         return new ThemeDemoPageDefinition(
-            surface: 'detail',
-            name: self::BRAND . ' Essay',
-            title: 'The Patience of Print — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-detail',
-            content: $this->prose(
-                'The Patience of Print',
-                'An essay on why some ideas only land at the pace of a printed page.',
-            ),
+            surface: $essay['surface'],
+            name: self::BRAND . ' ' . $essay['title'],
+            title: $essay['title'],
+            slug: $essay['slug'],
+            content: BlogDemoEssays::html($essay),
             renderData: [
-                'summary' => 'The Patience of Print — an essay on why some ideas only land at the pace of a printed page.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
+                'summary' => $essay['summary'],
+                'page_image' => 'journal/' . $essay['picture'] . '-1',
                 'sections' => [
-                    $this->heroSection(
-                        eyebrow: 'Essay · Issue 41',
-                        heading: 'The Patience of Print',
-                        summary: 'By Eleanor Vance. A reflection on slowness as a feature, not a flaw — and on the writing that only reveals itself when nobody is rushing.',
-                        primaryLabel: 'Read on in this issue',
-                        primaryUrl: '#essay-index',
-                        secondaryLabel: 'About the author',
-                        secondaryUrl: '#author-profiles',
-                        media: $media,
-                        mediaKey: 'detail',
-                        mediaAlt: 'A hand-set tray of metal type beside a printed proof',
-                    ),
-                    $this->essayIndexSection(
-                        heading: 'Read on in this issue',
-                        summary: 'Essays published alongside this one in Issue 41.',
-                        media: $media,
-                    ),
-                    $this->authorProfilesSection(
-                        heading: 'About the author',
-                        summary: 'The writer behind this essay, and others in the Review.',
-                        media: $media,
-                    ),
-                    $this->proofSection(
-                        heading: 'Why readers stay with the Review',
-                        summary: 'The editorial choices that make a long-form publication worth returning to.',
-                    ),
-                    $this->ctaSection(
-                        heading: 'Keep reading the Review',
-                        summary: 'Subscribe to receive every essay, in print and online, four times a year.',
-                        primaryLabel: 'Subscribe',
-                        primaryUrl: 'theme-' . $themeKey . '-contact',
-                        primaryIsPath: true,
-                        secondaryLabel: 'Read on in this issue',
-                        secondaryUrl: '#essay-index',
-                    ),
+                    [
+                        'type' => 'hero',
+                        'variant' => 'article',
+                        'trail' => [['label' => 'Essays', 'url' => '/theme-blog-directory']],
+                        ...$this->byline($essay),
+                        // The article counts its own words.
+                        'readingMinutes' => null,
+                        'publishedAt' => $essay['date'],
+                        'issue' => 'Issue 14',
+                        'heading' => $essay['title'],
+                        'summary' => $essay['summary'],
+                        'mediaAlt' => $essay['pictureAlt'],
+                        'caption' => $essay['caption'],
+                    ],
+                    [
+                        'type' => 'scroll-position-menu',
+                        'variant' => 'left-rail',
+                        'heading' => 'In this piece',
+                        'items' => array_map(static fn (string $anchor, string $label): array => ['anchor' => $anchor, 'label' => $label], array_keys($essay['parts']), $essay['parts']),
+                    ],
+                    ['type' => self::PAGE_CONTENT],
+                    ...($writer === null ? [] : [[
+                        'type' => 'author-profiles',
+                        'items' => [['title' => $essay['author'], 'summary' => $writer]],
+                    ]]),
+                    [
+                        'type' => 'content-listing',
+                        'variant' => 'grid',
+                        'heading' => 'More from issue 14',
+                        'items' => array_map(static fn (array $other): array => BlogDemoEssays::item($other, summary: false, picture: true), array_slice($others, 0, 3)),
+                    ],
+                    $this->subscribeLine(),
                 ],
             ],
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function contact(string $themeKey, array $media): ThemeDemoPageDefinition
+    private function contact(): ThemeDemoPageDefinition
     {
+        $email = self::EDITORS_EMAIL;
+
         return new ThemeDemoPageDefinition(
             surface: 'contact',
-            name: self::BRAND . ' Subscribe',
-            title: 'Subscribe & reach us — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-contact',
-            content: $this->prose(
-                'Reach the publication through one quiet path',
-                'Subscribe, pitch an essay, or write to the editors — every message reaches a real person on the masthead.',
-            ),
+            name: self::BRAND . ' About and contact',
+            title: 'About and contact',
+            slug: 'theme-blog-contact',
+            content: <<<HTML
+                <h2>Write to the editors</h2>
+                <p>Email <a href="mailto:{$email}">{$email}</a>, or send a letter to Offcuts Press, The Joinery, 14 Example Row, Sheffield. A person opens all of it, and you will hear back within a week.</p>
+                <h2>Write for us</h2>
+                <p>We want essays of up to 3,000 words by people who do the work they are writing about. Send a paragraph that says what you do and what you noticed. Please do not send a finished piece first.</p>
+                <p>Every writer is paid, on acceptance, at the same rate.</p>
+                HTML,
             renderData: [
-                'summary' => 'Subscribe, pitch an essay, or write to the editors. Every message reaches a real person on the masthead, and we reply.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
+                'summary' => 'Who makes Offcuts, how to reach us, and how to write for the magazine.',
+                'page_image' => 'journal/desk-1',
                 'sections' => [
-                    $this->heroSection(
-                        eyebrow: 'Subscribe & contact',
-                        heading: 'Reach the publication through one quiet path',
-                        summary: 'Write to ' . self::EDITORS_EMAIL . ' to pitch an essay or ask about a subscription. We read everything and reply within a week.',
-                        primaryLabel: 'Choose how you read',
-                        primaryUrl: '#subscription-panel',
-                        secondaryLabel: 'Email the editors',
-                        secondaryUrl: 'mailto:' . self::EDITORS_EMAIL,
-                    ),
-                    $this->subscriptionPanelSection(
-                        heading: 'Choose how you read',
-                        summary: 'Print and online, online only, or a gift subscription for a fellow reader.',
-                    ),
-                    $this->featuresSection(
-                        heading: 'What a subscription includes',
-                        summary: 'Everything that arrives once you join the Review.',
-                    ),
-                    $this->ctaSection(
-                        heading: 'Have a piece you want us to read?',
-                        summary: 'Send a short pitch to ' . self::EDITORS_EMAIL . '. We commission from the slush pile every issue.',
-                        primaryLabel: 'Pitch an essay',
-                        primaryUrl: 'mailto:' . self::EDITORS_EMAIL,
-                        secondaryLabel: 'Choose how you read',
-                        secondaryUrl: '#subscription-panel',
-                    ),
+                    $this->pageHead('About and contact', 'Four people edit Offcuts from a room above a joinery in Sheffield. Here is how to reach us, and how to write for the magazine.'),
+                    [
+                        'type' => 'editorial-statement',
+                        'heading' => 'How we work',
+                        'items' => [
+                            ['title' => 'Four issues a year', 'summary' => 'Posted in February, May, August and November. The gaps are where the editing happens.'],
+                            ['title' => 'One week beside the work', 'summary' => 'Our reporters stay for a week. A day is long enough to be shown things and too short to see any.'],
+                            ['title' => 'Free to read, paid to write', 'summary' => 'Every essay is open here from the day it comes out. Subscriptions pay the writers.'],
+                        ],
+                    ],
+                    $this->subscribeLine(),
                 ],
             ],
-            layout: LayoutEnum::System,
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function empty(string $themeKey, array $media): ThemeDemoPageDefinition
+    /** @param  list<Essay>  $essays */
+    private function empty(array $essays): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'empty',
-            name: self::BRAND . ' No Essays',
-            title: 'Nothing published here yet — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-empty',
-            content: $this->prose(
-                'Nothing published here yet',
-                'A composed empty state for a filtered essay index with no matching pieces.',
-            ),
+            name: self::BRAND . ' Nothing here yet',
+            title: 'Nothing on this topic yet',
+            slug: 'theme-blog-empty',
+            content: '',
             renderData: [
-                'summary' => 'No essays match that filter yet — but the archive still has somewhere to send you.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
+                'summary' => 'No essays on this topic have been published yet.',
                 'sections' => [
-                    $this->heroSection(
-                        eyebrow: 'The essay index',
-                        heading: 'Nothing published here yet',
-                        summary: 'No essays match that subject in this issue. Clear the filter to read the full run, or wander into the archive below.',
-                        primaryLabel: 'Browse a past issue',
-                        primaryUrl: '#issue-archive',
-                        secondaryLabel: 'Back to the homepage',
-                        secondaryUrl: 'theme-' . $themeKey,
-                        secondaryIsPath: true,
-                    ),
-                    $this->issueArchiveSection(
-                        heading: 'Browse a past issue instead',
-                        summary: 'Every back issue stays in print and online. Start anywhere.',
-                    ),
-                    $this->ctaSection(
-                        heading: 'Looking for a particular essay?',
-                        summary: 'Subscribers can search the full archive by author, subject, and issue.',
-                        primaryLabel: 'Browse the archive',
-                        primaryUrl: '#issue-archive',
-                        secondaryLabel: 'Email the editors',
-                        secondaryUrl: 'mailto:' . self::EDITORS_EMAIL,
-                    ),
+                    [
+                        ...$this->pageHead('Nothing on this topic yet', 'We have not published an essay on this one. These are the newest pieces we have.'),
+                        'actions' => [
+                            ['label' => 'See all essays', 'url' => '/theme-blog-directory', 'style' => 'primary'],
+                            ['label' => 'Suggest a topic', 'url' => 'mailto:' . self::EDITORS_EMAIL, 'style' => 'secondary'],
+                        ],
+                    ],
+                    $this->newest($essays),
                 ],
             ],
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function notFound(string $themeKey, array $media): ThemeDemoPageDefinition
+    /** @param  list<Essay>  $essays */
+    private function notFound(array $essays): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'not-found',
             name: self::BRAND . ' 404',
-            title: 'That page could not be found — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-404',
-            content: $this->prose(
-                'That page could not be found',
-                'A not-found page that routes readers back into the essays and the archive.',
-            ),
+            title: 'We cannot find that page',
+            slug: 'theme-blog-404',
+            content: '',
             renderData: [
-                'summary' => 'That page has been unbound or never set in type — here is the way back to the writing.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
+                'summary' => 'The page has moved or the link has a mistake in it.',
                 'sections' => [
-                    $this->heroSection(
-                        eyebrow: '404',
-                        heading: 'That page could not be found',
-                        summary: 'The link is broken or the page has moved. Head back to the current issue, or pick up an essay from the archive.',
-                        primaryLabel: 'Back to the homepage',
-                        primaryUrl: 'theme-' . $themeKey,
-                        primaryIsPath: true,
-                        secondaryLabel: 'Browse the essays',
-                        secondaryUrl: 'theme-' . $themeKey . '-directory',
-                        secondaryIsPath: true,
-                    ),
-                    $this->ctaSection(
-                        heading: 'Find your way back to the writing',
-                        summary: 'Return to the current issue, or subscribe to receive every essay the Review publishes.',
-                        primaryLabel: 'Back to the homepage',
-                        primaryUrl: 'theme-' . $themeKey,
-                        primaryIsPath: true,
-                        secondaryLabel: 'Subscribe',
-                        secondaryUrl: 'theme-' . $themeKey . '-contact',
-                        secondaryIsPath: true,
-                    ),
+                    [
+                        ...$this->pageHead('We cannot find that page', 'It has moved, or the link has a mistake in it. The essays are all still here.'),
+                        'actions' => [
+                            ['label' => 'Go to the front page', 'url' => '/theme-blog', 'style' => 'primary'],
+                            ['label' => 'See all essays', 'url' => '/theme-blog-directory', 'style' => 'secondary'],
+                        ],
+                    ],
+                    $this->newest($essays),
                 ],
             ],
             type: PageTypeEnum::NotFound,
@@ -488,347 +348,184 @@ final class BlogDemoContent implements ProvidesThemeDemoContent
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     */
-    private function cta(string $themeKey, array $media): ThemeDemoPageDefinition
+    private function subscribe(): ThemeDemoPageDefinition
     {
         return new ThemeDemoPageDefinition(
             surface: 'cta',
-            name: self::BRAND . ' Join',
-            title: 'Subscribe to the Review — ' . self::BRAND,
-            slug: 'theme-' . $themeKey . '-cta',
-            content: $this->prose(
-                'Turn a reader into a subscriber',
-                'A focused conversion page inviting readers to join the Review.',
-            ),
+            name: self::BRAND . ' Subscribe',
+            title: 'Subscribe',
+            slug: 'theme-blog-cta',
+            content: '<h2>What arrives</h2>'
+                . '<p>A 96-page issue, four times a year, printed on uncoated paper that takes a pencil. It comes in a card envelope, flat, with your name written by hand because there are not so many of you that we cannot.</p>'
+                . '<p>Between issues you get each essay by email on the day it comes out. That part is free, and you can stop it from any email.</p>',
             renderData: [
-                'summary' => 'Turn a reader into a subscriber — join the Review and never miss an issue.',
-                'navigation' => $this->navigation(),
-                'footer' => $this->footer(),
+                'summary' => 'Four issues a year by post, and each essay by email on the day it comes out.',
+                'page_image' => 'journal/wheel-1',
                 'sections' => [
-                    $this->heroSection(
-                        eyebrow: 'Join the Review',
-                        heading: 'Turn a reader into a subscriber',
-                        summary: 'Four issues a year, in print and online, with the full archive and members-only essays. One subscription, every word.',
-                        primaryLabel: 'Pick a subscription',
-                        primaryUrl: '#subscription-panel',
-                        secondaryLabel: 'Back to the homepage',
-                        secondaryUrl: 'theme-' . $themeKey,
-                        secondaryIsPath: true,
-                    ),
-                    $this->subscriptionPanelSection(
-                        heading: 'Pick the subscription that fits',
-                        summary: 'Print and online, digital only, or a gift for a fellow reader.',
-                    ),
-                    $this->proofSection(
-                        heading: 'Why readers subscribe',
-                        summary: 'A considered print edition, a durable online archive, and no disposable feed.',
-                    ),
-                    $this->ctaSection(
-                        heading: 'Subscribe today',
-                        summary: 'Join now and the current issue ships within the week, with full archive access from the moment you sign up.',
-                        primaryLabel: 'Subscribe',
-                        primaryUrl: '#subscription-panel',
-                        secondaryLabel: 'Read the essays first',
-                        secondaryUrl: 'theme-' . $themeKey . '-directory',
-                        secondaryIsPath: true,
-                    ),
+                    $this->pageHead('Subscribe', 'Four issues a year by post, and each essay by email on the day it comes out.'),
+                    [
+                        ...$this->subscribeLine(),
+                        'heading' => 'Start with the emails, add the paper when you like',
+                        'items' => [
+                            ['title' => 'By email, free', 'summary' => 'Each essay on the day it comes out, and nothing else.'],
+                            ['title' => 'By post, £36 a year', 'summary' => 'Four printed issues, sent anywhere in the United Kingdom, and the emails.'],
+                            ['title' => 'As a gift, £36', 'summary' => 'A year of issues for somebody else, with a card from you in the first one.'],
+                        ],
+                    ],
+                    [
+                        'type' => 'cta',
+                        'heading' => 'Paying by post, or for a library',
+                        'summary' => 'Write to us and we will send an invoice with the next issue.',
+                        'actions' => [['label' => 'Email the editors', 'url' => 'mailto:' . self::EDITORS_EMAIL, 'style' => 'secondary']],
+                    ],
                 ],
             ],
         );
     }
 
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     * @return array<string, mixed>
-     */
-    private function heroSection(
-        string $eyebrow,
-        string $heading,
-        string $summary,
-        string $primaryLabel,
-        string $primaryUrl,
-        string $secondaryLabel,
-        string $secondaryUrl,
-        bool $primaryIsPath = false,
-        bool $secondaryIsPath = false,
-        ?array $media = null,
-        ?string $mediaKey = null,
-        ?string $mediaAlt = null,
-    ): array {
-        $section = [
+    /** @return array<string, mixed> */
+    private function pageHead(string $heading, string $summary): array
+    {
+        return [
             'type' => 'hero',
-            'eyebrow' => $eyebrow,
+            'variant' => 'page',
+            'trail' => [['label' => 'Front page', 'url' => '/theme-blog']],
             'heading' => $heading,
             'summary' => $summary,
-            'actions' => [
-                ['label' => $primaryLabel, 'url' => $primaryIsPath ? '/' . $primaryUrl : $primaryUrl, 'style' => 'primary'],
-                ['label' => $secondaryLabel, 'url' => $secondaryIsPath ? '/' . $secondaryUrl : $secondaryUrl, 'style' => 'secondary'],
-            ],
-        ];
-
-        if (is_array($media) && is_string($mediaKey)) {
-            $section['mediaUrl'] = $media[$mediaKey][0] ?? $media['hero'][0];
-            $section['mediaAlt'] = $mediaAlt;
-        }
-
-        return $section;
-    }
-
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     * @return array<string, mixed>
-     */
-    private function essayIndexSection(string $heading, string $summary, array $media): array
-    {
-        $featuredImage = $media['detail'][0] ?? $media['hero'][0];
-
-        return [
-            'type' => 'essay-index',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => [
-                [
-                    'title' => 'The Patience of Print',
-                    'author' => 'Eleanor Vance',
-                    'summary' => 'Eleanor Vance on slowness as a feature of reading, not a flaw — and the ideas that only land at the pace of a page.',
-                    'image' => $featuredImage,
-                    'imageAlt' => 'A hand-set tray of metal type beside a printed proof',
-                ],
-                ['title' => 'Margins & Marginalia', 'author' => 'Marcus Whitfield', 'summary' => 'A history of reading in the margins, from medieval scribes to the dog-eared paperbacks on a critic\'s nightstand.'],
-                ['title' => 'The Last Letterpress', 'author' => 'Priya Anand', 'summary' => 'A reporter spends a season with the printers keeping a dying craft alive, one tray of metal type at a time.'],
-                ['title' => 'On Re-reading', 'author' => 'Tomás Reyes', 'summary' => 'Why the books we return to change while standing still, and what a second reading asks of an older self.'],
-            ],
         ];
     }
 
     /**
+     * @param  Essay  $essay
      * @return array<string, mixed>
      */
-    private function issueArchiveSection(string $heading, string $summary): array
+    private function byline(array $essay): array
     {
         return [
-            'type' => 'issue-archive',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => [
-                ['title' => 'Issue 41 — Slowness', 'summary' => 'Spring 2026. Essays on patience, print, and the long form, anchored by our cover piece on the last letterpress.'],
-                ['title' => 'Issue 40 — Attention', 'summary' => 'Winter 2025. A double issue on what we choose to notice, and what reading does to a wandering mind.'],
-                ['title' => 'Issue 39 — Craft', 'summary' => 'Autumn 2025. Writers and makers on the discipline of doing one thing slowly and well.'],
-                ['title' => 'Issue 38 — Memory', 'summary' => 'Summer 2025. Essays on archives, inheritance, and the stories we keep in the margins of our lives.'],
-            ],
+            ...($essay['author'] === 'Readers' ? ['byline' => 'From readers'] : ['author' => $essay['author']]),
+            'readingMinutes' => BlogDemoEssays::item($essay)['readingMinutes'],
+            'topic' => $essay['topic'],
+            'topicUrl' => '/theme-blog#features',
         ];
     }
 
     /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
+     * The front page says who wrote a piece and how long it is; the list of essays gives its date.
+     *
+     * @param  array<string, mixed>  $item
      * @return array<string, mixed>
      */
-    private function authorProfilesSection(string $heading, string $summary, array $media): array
+    private function undated(array $item): array
     {
-        $images = array_values(array_unique(array_merge($media['listing'], $media['proof'], $media['contact'])));
+        unset($item['publishedAt']);
 
-        $authors = [
-            ['title' => 'Eleanor Vance', 'summary' => 'Contributing essayist. Writes on reading, craft, and the quiet life of ideas. Author of three collections.'],
-            ['title' => 'Marcus Whitfield', 'summary' => 'Critic at large. Twenty years reviewing fiction and the occasional dictionary for the love of a well-set sentence.'],
-            ['title' => 'Priya Anand', 'summary' => 'Reporter. Files long-form dispatches on the people keeping old crafts and slow trades alive.'],
-            ['title' => 'Tomás Reyes', 'summary' => 'Poetry editor. Reads everything aloud at least once before it goes to print.'],
+        return $item;
+    }
+
+    /** @return array<string, mixed> */
+    private function topics(): array
+    {
+        $topics = [
+            'Workshops' => 'Rooms where things are made, and how they are laid out.',
+            'Materials' => 'Clay, oak, paper, wool, and what each will and will not do.',
+            'Libraries' => 'Shared rooms for reading, borrowing and quiet work.',
+            'Repair' => 'Mending, patching and the people who still do it for a living.',
+            'Tools' => 'Hand tools, their upkeep, and the habits they teach.',
+            'Apprenticeship' => 'How a trade is passed from one pair of hands to the next.',
         ];
-
-        $items = [];
-
-        foreach ($authors as $index => $author) {
-            $items[] = [
-                ...$author,
-                'image' => $images[$index % max(count($images), 1)] ?? null,
-                'imageAlt' => $author['title'] . ' portrait',
-            ];
-        }
 
         return [
-            'type' => 'author-profiles',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => $items,
+            'type' => 'features',
+            'heading' => 'Topics',
+            'summary' => 'Every essay since issue 1 is filed under one of six subjects.',
+            'items' => array_map(
+                static fn (string $title, string $summary): array => ['title' => $title, 'summary' => $summary],
+                array_keys($topics),
+                $topics,
+            ),
         ];
     }
 
     /**
+     * @param  list<Essay>  $essays
      * @return array<string, mixed>
      */
-    private function editorialStatementSection(string $heading, string $summary): array
+    private function newest(array $essays): array
     {
         return [
-            'type' => 'editorial-statement',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => [
-                ['title' => 'We publish four times a year', 'summary' => 'Quarterly, on purpose. The schedule gives an essay room to be edited until it earns its place in the issue.'],
-                ['title' => 'We edit for the long form', 'summary' => 'No hot takes, no listicles. Every piece is commissioned, edited closely, and set in type built to be read at length.'],
-                ['title' => 'We pay our writers', 'summary' => 'Every essay is paid at a rate writers can live with, because good writing is work and we treat it that way.'],
-            ],
+            'type' => 'content-listing',
+            'variant' => 'grid',
+            'heading' => 'Newest essays',
+            'items' => array_map(
+                static fn (array $essay): array => BlogDemoEssays::item($essay, summary: false, picture: true),
+                array_slice(array_reverse($essays), 1, 3),
+            ),
         ];
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function subscriptionPanelSection(string $heading, string $summary): array
+    /** @return array<string, mixed> */
+    private function subscribeLine(): array
     {
         return [
             'type' => 'subscription-panel',
-            'heading' => $heading,
-            'summary' => $summary,
-            'action' => '/subscribe',
-            'items' => [
-                ['title' => 'Print & online — £60 / year', 'summary' => 'Four issues mailed to your door, plus full online access and the complete searchable archive.'],
-                ['title' => 'Online only — £36 / year', 'summary' => 'Every essay the day it publishes, the full archive, and members-only pieces between issues.'],
-                ['title' => 'Gift a subscription', 'summary' => 'A year of the Review for a fellow reader, with a hand-set card announcing your gift.'],
-            ],
+            'heading' => 'Four issues a year by post, and each essay by email on the day it comes out.',
         ];
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function featuresSection(string $heading, string $summary): array
-    {
-        return [
-            'type' => 'features',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => [
-                ['title' => 'Four print issues', 'summary' => 'Mailed the week each issue goes to press, on paper chosen to last on a shelf for years.'],
-                ['title' => 'The full archive', 'summary' => 'Every essay since Issue 1, searchable by author, subject, and season.'],
-                ['title' => 'Members-only essays', 'summary' => 'Shorter pieces between issues, sent only to subscribers.'],
-            ],
-        ];
-    }
-
-    /**
-     * @param  array{hero: list<string>, listing: list<string>, detail: list<string>, proof: list<string>, contact: list<string>, cta: list<string>}  $media
-     * @return array<string, mixed>
-     */
-    private function contentListingSection(string $heading, string $summary, array $media): array
-    {
-        $images = array_values(array_unique(array_merge($media['listing'], $media['proof'])));
-
-        $entries = [
-            ['title' => 'A Note on Footnotes', 'summary' => 'A short defence of the aside, the digression, and the line of type that runs along the bottom of the page.', 'author' => 'Eleanor Vance', 'publishedAt' => '2026-06-03'],
-            ['title' => 'Reviewed: Three Slim Novels', 'summary' => 'Marcus Whitfield on a season of books that say more in two hundred pages than most do in five.', 'author' => 'Marcus Whitfield', 'publishedAt' => '2026-05-21'],
-            ['title' => 'Dispatch: The Paper Mill', 'summary' => 'Priya Anand reports from a mill that still makes paper by hand for a handful of stubborn publishers.', 'author' => 'Priya Anand', 'publishedAt' => '2026-05-08'],
-        ];
-
-        $items = [];
-
-        foreach ($entries as $index => $entry) {
-            $items[] = [
-                ...$entry,
-                'image' => $images[$index % max(count($images), 1)] ?? null,
-                'imageAlt' => $entry['title'],
-            ];
-        }
-
-        return [
-            'type' => 'content-listing',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => $items,
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function proofSection(string $heading, string $summary): array
-    {
-        return [
-            'type' => 'proof',
-            'heading' => $heading,
-            'summary' => $summary,
-            'items' => [
-                ['title' => 'Quarterly on purpose', 'summary' => 'Each issue gets the editing time it needs before it reaches print or the archive.'],
-                ['title' => 'Every issue remains available', 'summary' => 'Readers can return by author, subject, or season without chasing a disappearing feed.'],
-                ['title' => 'One calm reading experience', 'summary' => 'Print and online editions share the same complete essays, credits, and issue structure.'],
-            ],
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function ctaSection(
-        string $heading,
-        string $summary,
-        string $primaryLabel,
-        string $primaryUrl,
-        string $secondaryLabel,
-        string $secondaryUrl,
-        bool $primaryIsPath = false,
-        bool $secondaryIsPath = false,
-    ): array {
-        return [
-            'type' => 'cta',
-            'heading' => $heading,
-            'summary' => $summary,
-            'actions' => [
-                ['label' => $primaryLabel, 'url' => $primaryIsPath ? '/' . $primaryUrl : $primaryUrl, 'style' => 'primary'],
-                ['label' => $secondaryLabel, 'url' => $secondaryIsPath ? '/' . $secondaryUrl : $secondaryUrl, 'style' => 'secondary'],
-            ],
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
+    /** @return array<string, mixed> */
     private function navigation(): array
     {
         return [
             'brandName' => self::BRAND,
+            'edition' => 'Essays on craft, work and repair',
             'homeUrl' => '/theme-blog',
             'items' => [
                 ['label' => 'Essays', 'url' => '/theme-blog-directory'],
-                ['label' => 'Archive', 'url' => '/theme-blog-directory#issue-archive'],
-                ['label' => 'Authors', 'url' => '/theme-blog#author-profiles'],
+                ['label' => 'Issues', 'url' => '/theme-blog-directory#issue-archive'],
+                ['label' => 'Topics', 'url' => '/theme-blog#features'],
+                ['label' => 'Writers', 'url' => '/theme-blog#author-profiles'],
+                ['label' => 'About', 'url' => '/theme-blog-contact'],
             ],
             'ctaLabel' => 'Subscribe',
             'ctaUrl' => '/theme-blog-cta',
         ];
     }
 
-    /**
-     * @return array<string, mixed>
-     */
+    /** @return array<string, mixed> */
     private function footer(): array
     {
         return [
             'brandName' => self::BRAND,
             'homeUrl' => '/theme-blog',
-            'summary' => 'A quarterly publication of long-form essays on craft, culture, and ideas worth a reader\'s full attention.',
+            'summary' => 'A quarterly of essays on craft, work and repair. Edited in Sheffield and posted to readers in February, May, August and November.',
             'columns' => [
                 [
                     'heading' => 'Read',
                     'links' => [
-                        ['label' => 'Current issue', 'url' => '/theme-blog'],
-                        ['label' => 'Essay archive', 'url' => '/theme-blog-directory'],
-                        ['label' => 'About the Review', 'url' => '/theme-blog-detail'],
+                        ['label' => 'Essays', 'url' => '/theme-blog-directory'],
+                        ['label' => 'Issues', 'url' => '/theme-blog-directory#issue-archive'],
+                        ['label' => 'Topics', 'url' => '/theme-blog#features'],
+                        ['label' => 'Writers', 'url' => '/theme-blog#author-profiles'],
                     ],
                 ],
                 [
-                    'heading' => 'Contact',
+                    'heading' => 'About',
                     'links' => [
-                        ['label' => 'Pitch an essay', 'url' => 'mailto:' . self::EDITORS_EMAIL],
-                        ['label' => self::EDITORS_EMAIL, 'url' => 'mailto:' . self::EDITORS_EMAIL],
-                        ['label' => 'Subscription help', 'url' => '/theme-blog-contact'],
+                        ['label' => 'Who we are', 'url' => '/theme-blog-contact#editorial-statement'],
+                        ['label' => 'Write for us', 'url' => '/theme-blog-contact'],
+                        ['label' => 'Email the editors', 'url' => 'mailto:' . self::EDITORS_EMAIL],
+                    ],
+                ],
+                [
+                    'heading' => 'Subscribers',
+                    'links' => [
+                        ['label' => 'Subscribe', 'url' => '/theme-blog-cta'],
+                        ['label' => 'Give a subscription', 'url' => '/theme-blog-cta#subscription-panel'],
+                        ['label' => 'Change your address', 'url' => 'mailto:' . self::EDITORS_EMAIL],
                     ],
                 ],
             ],
+            'legal' => '© 2026 Offcuts Press. The magazine, its writers and its readers are invented for this demo.',
         ];
-    }
-
-    private function prose(string $heading, string $summary): string
-    {
-        return sprintf('<h2>%s</h2><p>%s</p>', e($heading), e($summary));
     }
 }

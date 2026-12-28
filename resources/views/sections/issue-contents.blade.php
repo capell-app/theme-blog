@@ -1,87 +1,81 @@
 @php
-    use Capell\Core\Support\Security\PublicUrlSanitizer;
+    use Capell\ThemeBlog\Support\UploadedPicture;
 
-    $heading = data_get($section, 'heading');
-    $summary = data_get($section, 'summary');
     $issueLabel = data_get($section, 'issueLabel', data_get($section, 'issue_label'));
     $items = collect(data_get($section, 'items', data_get($section, 'entries', [])));
-    $eyebrow = data_get($section, 'eyebrow', data_get($section, 'kicker'));
-    $hasContent = filled($heading) || filled($summary) || $items->isNotEmpty();
+    $isNumbered = ($variant ?? data_get($section, 'variant')) === 'numbered';
+    $hasContent = filled(data_get($section, 'heading')) || filled(data_get($section, 'summary')) || $items->isNotEmpty();
 @endphp
 
-{{--
-    issue-contents-table-of-contents (Part 2 §B) — a single issue's table
-    of contents: section-grouped list of every piece in that issue, each
-    entry carrying its author and a same-page or cross-page anchor. Default
-    variant groups by `section` label; the `numbered` variant
-    (issue-contents--numbered.blade.php) drops the section grouping in
-    favour of a flat running numeral, closer to a printed masthead's page
-    listing.
---}}
-@if ($hasContent)
+{{-- One issue: its cover beside the list of every piece in it. The numbered variant counts the pieces. --}}
+@if ($hasContent || filled(UploadedPicture::url(data_get($section, 'coverUpload'), data_get($section, 'image'))))
     <section
         id="issue-contents"
-        class="eser-section eser-section-shade"
+        class="eser-section eser-section-tint"
     >
-        <div class="eser-section-inner">
-            @if (filled($eyebrow) || filled($issueLabel ?? null))
-                <p class="eser-eyebrow">
-                    {{ $eyebrow }}
-                    @if (filled($eyebrow) && filled($issueLabel ?? null))
-                        &middot;
+        <div
+            @class(['eser-section-inner', 'eser-issue' => filled(UploadedPicture::url(data_get($section, 'coverUpload'), data_get($section, 'image')))])
+        >
+            @if (filled(UploadedPicture::url(data_get($section, 'coverUpload'), data_get($section, 'image'))))
+                <figure class="eser-issue-cover">
+                    <x-capell::image-source
+                        :image="UploadedPicture::url(data_get($section, 'coverUpload'), data_get($section, 'image'))"
+                        alt="{{ data_get($section, 'imageAlt', '') }}"
+                        width="800"
+                        height="1000"
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    @if (filled(data_get($section, 'caption')))
+                        <figcaption class="eser-caption">
+                            {{ data_get($section, 'caption') }}
+                        </figcaption>
                     @endif
-                    {{ $issueLabel ?? '' }}
-                </p>
-            @endif
-            @if (filled($heading))
-                <h2>{{ $heading }}</h2>
-                <hr class="eser-heading-rule" />
-            @endif
-            @if (filled($summary))
-                <p class="eser-summary">{{ $summary }}</p>
+                </figure>
             @endif
 
-            @if ($items->isNotEmpty())
-                @php
-                $grouped = $items->groupBy(fn (mixed $item): string => (string) data_get($item, 'section', ''));
-            @endphp
+            <div>
+                @if (filled($issueLabel))
+                    <p class="eser-eyebrow">{{ $issueLabel }}</p>
+                @endif
+                @include('capell-theme-blog::sections.partials.head')
 
-                @foreach ($grouped as $groupLabel => $groupItems)
-                    <div class="eser-toc-group">
-                        @if (filled($groupLabel))
-                            <p class="eser-toc-group-label">{{ $groupLabel }}</p>
-                        @endif
-                        <ul class="eser-toc-list">
-                            @foreach ($groupItems as $item)
-                                @php
-                                $itemUrl = PublicUrlSanitizer::sanitize(data_get($item, 'url', data_get($item, 'href')));
-                                $author = data_get($item, 'author', data_get($item, 'byline'));
-                            @endphp
-                                <li class="eser-toc-item">
-                                    <span class="eser-toc-title">
-                                        @if (filled($itemUrl))
-                                            <a
-                                                class="eser-title-link"
-                                                href="{{ $itemUrl }}"
-                                            >
-                                                {{ data_get($item, 'title', '') }}
-                                            </a>
-                                        @else
-                                            {{ data_get($item, 'title', '') }}
-                                        @endif
-                                    </span>
-                                    @if (filled($author))
+                @if ($items->isNotEmpty())
+                    <ol class="eser-contents">
+                        @foreach ($items as $item)
+                            <li class="eser-contents-row">
+                                @if ($isNumbered)
+                                    <span
+                                        class="eser-contents-kind"
+                                        aria-hidden="true"
+                                        >{{ $loop->iteration }}</span
+                                    >
+                                @elseif (filled(data_get($item, 'section')))
+                                    <span
+                                        class="eser-contents-kind"
+                                        >{{ data_get($item, 'section') }}</span
+                                    >
+                                @endif
+                                <span class="eser-contents-title">
+                                    @include('capell-theme-blog::sections.partials.story-title')
+                                    @if ($isNumbered && filled(data_get($item, 'section')))
                                         <span
-                                            class="eser-toc-author"
-                                            >{{ $author }}</span
+                                            class="eser-contents-kind"
+                                            >{{ data_get($item, 'section') }}</span
                                         >
                                     @endif
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endforeach
-            @endif
+                                </span>
+                                @if (filled(data_get($item, 'author', data_get($item, 'byline'))))
+                                    <span
+                                        class="eser-contents-author"
+                                        >{{ data_get($item, 'author', data_get($item, 'byline')) }}</span
+                                    >
+                                @endif
+                            </li>
+                        @endforeach
+                    </ol>
+                @endif
+            </div>
         </div>
     </section>
 @endif

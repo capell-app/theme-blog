@@ -7,7 +7,7 @@
     "capellApiVersion": "^1.0",
     "version": "1.0.0",
     "launchStatus": "preview",
-    "description": "Single-column essay theme in book-style serif lettering on cream, with a dark Midnight Edition look.",
+    "description": "Magazine theme for essays in book-style serif lettering on white, with a dark Midnight Edition look.",
     "product": {
         "group": "Capell Themes",
         "tier": "free",
@@ -19,7 +19,8 @@
         "requires": [
             "capell-app/core",
             "capell-app/theme-foundation",
-            "capell-app/frontend"
+            "capell-app/frontend",
+            "capell-app/layout-builder"
         ],
         "supports": ["capell-app/newsletter"],
         "conflicts": []
@@ -126,14 +127,14 @@
         "privateDocsRequested": false
     },
     "marketplace": {
-        "summary": "Your essays read in one plain column, with back-issue lists, author profiles and pull quotes to go with them.",
-        "description": "Writers and small journals whose essays are the whole page get one plain column of serif lettering, in cream or in the dark Midnight Edition look. Sections cover numbered essay lists, back issues, author profiles, pull quotes and a glossary, and you add each essay to a list by hand. Sections left empty print nothing, and the subscription panel needs the Newsletter package.",
+        "summary": "A magazine front page for your essays, with a lead story, the contents of each issue, back issues and author profiles.",
+        "description": "Writers and small journals get a magazine front page and plain, readable articles in serif lettering, on white or in the dark Midnight Edition look. Sections cover a three-column essay index, the contents of an issue with its cover, back issues, author profiles, pull quotes and a glossary, and you add each essay to a list by hand. Sections left empty print nothing, and the subscription panel needs the Newsletter package.",
         "problem": "I write long essays and I want them to read like a printed page, not a web template.",
-        "outcome": "Readers get each essay in one plain column of book-style lettering, with back issues and author profiles to follow.",
+        "outcome": "Readers find the lead story first, then read each essay in one plain column of book-style lettering.",
         "faq": [
             {
                 "question": "Is there a dark look?",
-                "answer": "Yes. The dark look puts cream text on a warm near-black page. On a device set to dark mode, either look shows cream text on near-black with gold touches."
+                "answer": "Yes. The dark look puts cream text on a warm near-black page. On a device set to dark mode, either look shows pale text on blue-black with light green touches."
             },
             {
                 "question": "Do new essays appear in the lists on their own?",
@@ -154,39 +155,29 @@
         ],
         "screenshots": [
             {
-                "path": "docs/assets/marketplace/extension-card.jpg",
-                "alt": "Blog listing card drawn as a green wireframe page with a header bar, lines of text, an image block and an orange card",
-                "caption": "Generic listing artwork for the package, not the theme's real look."
-            },
-            {
                 "path": "docs/screenshots/blog-homepage.webp",
-                "alt": "Essay journal homepage on a cream page with a featured essay, back issues, author profiles and a subscribe panel",
-                "caption": "Essays, back issues, authors and a subscribe panel run down a single column."
+                "alt": "A magazine front page with a large library photograph beside the lead essay, more essays, a quote band and a list of topics",
+                "caption": "The lead story opens the page, with the rest of the issue below it."
             },
             {
                 "path": "docs/screenshots/blog-directory.webp",
-                "alt": "Essay index page with a featured essay and wide photograph, a numbered list of essays and an archive list with photos",
-                "caption": "The essay index lists each piece with its author and date."
+                "alt": "An essays page with six pieces in a list, each with a photograph, a short summary, the writer and the date",
+                "caption": "The essays page lists each piece with its writer, date and reading time."
             },
             {
                 "path": "docs/screenshots/blog-detail.webp",
-                "alt": "Single essay page with a title, byline, wide photograph, more essays from the issue and author profiles",
-                "caption": "An essay page links on to the rest of its issue and to its authors."
+                "alt": "A single essay with a title, a byline, a wide library photograph, a large first letter and a pulled-out quote",
+                "caption": "An essay is set for long reading, and ends on its writer and more from the issue."
             },
             {
                 "path": "docs/screenshots/blog-empty.webp",
-                "alt": "Essay index with a Nothing published here yet message, a list of back issues and a link to browse the archive",
-                "caption": "An empty index shows a message and points readers to past issues."
-            },
-            {
-                "path": "docs/screenshots/blog-not-found.webp",
-                "alt": "Not-found page headed That page could not be found with buttons home and to the essays and a list of suggested pages",
-                "caption": "A missing page sends readers back to the homepage or the essays."
+                "alt": "A page headed Nothing on this topic yet with two buttons and three newest essays with photographs",
+                "caption": "A topic without essays leads readers to the newest ones."
             },
             {
                 "path": "docs/screenshots/blog-cta.webp",
-                "alt": "Subscription page with a heading, three subscription options with prices and an email address field",
-                "caption": "Subscription options and an email field, shown when the Newsletter package is installed."
+                "alt": "A subscribe page with a photograph, an email field and three cards for email, post and gift subscriptions",
+                "caption": "The subscribe page sets out the choices. Its email field needs the Newsletter package."
             }
         ],
         "categories": ["frontend", "themes"]

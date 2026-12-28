@@ -1,0 +1,305 @@
+{
+    "navigation": {
+        "type": "navigation",
+        "brandName": "The Quire Review",
+        "homeUrl": "/theme-blog",
+        "items": [
+            {
+                "label": "Essays",
+                "url": "/theme-blog-directory"
+            },
+            {
+                "label": "Archive",
+                "url": "/theme-blog-directory#issue-archive"
+            },
+            {
+                "label": "Authors",
+                "url": "/theme-blog#author-profiles"
+            }
+        ],
+        "ctaLabel": "Subscribe",
+        "ctaUrl": "/theme-blog-cta",
+        "edition": "Quarterly essays · Print & digital"
+    },
+    "hero": {
+        "type": "hero",
+        "eyebrow": "Essay · Issue 41",
+        "heading": "The Patience of Print",
+        "summary": "By Eleanor Vance. A reflection on slowness as a feature, not a flaw — and on the writing that only reveals itself when nobody is rushing.",
+        "actions": [
+            {
+                "label": "Read on in this issue",
+                "url": "#essay-index",
+                "style": "primary"
+            },
+            {
+                "label": "About the author",
+                "url": "#author-profiles",
+                "style": "secondary"
+            }
+        ],
+        "mediaUrl": "/vendor/capell-theme-foundation/demo-media/knowledge/detail-1.webp",
+        "mediaAlt": "A hand-set tray of metal type beside a printed proof"
+    },
+    "essay-index": {
+        "type": "essay-index",
+        "heading": "Essays from the current issue",
+        "summary": "The pieces our editors are reading this season, set in type built for the long form.",
+        "items": [
+            {
+                "title": "The Patience of Print",
+                "author": "Eleanor Vance",
+                "summary": "Eleanor Vance on slowness as a feature of reading, not a flaw — and the ideas that only land at the pace of a page.",
+                "image": "/vendor/capell-theme-foundation/demo-media/knowledge/detail-1.webp",
+                "imageAlt": "A hand-set tray of metal type beside a printed proof"
+            },
+            {
+                "title": "Margins & Marginalia",
+                "author": "Marcus Whitfield",
+                "summary": "A history of reading in the margins, from medieval scribes to the dog-eared paperbacks on a critic's nightstand."
+            },
+            {
+                "title": "The Last Letterpress",
+                "author": "Priya Anand",
+                "summary": "A reporter spends a season with the printers keeping a dying craft alive, one tray of metal type at a time."
+            },
+            {
+                "title": "On Re-reading",
+                "author": "Tomás Reyes",
+                "summary": "Why the books we return to change while standing still, and what a second reading asks of an older self."
+            }
+        ],
+        "eyebrow": "The current issue"
+    },
+    "issue-archive": {
+        "type": "issue-archive",
+        "heading": "Issues from the archive",
+        "summary": "Every issue stays in print and online. Browse the back catalogue by season.",
+        "items": [
+            {
+                "title": "Issue 41 — Slowness",
+                "summary": "Spring 2026. Essays on patience, print, and the long form, anchored by our cover piece on the last letterpress."
+            },
+            {
+                "title": "Issue 40 — Attention",
+                "summary": "Winter 2025. A double issue on what we choose to notice, and what reading does to a wandering mind."
+            },
+            {
+                "title": "Issue 39 — Craft",
+                "summary": "Autumn 2025. Writers and makers on the discipline of doing one thing slowly and well."
+            },
+            {
+                "title": "Issue 38 — Memory",
+                "summary": "Summer 2025. Essays on archives, inheritance, and the stories we keep in the margins of our lives."
+            }
+        ],
+        "eyebrow": "Back issues"
+    },
+    "author-profiles": {
+        "type": "author-profiles",
+        "heading": "The writers behind the work",
+        "summary": "Essayists, critics, and reporters who write for the Review.",
+        "items": [
+            {
+                "title": "Eleanor Vance",
+                "summary": "Contributing essayist. Writes on reading, craft, and the quiet life of ideas. Author of three collections.",
+                "image": "/vendor/capell-theme-foundation/demo-media/knowledge/listing-1.webp",
+                "imageAlt": "Eleanor Vance portrait"
+            },
+            {
+                "title": "Marcus Whitfield",
+                "summary": "Critic at large. Twenty years reviewing fiction and the occasional dictionary for the love of a well-set sentence.",
+                "image": "/vendor/capell-theme-foundation/demo-media/knowledge/listing-2.webp",
+                "imageAlt": "Marcus Whitfield portrait"
+            },
+            {
+                "title": "Priya Anand",
+                "summary": "Reporter. Files long-form dispatches on the people keeping old crafts and slow trades alive.",
+                "image": "/vendor/capell-theme-foundation/demo-media/knowledge/listing-3.webp",
+                "imageAlt": "Priya Anand portrait"
+            },
+            {
+                "title": "Tomás Reyes",
+                "summary": "Poetry editor. Reads everything aloud at least once before it goes to print.",
+                "image": "/vendor/capell-theme-foundation/demo-media/knowledge/proof-1.webp",
+                "imageAlt": "Tomás Reyes portrait"
+            }
+        ],
+        "eyebrow": "The masthead"
+    },
+    "editorial-statement": {
+        "type": "editorial-statement",
+        "heading": "Why we publish slowly",
+        "summary": "A short note from the editors on what the Review is for.",
+        "items": [
+            {
+                "title": "We publish four times a year",
+                "summary": "Quarterly, on purpose. The schedule gives an essay room to be edited until it earns its place in the issue."
+            },
+            {
+                "title": "We edit for the long form",
+                "summary": "No hot takes, no listicles. Every piece is commissioned, edited closely, and set in type built to be read at length."
+            },
+            {
+                "title": "We pay our writers",
+                "summary": "Every essay is paid at a rate writers can live with, because good writing is work and we treat it that way."
+            }
+        ],
+        "eyebrow": "From the editors"
+    },
+    "subscription-panel": {
+        "type": "subscription-panel",
+        "heading": "Choose how you read",
+        "summary": "Print and online, online only, or a gift subscription for a fellow reader.",
+        "action": "/subscribe",
+        "items": [
+            {
+                "title": "Print & online — £60 / year",
+                "summary": "Four issues mailed to your door, plus full online access and the complete searchable archive."
+            },
+            {
+                "title": "Online only — £36 / year",
+                "summary": "Every essay the day it publishes, the full archive, and members-only pieces between issues."
+            },
+            {
+                "title": "Gift a subscription",
+                "summary": "A year of the Review for a fellow reader, with a hand-set card announcing your gift."
+            }
+        ],
+        "eyebrow": "Subscribe",
+        "formNote": "Your address is used only to deliver the Review. Unsubscribe from any issue."
+    },
+    "proof": {
+        "type": "proof",
+        "heading": "Why readers stay with the Review",
+        "summary": "A slower publishing rhythm, a durable archive, and editorial choices that respect a reader's attention.",
+        "items": [
+            {
+                "title": "Quarterly on purpose",
+                "summary": "Each issue gets the editing time it needs before it reaches print or the archive."
+            },
+            {
+                "title": "Every issue remains available",
+                "summary": "Readers can return by author, subject, or season without chasing a disappearing feed."
+            },
+            {
+                "title": "One calm reading experience",
+                "summary": "Print and online editions share the same complete essays, credits, and issue structure."
+            }
+        ],
+        "eyebrow": "Why readers stay"
+    },
+    "cta": {
+        "type": "cta",
+        "heading": "Have a piece you want us to read?",
+        "summary": "Send a short pitch to editors@quire.example. We commission from the slush pile every issue.",
+        "actions": [
+            {
+                "label": "Pitch an essay",
+                "url": "mailto:editors@quire.example",
+                "style": "primary"
+            },
+            {
+                "label": "Choose how you read",
+                "url": "#subscription-panel",
+                "style": "secondary"
+            }
+        ],
+        "eyebrow": "Keep reading"
+    },
+    "footer": {
+        "type": "footer",
+        "brandName": "The Quire Review",
+        "homeUrl": "/theme-blog",
+        "summary": "A quarterly publication of long-form essays on craft, culture, and ideas worth a reader's full attention.",
+        "columns": [
+            {
+                "heading": "Read",
+                "links": [
+                    {
+                        "label": "Current issue",
+                        "url": "/theme-blog"
+                    },
+                    {
+                        "label": "Essay archive",
+                        "url": "/theme-blog-directory"
+                    },
+                    {
+                        "label": "About the Review",
+                        "url": "/theme-blog-detail"
+                    }
+                ]
+            },
+            {
+                "heading": "Contact",
+                "links": [
+                    {
+                        "label": "Pitch an essay",
+                        "url": "mailto:editors@quire.example"
+                    },
+                    {
+                        "label": "editors@quire.example",
+                        "url": "mailto:editors@quire.example"
+                    },
+                    {
+                        "label": "Subscription help",
+                        "url": "/theme-blog-contact"
+                    }
+                ]
+            }
+        ],
+        "note": "Independent publishing for attentive readers."
+    },
+    "content-listing": {
+        "type": "content-listing",
+        "heading": "More from the archive",
+        "summary": "Shorter notes, reviews, and dispatches from past issues.",
+        "items": [
+            {
+                "title": "A Note on Footnotes",
+                "summary": "A short defence of the aside, the digression, and the line of type that runs along the bottom of the page.",
+                "author": "Eleanor Vance",
+                "publishedAt": "2026-06-03",
+                "image": "/vendor/capell-theme-foundation/demo-media/knowledge/listing-1.webp",
+                "imageAlt": "A Note on Footnotes"
+            },
+            {
+                "title": "Reviewed: Three Slim Novels",
+                "summary": "Marcus Whitfield on a season of books that say more in two hundred pages than most do in five.",
+                "author": "Marcus Whitfield",
+                "publishedAt": "2026-05-21",
+                "image": "/vendor/capell-theme-foundation/demo-media/knowledge/listing-2.webp",
+                "imageAlt": "Reviewed: Three Slim Novels"
+            },
+            {
+                "title": "Dispatch: The Paper Mill",
+                "summary": "Priya Anand reports from a mill that still makes paper by hand for a handful of stubborn publishers.",
+                "author": "Priya Anand",
+                "publishedAt": "2026-05-08",
+                "image": "/vendor/capell-theme-foundation/demo-media/knowledge/listing-3.webp",
+                "imageAlt": "Dispatch: The Paper Mill"
+            }
+        ],
+        "eyebrow": "More from the archive"
+    },
+    "features": {
+        "type": "features",
+        "heading": "What a subscription includes",
+        "summary": "Everything that arrives once you join the Review.",
+        "items": [
+            {
+                "title": "Four print issues",
+                "summary": "Mailed the week each issue goes to press, on paper chosen to last on a shelf for years."
+            },
+            {
+                "title": "The full archive",
+                "summary": "Every essay since Issue 1, searchable by author, subject, and season."
+            },
+            {
+                "title": "Members-only essays",
+                "summary": "Shorter pieces between issues, sent only to subscribers."
+            }
+        ],
+        "eyebrow": "Long reads"
+    }
+}

@@ -1,0 +1,2866 @@
+/*
+ * A plate behind the site's logo, for a background the logo was not drawn for.
+ * SiteLogos (PHP) decides which logo a page shows in light and in dark mode, and
+ * adds these names when the site has no version for that background.
+ */
+html:not(.dark) .site-logo--light-mode-on-white,
+.dark .site-logo--dark-mode-on-white {
+    --site-logo-plate: #ffffff;
+    color: #1c1917;
+}
+
+html:not(.dark) .site-logo--light-mode-on-black,
+.dark .site-logo--dark-mode-on-black {
+    --site-logo-plate: #1c1917;
+    color: #ffffff;
+}
+
+/* The shadow is the plate's edge, so the logo keeps its size and place. */
+.header-logo,
+.footer-logo {
+    border-radius: 0.125rem;
+    background-color: var(--site-logo-plate, transparent);
+    box-shadow: 0 0 0 0.375rem var(--site-logo-plate, transparent);
+}
+
+/*
+ * Shared public chrome for Capell themes.
+ *
+ * The shell is intentionally quiet. Child themes provide the identity through
+ * the finite --theme-* vocabulary while Foundation owns geometry, interaction,
+ * accessibility, and resilient empty states.
+ */
+
+/* ---------- Navigation ---------- */
+.theme-chrome-nav {
+    --theme-chrome-border: color-mix(
+        in srgb,
+        var(--theme-foreground, #1c1917) 14%,
+        transparent
+    );
+    --theme-chrome-muted: color-mix(
+        in srgb,
+        var(--theme-foreground, #1c1917) 70%,
+        transparent
+    );
+    background: color-mix(
+        in srgb,
+        var(--theme-surface, #fafaf9) 97%,
+        transparent
+    );
+    border-bottom: 1px solid var(--theme-chrome-border);
+    color: var(--theme-foreground, #1c1917);
+    isolation: isolate;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+
+@supports (backdrop-filter: blur(1rem)) {
+    .theme-chrome-nav {
+        backdrop-filter: blur(8px);
+        background: color-mix(
+            in srgb,
+            var(--theme-surface, #fafaf9) 88%,
+            transparent
+        );
+    }
+}
+
+@media (max-width: 767px) {
+    .theme-chrome-nav {
+        backdrop-filter: none;
+        background: var(--theme-surface, #fafaf9);
+    }
+}
+
+.theme-chrome-nav__inner {
+    align-items: center;
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 1.75rem);
+    justify-content: space-between;
+    margin-inline: auto;
+    max-width: 80rem;
+    min-height: 4.75rem;
+    padding: 0.75rem clamp(1rem, 3vw, 2rem);
+}
+
+.theme-chrome-nav__brand {
+    align-items: center;
+    color: var(--theme-foreground, #1c1917);
+    display: inline-flex;
+    flex: 0 1 auto;
+    font-family:
+        var(--theme-heading-font, 'Schibsted Grotesk'), 'Inter', system-ui,
+        sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 650;
+    gap: 0.7rem;
+    letter-spacing: -0.012em;
+    min-width: 0;
+    text-decoration: none;
+}
+
+.theme-chrome-nav__brand-mark,
+.theme-chrome-footer__brand-mark {
+    background:
+        linear-gradient(
+            145deg,
+            color-mix(in srgb, var(--theme-accent, #44403c) 68%, transparent) 0
+                42%,
+            transparent 42% 100%
+        ),
+        var(--theme-primary, #1c1917);
+    border-radius: max(0.2rem, calc(var(--theme-radius, 0.5rem) * 0.7));
+    box-shadow: 0 0.55rem 1.25rem
+        color-mix(in srgb, var(--theme-primary, #1c1917) 22%, transparent);
+    flex: 0 0 auto;
+    height: 1.75rem;
+    transform: rotate(-3deg);
+    width: 1.75rem;
+}
+
+.theme-chrome-nav__brand-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.theme-chrome-nav__links {
+    align-items: center;
+    display: none;
+    flex: 1 1 auto;
+    gap: clamp(0.15rem, 0.7vw, 0.55rem);
+    justify-content: center;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.theme-chrome-nav__link {
+    border-radius: max(0.3rem, var(--theme-radius, 0.5rem));
+    color: var(--theme-chrome-muted);
+    display: inline-flex;
+    font-size: 0.875rem;
+    font-weight: 550;
+    line-height: 1.2;
+    min-height: 2.75rem;
+    padding: 0.8rem 0.75rem;
+    position: relative;
+    text-decoration: none;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease;
+}
+
+.theme-chrome-nav__link:hover,
+.theme-chrome-nav__link[aria-current='page'] {
+    background: color-mix(
+        in srgb,
+        var(--theme-primary, #1c1917) 9%,
+        transparent
+    );
+    color: var(--theme-primary, #1c1917);
+}
+
+.theme-chrome-nav__link[aria-current='page'] {
+    box-shadow: inset 0 -2px 0 var(--theme-primary, #1c1917);
+}
+
+.theme-chrome-nav__brand:focus-visible,
+.theme-chrome-nav__link:focus-visible,
+.theme-chrome-nav__cta:focus-visible,
+.theme-chrome-nav__mobile-toggle:focus-visible,
+.theme-chrome-footer__brand-name:focus-visible,
+.theme-chrome-footer__link:focus-visible,
+.capell-mobile-nav__toggle:focus-visible,
+.capell-mobile-nav__panel a:focus-visible {
+    outline: 3px solid
+        color-mix(in srgb, var(--theme-accent, #44403c) 74%, white);
+    outline-offset: 3px;
+}
+
+.theme-chrome-nav__cta {
+    align-items: center;
+    background: var(--theme-primary, #1c1917);
+    border: 1px solid var(--theme-primary, #1c1917);
+    border-radius: max(0.4rem, var(--theme-radius, 0.5rem));
+    box-shadow: 0 0.65rem 1.5rem
+        color-mix(in srgb, var(--theme-primary, #1c1917) 18%, transparent);
+    color: var(--theme-primary-contrast, #ffffff);
+    display: none;
+    flex: 0 0 auto;
+    font-size: 0.875rem;
+    font-weight: 720;
+    justify-content: center;
+    line-height: 1.1;
+    min-height: 2.75rem;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease;
+}
+
+.theme-chrome-nav__cta:hover {
+    background: color-mix(in srgb, var(--theme-primary, #1c1917) 88%, black);
+    border-color: color-mix(in srgb, var(--theme-primary, #1c1917) 88%, black);
+    box-shadow: 0 0.8rem 1.8rem
+        color-mix(in srgb, var(--theme-primary, #1c1917) 25%, transparent);
+    transform: translateY(-1px);
+}
+
+/* Native details disclosure keeps navigation usable without JavaScript. */
+.theme-chrome-nav__mobile {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    position: relative;
+}
+
+.theme-chrome-nav__mobile-toggle {
+    align-items: center;
+    background: color-mix(
+        in srgb,
+        var(--theme-surface, #fafaf9) 92%,
+        var(--theme-foreground, #1c1917)
+    );
+    border: 1px solid var(--theme-chrome-border);
+    border-radius: max(0.4rem, var(--theme-radius, 0.5rem));
+    color: var(--theme-foreground, #1c1917);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 0.8125rem;
+    font-weight: 720;
+    gap: 0.7rem;
+    justify-content: center;
+    line-height: 1;
+    list-style: none;
+    min-height: 2.75rem;
+    padding: 0.75rem 0.9rem;
+    user-select: none;
+}
+
+.theme-chrome-nav__mobile-toggle::after,
+.capell-mobile-nav__toggle::after {
+    border-bottom: 1.5px solid currentColor;
+    border-inline-end: 1.5px solid currentColor;
+    content: '';
+    height: 0.42rem;
+    margin-block-start: -0.2rem;
+    transform: rotate(45deg);
+    transition: transform 160ms ease;
+    width: 0.42rem;
+}
+
+.theme-chrome-nav__mobile-toggle::-webkit-details-marker,
+.capell-mobile-nav__toggle::-webkit-details-marker {
+    display: none;
+}
+
+.theme-chrome-nav__mobile[open] .theme-chrome-nav__mobile-toggle {
+    background: color-mix(
+        in srgb,
+        var(--theme-primary, #1c1917) 9%,
+        var(--theme-surface, #fafaf9)
+    );
+    border-color: color-mix(
+        in srgb,
+        var(--theme-primary, #1c1917) 38%,
+        var(--theme-chrome-border)
+    );
+    color: var(--theme-primary, #1c1917);
+}
+
+.theme-chrome-nav__mobile[open] .theme-chrome-nav__mobile-toggle::after,
+.capell-mobile-nav[open] .capell-mobile-nav__toggle::after {
+    margin-block-start: 0.2rem;
+    transform: rotate(225deg);
+}
+
+.theme-chrome-nav__mobile:not([open]) .theme-chrome-nav__mobile-panel {
+    display: none;
+}
+
+.theme-chrome-nav__mobile-panel {
+    background: var(--theme-surface, #fafaf9);
+    border: 1px solid var(--theme-chrome-border);
+    border-radius: max(0.65rem, calc(var(--theme-radius, 0.5rem) * 1.4));
+    box-shadow:
+        0 1.5rem 3.5rem color-mix(in srgb, #020617 18%, transparent),
+        0 0 0 1px color-mix(in srgb, white 32%, transparent) inset;
+    display: grid;
+    gap: 0.2rem;
+    inset-inline-end: 0;
+    margin-top: 0.75rem;
+    max-height: min(70dvh, 34rem);
+    min-width: min(19rem, calc(100vw - 2rem));
+    overflow-y: auto;
+    padding: 0.6rem;
+    position: absolute;
+    width: max-content;
+    z-index: 50;
+}
+
+.theme-chrome-nav__mobile-panel .theme-chrome-nav__link {
+    width: 100%;
+}
+
+.theme-chrome-nav__mobile-panel .theme-chrome-nav__cta {
+    display: inline-flex;
+    margin-top: 0.35rem;
+    width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .theme-chrome-nav__mobile[open] .theme-chrome-nav__mobile-panel,
+    .capell-mobile-nav[open] .capell-mobile-nav__panel {
+        animation: theme-chrome-menu-in 160ms ease-out both;
+        transform-origin: top right;
+    }
+
+    @keyframes theme-chrome-menu-in {
+        from {
+            opacity: 0;
+            transform: translateY(-0.35rem) scale(0.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+}
+
+@media (min-width: 1200px) {
+    .theme-chrome-nav__links {
+        display: flex;
+    }
+
+    .theme-chrome-nav__cta {
+        display: inline-flex;
+    }
+
+    .theme-chrome-nav__mobile {
+        display: none;
+    }
+}
+
+/* ---------- Footer ---------- */
+.theme-chrome-footer {
+    --theme-footer-ink: #f4f8f6;
+    --theme-footer-muted: rgb(244 248 246 / 68%);
+    --theme-footer-line: rgb(244 248 246 / 14%);
+    background:
+        radial-gradient(
+            circle at 12% -12%,
+            color-mix(in srgb, var(--theme-primary, #1c1917) 28%, transparent) 0,
+            transparent 32rem
+        ),
+        color-mix(in srgb, var(--theme-neutral, #78716c) 90%, #0c0a09);
+    color: var(--theme-footer-ink);
+    margin-top: auto;
+}
+
+.theme-chrome-footer__sr {
+    border: 0;
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.theme-chrome-footer__inner {
+    display: grid;
+    gap: clamp(2.25rem, 5vw, 5rem);
+    margin-inline: auto;
+    max-width: 80rem;
+    padding: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem);
+}
+
+.theme-chrome-footer__brand {
+    align-self: start;
+}
+
+.theme-chrome-footer__brand-name {
+    align-items: center;
+    color: var(--theme-footer-ink);
+    display: inline-flex;
+    font-family:
+        var(--theme-heading-font, 'Schibsted Grotesk'), 'Inter', system-ui,
+        sans-serif;
+    font-size: 1rem;
+    font-weight: 650;
+    gap: 0.75rem;
+    letter-spacing: -0.012em;
+    text-decoration: none;
+}
+
+.theme-chrome-footer__brand-mark {
+    box-shadow: 0 0.7rem 1.6rem rgb(0 0 0 / 22%);
+}
+
+.theme-chrome-footer__summary {
+    color: var(--theme-footer-muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    margin: 1.1rem 0 0;
+    max-width: 32rem;
+    text-wrap: pretty;
+}
+
+.theme-chrome-footer__columns {
+    display: grid;
+    gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+
+.theme-chrome-footer__heading {
+    color: var(--theme-footer-ink);
+    font-family:
+        var(--theme-heading-font, 'Schibsted Grotesk'), 'Inter', system-ui,
+        sans-serif;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.11em;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.theme-chrome-footer__links {
+    display: grid;
+    font-size: 0.875rem;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+}
+
+.theme-chrome-footer__link {
+    border-radius: 0.3rem;
+    color: var(--theme-footer-muted);
+    display: inline-flex;
+    line-height: 1.4;
+    margin-inline-start: -0.45rem;
+    min-height: 2.75rem;
+    padding: 0.68rem 0.45rem;
+    text-decoration: none;
+    transition:
+        color 160ms ease,
+        transform 160ms ease;
+}
+
+.theme-chrome-footer__link:hover,
+.theme-chrome-footer__link[aria-current='page'] {
+    color: #ffffff;
+    transform: translateX(0.15rem);
+}
+
+.theme-chrome-footer__link[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--theme-accent, #44403c);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+}
+
+.theme-chrome-footer__base {
+    border-top: 1px solid var(--theme-footer-line);
+    color: var(--theme-footer-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    margin-inline: auto;
+    max-width: 80rem;
+    padding: 1.25rem clamp(1rem, 3vw, 2rem) 1.5rem;
+}
+
+.theme-chrome-footer__base p {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .theme-chrome-footer__inner {
+        grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 1.65fr);
+    }
+}
+
+/* ---------- Shared child-theme mobile disclosure ---------- */
+/* `--theme-radius` can be a word such as `md`, which no length can be made from, so a theme gives these menus its own
+   corner in `--capell-menu-radius`. */
+.capell-mobile-nav {
+    display: none;
+    margin-inline-start: auto;
+    position: relative;
+}
+
+.capell-mobile-nav__toggle {
+    align-items: center;
+    background: color-mix(
+        in srgb,
+        var(--theme-surface, Canvas) 94%,
+        transparent
+    );
+    border: 1px solid
+        color-mix(in srgb, var(--theme-foreground, CanvasText) 24%, transparent);
+    border-radius: var(--capell-menu-radius, 0.5rem);
+    color: var(--theme-foreground, CanvasText);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 0.8125rem;
+    font-weight: 720;
+    gap: 0.7rem;
+    justify-content: center;
+    line-height: 1;
+    list-style: none;
+    min-height: 2.75rem;
+    padding: 0.75rem 0.9rem;
+    user-select: none;
+}
+
+.capell-mobile-nav[open] .capell-mobile-nav__toggle {
+    border-color: var(--theme-primary, currentColor);
+    color: var(--theme-primary, currentColor);
+}
+
+.capell-mobile-nav:not([open]) .capell-mobile-nav__panel {
+    display: none;
+}
+
+.capell-mobile-nav__panel {
+    background: var(--theme-surface, Canvas);
+    border: 1px solid
+        color-mix(in srgb, var(--theme-foreground, CanvasText) 18%, transparent);
+    border-radius: var(--capell-menu-radius, 0.65rem);
+    box-shadow: 0 1.5rem 3.5rem color-mix(in srgb, #020617 20%, transparent);
+    color: var(--theme-foreground, CanvasText);
+    display: grid;
+    gap: 0.2rem;
+    inset-inline-end: 0;
+    margin-block-start: 0.75rem;
+    max-block-size: min(70dvh, 34rem);
+    min-inline-size: min(19rem, calc(100vw - 2rem));
+    overflow-y: auto;
+    padding: 0.6rem;
+    position: absolute;
+    z-index: 50;
+}
+
+.capell-mobile-nav__panel a {
+    align-items: center;
+    border-radius: 0.45rem;
+    color: inherit;
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 550;
+    min-height: 2.75rem;
+    padding: 0.72rem 0.8rem;
+    text-decoration: none;
+}
+
+.capell-mobile-nav__panel a:hover,
+.capell-mobile-nav__panel a[aria-current='page'] {
+    background: color-mix(
+        in srgb,
+        var(--theme-primary, currentColor) 9%,
+        transparent
+    );
+    color: var(--theme-primary, currentColor);
+}
+
+.capell-mobile-nav__panel a[aria-current='page'] {
+    box-shadow: inset 3px 0 0 var(--theme-primary, currentColor);
+}
+
+.capell-mobile-nav__cta {
+    border: 1px solid var(--theme-primary, currentColor);
+    font-weight: 720;
+    margin-top: 0.35rem;
+}
+
+/* An item with pages under it, in the phone panel. */
+.capell-mobile-nav__group-toggle {
+    align-items: center;
+    border-radius: 0.45rem;
+    cursor: pointer;
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 550;
+    gap: 0.7rem;
+    justify-content: space-between;
+    list-style: none;
+    min-block-size: 2.75rem;
+    padding: 0.72rem 0.8rem;
+}
+
+.capell-mobile-nav__group > a {
+    margin-inline-start: 0.8rem;
+}
+
+/* ---------- Wide-screen sub-menu ---------- */
+.capell-submenu {
+    position: relative;
+}
+
+.capell-submenu__toggle {
+    align-items: center;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 0.5rem;
+    list-style: none;
+    min-block-size: 2.75rem;
+    white-space: nowrap;
+}
+
+.capell-mobile-nav__group-toggle::-webkit-details-marker,
+.capell-submenu__toggle::-webkit-details-marker {
+    display: none;
+}
+
+.capell-mobile-nav__group-toggle::after,
+.capell-submenu__toggle::after {
+    border-block-end: 1.5px solid currentColor;
+    border-inline-end: 1.5px solid currentColor;
+    content: '';
+    flex: none;
+    height: 0.42rem;
+    margin-block-start: -0.2rem;
+    transform: rotate(45deg);
+    transition: transform 160ms ease;
+    width: 0.42rem;
+}
+
+.capell-mobile-nav__group[open] > .capell-mobile-nav__group-toggle::after,
+.capell-submenu[open] > .capell-submenu__toggle::after {
+    margin-block-start: 0.2rem;
+    transform: rotate(225deg);
+}
+
+.capell-submenu:not([open]) .capell-submenu__panel {
+    display: none;
+}
+
+.capell-submenu__panel {
+    background: var(--theme-surface, Canvas);
+    border: 1px solid
+        color-mix(in srgb, var(--theme-foreground, CanvasText) 18%, transparent);
+    border-radius: var(--capell-menu-radius, 0.5rem);
+    box-shadow: 0 1rem 2.5rem color-mix(in srgb, #020617 18%, transparent);
+    color: var(--theme-foreground, CanvasText);
+    display: grid;
+    gap: 0.1rem;
+    inset-block-start: calc(100% + 0.35rem);
+    inset-inline-start: 0;
+    list-style: none;
+    margin: 0;
+    max-inline-size: min(22rem, calc(100vw - 2rem));
+    min-inline-size: 14rem;
+    padding: 0.5rem;
+    position: absolute;
+    z-index: 50;
+}
+
+.capell-submenu__panel a {
+    align-items: center;
+    border-radius: 0.35rem;
+    color: inherit;
+    display: flex;
+    min-block-size: 2.75rem;
+    padding: 0.6rem 0.8rem;
+    text-decoration: none;
+}
+
+.capell-submenu__panel a:hover,
+.capell-submenu__panel a[aria-current='page'] {
+    background: color-mix(
+        in srgb,
+        var(--theme-primary, currentColor) 9%,
+        transparent
+    );
+}
+
+.capell-mobile-nav__group-toggle:focus-visible,
+.capell-submenu__toggle:focus-visible,
+.capell-submenu__panel a:focus-visible {
+    outline: 3px solid
+        color-mix(in srgb, var(--theme-accent, #44403c) 74%, white);
+    outline-offset: 1px;
+}
+
+@media (max-width: 767px) {
+    .capell-desktop-nav,
+    .capell-desktop-nav-action {
+        display: none !important;
+    }
+
+    .capell-mobile-nav {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-chrome-nav__link,
+    .theme-chrome-nav__cta,
+    .theme-chrome-nav__mobile-toggle::after,
+    .theme-chrome-footer__link,
+    .capell-mobile-nav__toggle::after,
+    .capell-mobile-nav__group-toggle::after,
+    .capell-submenu__toggle::after {
+        animation: none;
+        scroll-behavior: auto;
+        transition-duration: 0.01ms;
+    }
+}
+
+/*
+ * Blog: a magazine of essays.
+ *
+ * Paper and ink with one green accent, a soft serif for headings and a reading serif for text. Stories of falling
+ * size, one dark band, one tinted band, and pictures at a few fixed shapes. Every rule is scoped under `.eser-*`.
+ */
+
+.eser-shell {
+    /* The preset colours by day. By night the block below sets a drawn counterpart for every one of them, so each
+       band changes and keeps its contrast. */
+    color-scheme: light dark;
+    --eser-paper: var(--theme-surface, #ffffff);
+    --eser-ink: var(--theme-foreground, #1c2430);
+    --eser-accent: var(--theme-accent, #0e5a4f);
+    --eser-band: var(--eser-ink);
+    --eser-on-band: var(--eser-paper);
+    --eser-on-band-muted: color-mix(
+        in srgb,
+        var(--eser-on-band) 80%,
+        var(--eser-band)
+    );
+    --eser-text: color-mix(in srgb, var(--eser-ink) 94%, var(--eser-paper));
+    --eser-muted: color-mix(in srgb, var(--eser-ink) 76%, var(--eser-paper));
+    --eser-field: color-mix(in srgb, var(--eser-ink) 62%, var(--eser-paper));
+    --eser-rule: color-mix(in srgb, var(--eser-ink) 18%, var(--eser-paper));
+    --eser-tint: color-mix(in srgb, var(--eser-accent) 7%, var(--eser-paper));
+    /* Words in the accent, and words on it. The block below keeps both readable on a pale accent. */
+    --eser-accent-text: color-mix(
+        in srgb,
+        var(--eser-accent) 70%,
+        var(--eser-ink)
+    );
+    --eser-on-accent: var(--eser-paper);
+    --eser-measure: 42rem;
+    --eser-gutter: clamp(1.25rem, 3vw, 2.5rem);
+    --eser-heading: var(--theme-heading-font, 'Fraunces'), Georgia, serif;
+    --eser-body: var(--theme-body-font, 'Newsreader'), Georgia, serif;
+
+    background: var(--eser-paper);
+    color: var(--eser-text);
+    container: eser-tokens / normal;
+    font-family: var(--eser-body);
+    font-kerning: normal;
+    font-optical-sizing: auto;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+    .eser-shell {
+        color-scheme: dark;
+        --eser-paper: #131a21;
+        --eser-ink: #eef1ee;
+        --eser-accent: #7fcdbb;
+        --eser-band: #17352f;
+        --eser-on-band: #f2f6f4;
+    }
+}
+
+/*
+ * An owner may pick any accent, so its words are measured against it.
+ *
+ * On the accent: white below the luminance where white and black read equally well (0.179), black above it.
+ *
+ * In the accent: its own colour, made darker on a light paper or lighter on a dark one only as far as reading needs.
+ * The probe carries both lightnesses in one colour, 40% accent and 60% white or black for the paper: from 0.6 up the
+ * paper is light, below 0.4 it is dark, and what is left is the accent.
+ */
+@supports (color: oklch(from red l c h)) {
+    .eser-shell {
+        --eser-on-accent: color(
+            from var(--eser-accent) xyz-d65 clamp(0, (0.179 - y) * 9999, 0.95)
+                clamp(0, (0.179 - y) * 9999, 1)
+                clamp(0, (0.179 - y) * 9999, 1.089)
+        );
+        --eser-accent-probe: color-mix(
+            in oklab,
+            var(--eser-accent) 40%,
+            oklch(from var(--eser-paper) clamp(0, (l - 0.6) * 9999, 1) 0 0)
+        );
+        --eser-accent-text: oklch(
+            from var(--eser-accent-probe)
+                calc(
+                    clamp(0, (l - 0.5) * 9999, 1) * min((l - 0.6) / 0.4, 0.5) +
+                        clamp(0, (0.5 - l) * 9999, 1) * max(l / 0.4, 0.62)
+                )
+                calc(c / 0.4) h
+        );
+    }
+}
+
+/* Foundation's page widgets on this theme's paper take this theme's colours. */
+.eser-shell :is(.widget, .capell-asset-banners) {
+    --foundation-page-bg: var(--eser-paper);
+    --foundation-surface-bg: var(--eser-paper);
+    --foundation-card-bg: var(--eser-paper);
+    --foundation-muted-bg: var(--eser-tint);
+    --foundation-heading-fg: var(--eser-ink);
+    --foundation-body-fg: var(--eser-text);
+    --foundation-muted-fg: var(--eser-muted);
+    --foundation-border: var(--eser-rule);
+    --foundation-border-strong: var(--eser-field);
+    --foundation-accent: var(--eser-accent-text);
+    --foundation-primary-action: var(--eser-accent-text);
+    --foundation-primary-action-fg: var(--eser-paper);
+}
+
+.eser-shell.contents {
+    display: contents;
+}
+
+/* Foundation keeps an error page in a padded column. The sections here run from edge to edge. */
+.capell-error-page:has(.eser-shell) {
+    max-width: none;
+    padding: 0;
+}
+
+.capell-error-page:has(.eser-shell) .capell-error-recovery {
+    margin-inline: auto;
+    max-width: 76rem;
+    padding-inline: var(--eser-gutter, clamp(1.25rem, 3vw, 2.5rem));
+    width: auto;
+}
+
+.capell-error-page:has(.eser-shell) > .capell-error-recovery:not(:has(*)) {
+    display: none;
+}
+
+/* A page shorter than the window stays on the same paper to its foot. */
+.capell-layout-main:has(.eser-shell) {
+    background: var(--theme-surface, #ffffff);
+}
+
+@media (prefers-color-scheme: dark) {
+    .capell-layout-main:has(.eser-shell) {
+        background: #131a21;
+    }
+}
+
+.eser-shell img {
+    border-radius: var(--theme-radius-value, 0.2rem);
+}
+
+.eser-shell :is(h1, h2, h3) {
+    color: var(--eser-ink);
+    font-family: var(--eser-heading);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+    margin: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+.eser-shell a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+.eser-shell :is(a, summary, input, button):focus-visible {
+    outline: 3px solid var(--eser-accent-text);
+    outline-offset: 3px;
+}
+
+.eser-shell .eser-band :is(a, summary):focus-visible {
+    outline-color: var(--eser-on-band);
+}
+
+.eser-shell ::selection {
+    background: color-mix(in srgb, var(--eser-accent) 28%, var(--eser-paper));
+    color: var(--eser-ink);
+}
+
+.eser-band {
+    background: var(--eser-band);
+    color: var(--eser-on-band-muted);
+}
+
+/* Stands before the shell, so it reads the theme's own colours. Out of sight until the keyboard reaches it. */
+.eser-skip-link {
+    background: var(--theme-foreground, #1c2430);
+    color: var(--theme-surface, #ffffff);
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    padding: 0.75rem 1rem;
+    position: fixed;
+    transform: translateY(-200%);
+    z-index: 50;
+}
+
+.eser-skip-link:focus {
+    transform: none;
+}
+
+/* ------------------------------------------------------------- masthead */
+
+.eser-masthead {
+    border-block-end: 1px solid var(--eser-rule);
+}
+
+.eser-masthead-inner {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem clamp(0.75rem, 3vw, 2.5rem);
+    margin-inline: auto;
+    max-width: 76rem;
+    padding: 1.1rem var(--eser-gutter);
+}
+
+.eser-masthead-brand {
+    align-content: center;
+    color: var(--eser-ink);
+    display: block;
+    margin-inline-end: auto;
+    min-block-size: 2.75rem;
+    min-inline-size: 0;
+    text-decoration: none;
+}
+
+.eser-masthead-wordmark {
+    color: var(--eser-ink);
+    display: block;
+    font-family: var(--eser-heading);
+    font-size: 2.125rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.eser-masthead-edition {
+    color: var(--eser-muted);
+    display: block;
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.eser-masthead-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.9rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) a {
+    align-items: center;
+    color: var(--eser-ink);
+    display: inline-flex;
+    font-size: 1.125rem;
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    text-decoration: none;
+}
+
+.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) a:hover,
+.eser-masthead a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--eser-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+}
+
+.eser-masthead-menu {
+    display: none;
+}
+
+.eser-masthead-menu summary {
+    align-items: center;
+    border: 1px solid var(--eser-field);
+    border-radius: var(--theme-radius-value, 0.2rem);
+    color: var(--eser-ink);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1.0625rem;
+    list-style: none;
+    min-block-size: 2.75rem;
+    padding-inline: 1rem;
+}
+
+.eser-masthead-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.eser-shell :is(.eser-button, .eser-masthead-cta) {
+    align-items: center;
+    background: var(--eser-accent);
+    border: 1px solid var(--eser-accent);
+    border-radius: var(--theme-radius-value, 0.2rem);
+    color: var(--eser-on-accent);
+    cursor: pointer;
+    display: inline-flex;
+    font-family: inherit;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    justify-content: center;
+    line-height: 1.2;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.3rem;
+    text-decoration: none;
+}
+
+.eser-shell :is(.eser-button, .eser-masthead-cta):hover {
+    background: color-mix(in srgb, var(--eser-accent) 86%, var(--eser-ink));
+}
+
+.eser-shell .eser-button-quiet {
+    background: transparent;
+    color: var(--eser-accent-text);
+}
+
+.eser-shell .eser-button-quiet:hover {
+    background: var(--eser-tint);
+}
+
+.eser-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 1.75rem;
+}
+
+@media (max-width: 56rem) {
+    .eser-masthead-nav {
+        display: none;
+    }
+
+    .eser-masthead-menu {
+        display: block;
+    }
+
+    /* Opened, the list takes a row of its own under the name. */
+    .eser-masthead-inner {
+        position: relative;
+    }
+
+    .eser-masthead-menu nav {
+        background: var(--eser-paper);
+        border-block: 1px solid var(--eser-rule);
+        box-shadow: 0 1.5rem 1.5rem -1rem rgb(0 0 0 / 0.25);
+        inset-block-start: 100%;
+        inset-inline: 0;
+        padding: 0.75rem var(--eser-gutter) 1rem;
+        position: absolute;
+        z-index: 20;
+    }
+
+    .eser-masthead-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .eser-masthead-menu li a {
+        inline-size: 100%;
+    }
+}
+
+/* ------------------------------------------------------------- sections */
+
+.eser-section-inner {
+    margin-inline: auto;
+    max-width: 76rem;
+    padding: 5rem var(--eser-gutter);
+}
+
+.eser-section-tint {
+    background: var(--eser-tint);
+}
+
+/* A plain section opens with a heavy rule, drawn inside the page's margins. */
+.eser-section-ruled .eser-section-inner {
+    padding-block: 0 5rem;
+}
+
+.eser-section-ruled .eser-section-inner::before {
+    border-block-start: 2px solid var(--eser-ink);
+    content: '';
+    display: block;
+    margin-block-end: 1.5rem;
+}
+
+:is(.eser-section-tint, .eser-band) + .eser-section-ruled .eser-section-inner,
+.capell-widget-runtime:has(.eser-section-tint, .eser-extract)
+    + .capell-widget-runtime
+    .eser-section-ruled
+    .eser-section-inner {
+    padding-block-start: 5rem;
+}
+
+.eser-shell .eser-section h2 {
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
+}
+
+.eser-shell .eser-section-ruled h2 {
+    font-size: 1.75rem;
+}
+
+.eser-shell .eser-topics h2 {
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
+}
+
+.eser-eyebrow {
+    color: var(--eser-muted);
+    font-size: 1rem;
+    margin: 0 0 0.4rem;
+}
+
+.eser-summary {
+    margin: 1rem 0 0;
+    max-width: var(--eser-measure);
+    text-wrap: pretty;
+}
+
+.eser-caption {
+    color: var(--eser-muted);
+    font-size: 1rem;
+    line-height: 1.45;
+    margin-block-start: 0.7rem;
+}
+
+.eser-byline {
+    color: var(--eser-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    gap: 0 1.1rem;
+    line-height: 1.5;
+    margin: 0.9rem 0 0;
+}
+
+.eser-shell .eser-byline a {
+    color: var(--eser-accent-text);
+}
+
+.eser-shell .eser-title-link {
+    text-decoration: none;
+}
+
+.eser-shell .eser-title-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--eser-accent);
+    text-decoration-thickness: 2px;
+}
+
+/* ------------------------------------------------------------ first screen */
+
+.eser-hero .eser-section-inner {
+    padding-block: 3rem 4rem;
+}
+
+.eser-shell .eser-hero :is(h1, h2) {
+    font-size: clamp(2.375rem, 1.6rem + 3vw, 3.5rem);
+    letter-spacing: -0.022em;
+    line-height: 1.07;
+    max-width: 22ch;
+}
+
+.eser-hero .eser-summary {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.375rem);
+    line-height: 1.45;
+}
+
+.eser-hero-figure {
+    margin: 0;
+}
+
+.eser-hero-media {
+    aspect-ratio: 4 / 3;
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+}
+
+/* The lead story: its picture first and large, its words beside it. */
+.eser-hero-lead .eser-section-inner {
+    align-items: center;
+    display: grid;
+    gap: 3.5rem;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.eser-hero-lead .eser-hero-figure {
+    order: -1;
+}
+
+@media (max-width: 64rem) {
+    .eser-hero-lead .eser-section-inner {
+        gap: 2rem;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eser-hero-lead .eser-hero-media {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+/* An inner page opens on its title, and an article on its title, byline and a wide picture. */
+.eser-hero-page .eser-section-inner {
+    padding-block: 2.5rem 3rem;
+}
+
+.eser-hero-article .eser-section-inner {
+    padding-block: 2.5rem 0;
+}
+
+.eser-shell .eser-hero-article :is(h1, h2) {
+    font-size: clamp(2.625rem, 1.5rem + 3.8vw, 4.25rem);
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    max-width: 17ch;
+}
+
+.eser-hero-article .eser-summary {
+    font-size: clamp(1.3125rem, 1.15rem + 0.7vw, 1.625rem);
+    line-height: 1.4;
+    margin-block-start: 1.5rem;
+    max-width: 44rem;
+}
+
+.eser-hero-article .eser-byline {
+    align-items: center;
+    margin-block-start: 2rem;
+}
+
+.eser-hero-article .eser-byline > :nth-child(1 of :not(.eser-portrait)) {
+    color: var(--eser-ink);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.eser-hero-article .eser-hero-figure {
+    margin-block-start: 2.5rem;
+}
+
+.eser-hero-article .eser-hero-media {
+    aspect-ratio: 21 / 9;
+}
+
+.eser-trail ol {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    gap: 0 0.5rem;
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+}
+
+.eser-shell .eser-trail a {
+    align-items: center;
+    color: var(--eser-accent-text);
+    display: inline-flex;
+    min-block-size: 2.75rem;
+}
+
+.eser-trail li + li::before {
+    color: var(--eser-muted);
+    content: '/';
+    margin-inline-end: 0.5rem;
+}
+
+/* -------------------------------------------------- stories of falling size */
+
+.eser-stories {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+    margin-block-start: 2rem;
+}
+
+.eser-stories[data-count='1'] {
+    grid-template-columns: minmax(0, 48rem);
+}
+
+.eser-stories[data-count='2'] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+}
+
+.eser-shell .eser-story-title {
+    font-size: 1.625rem;
+}
+
+.eser-story-summary {
+    margin: 0.75rem 0 0;
+    text-wrap: pretty;
+}
+
+.eser-story-picture {
+    aspect-ratio: 3 / 2;
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+    margin-block-end: 1.25rem;
+    object-fit: cover;
+}
+
+.eser-shell .eser-stories-first .eser-story-title {
+    font-size: 1.75rem;
+}
+
+.eser-shell .eser-stories-large .eser-story-title {
+    font-size: clamp(1.875rem, 1.6rem + 0.8vw, 2.25rem);
+}
+
+.eser-stories-large .eser-story-summary {
+    font-size: clamp(1.1875rem, 1.1rem + 0.3vw, 1.3125rem);
+    line-height: 1.5;
+}
+
+.eser-stories-list {
+    align-content: start;
+    display: grid;
+    gap: 1.9rem;
+}
+
+.eser-shell .eser-stories-list .eser-story-title {
+    font-size: 1.3125rem;
+    line-height: 1.2;
+}
+
+.eser-stories-list .eser-story-summary {
+    font-size: 1.0625rem;
+    margin-block-start: 0.4rem;
+}
+
+.eser-stories-list .eser-byline {
+    margin-block-start: 0.4rem;
+}
+
+.eser-stories-more {
+    border-block-start: 1px solid var(--eser-rule);
+    display: grid;
+    gap: 2.5rem 3rem;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    padding-block-start: 2rem;
+}
+
+@media (max-width: 64rem) {
+    .eser-stories:not([data-count='1']) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .eser-stories-list {
+        gap: 2rem;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    }
+}
+
+/* ------------------------------------------------------------ dark extract */
+
+.eser-extract {
+    align-items: end;
+    display: grid;
+    gap: 2rem 3rem;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+    margin: 0;
+    padding-block: 1rem;
+}
+
+.eser-extract:not(:has(figcaption)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.eser-extract blockquote {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-extract blockquote p {
+    color: var(--eser-on-band);
+    font-family: var(--eser-heading);
+    font-size: clamp(1.75rem, 1.2rem + 2.3vw, 2.875rem);
+    font-weight: 400;
+    letter-spacing: -0.018em;
+    line-height: 1.19;
+    margin: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+.eser-extract figcaption {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+.eser-extract figcaption :is(strong, span) {
+    display: block;
+}
+
+.eser-extract figcaption strong {
+    color: var(--eser-on-band);
+    font-weight: 600;
+}
+
+.eser-extract .eser-portrait {
+    margin-block-end: 0.9rem;
+}
+
+.eser-extract-start {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+}
+
+.eser-extract-start figcaption {
+    order: -1;
+}
+
+/* ------------------------------------------- topics, archives, short lists */
+
+.eser-topics {
+    display: grid;
+    gap: 2rem 3.5rem;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.eser-topics > :only-child {
+    grid-column: 1 / -1;
+}
+
+.eser-topics > div:first-child .eser-summary {
+    color: var(--eser-muted);
+}
+
+/* The heading takes the full width when the section opens with a rule. */
+.eser-section-ruled .eser-topics::before {
+    grid-column: 1 / -1;
+    margin-block-end: 0;
+}
+
+.eser-topic-list {
+    display: grid;
+    gap: 2.25rem 3.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-topic-list > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.eser-shell .eser-topic-title {
+    font-size: 1.625rem;
+    line-height: 1.2;
+}
+
+.eser-shell .eser-topic-title .eser-title-link {
+    display: inline-block;
+    padding-block: 0.45rem;
+    text-decoration: underline;
+    text-decoration-color: var(--eser-accent);
+    text-decoration-thickness: 2px;
+}
+
+.eser-topic-text {
+    color: var(--eser-muted);
+    font-size: 1.0625rem;
+    margin: 0.25rem 0 0;
+    text-wrap: pretty;
+}
+
+.eser-feature-media {
+    aspect-ratio: 4 / 3;
+    block-size: auto;
+    inline-size: 100%;
+    margin-block-end: 1rem;
+    object-fit: cover;
+}
+
+.eser-list-item {
+    border-block-start: 1px solid var(--eser-rule);
+    padding-block: 1.25rem;
+}
+
+.eser-list-item:first-child {
+    border-block-start: 0;
+    padding-block-start: 0.25rem;
+}
+
+.eser-shell .eser-list-item .eser-story-title {
+    font-size: 1.375rem;
+}
+
+/* ---------------------------------------------------------- issue contents */
+
+.eser-issue {
+    align-items: start;
+    display: grid;
+    gap: 2.5rem 3.5rem;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.eser-issue-cover {
+    margin: 0;
+}
+
+.eser-issue-cover img {
+    aspect-ratio: 4 / 5;
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+}
+
+.eser-contents {
+    border-block-end: 1px solid var(--eser-rule);
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+}
+
+.eser-contents-row {
+    align-items: baseline;
+    border-block-start: 1px solid var(--eser-rule);
+    display: flex;
+    gap: 0.1rem 1.5rem;
+    padding-block: 0.95rem;
+}
+
+.eser-contents-kind,
+.eser-contents-author {
+    color: var(--eser-muted);
+    font-size: 1rem;
+}
+
+.eser-contents-row > .eser-contents-kind {
+    flex: 0 0 6rem;
+}
+
+.eser-contents-title {
+    color: var(--eser-ink);
+    flex: 1 1 0;
+    font-family: var(--eser-heading);
+    font-size: 1.375rem;
+    line-height: 1.25;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.eser-contents-title .eser-contents-kind {
+    display: block;
+    font-family: var(--eser-body);
+}
+
+.eser-contents-author {
+    max-inline-size: 40%;
+    overflow-wrap: anywhere;
+    text-align: end;
+}
+
+/* ----------------------------------------------------------------- writers */
+
+.eser-writers {
+    display: grid;
+    gap: 2.5rem;
+    margin-block-start: 2rem;
+}
+
+/* One story alone keeps the width that it has beside others. */
+.eser-reads[data-columns='1'] {
+    grid-template-columns: minmax(0, 32rem);
+}
+
+.eser-writers[data-columns='2'],
+.eser-reads[data-columns='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.eser-writers[data-columns='3'],
+.eser-reads[data-columns='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.eser-writers[data-columns='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.eser-portrait {
+    block-size: 4rem;
+    border-radius: 50%;
+    display: block;
+    flex: none;
+    inline-size: 4rem;
+    object-fit: cover;
+}
+
+.eser-initials {
+    align-items: center;
+    background: color-mix(in srgb, var(--eser-accent) 12%, var(--eser-paper));
+    color: var(--eser-accent-text);
+    display: flex;
+    font-family: var(--eser-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    justify-content: center;
+}
+
+.eser-byline .eser-portrait {
+    block-size: 3.25rem;
+    font-size: 1.25rem;
+    inline-size: 3.25rem;
+}
+
+.eser-shell .eser-writer-name {
+    font-size: 1.3125rem;
+    margin-block-start: 1rem;
+}
+
+.eser-writer-text {
+    font-size: 1.0625rem;
+    margin: 0.4rem 0 0;
+}
+
+.eser-shell .eser-author-note .eser-writer {
+    column-gap: 1.5rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+}
+
+.eser-shell .eser-author-note .eser-writer-name {
+    font-size: 1.5rem;
+    margin-block-start: 0;
+}
+
+.eser-shell .eser-author-note .eser-writers {
+    margin-block-start: 0.5rem;
+}
+
+/* ------------------------------------------------------- lists of stories */
+
+.eser-reads {
+    display: grid;
+    gap: 2.75rem;
+    margin-block-start: 2rem;
+}
+
+.eser-read-picture {
+    aspect-ratio: 3 / 2;
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+    margin-block-end: 1.1rem;
+    object-fit: cover;
+}
+
+.eser-listing {
+    margin-block-start: 1rem;
+}
+
+.eser-listing .eser-read {
+    border-block-start: 1px solid var(--eser-rule);
+    padding-block: 2rem;
+}
+
+.eser-listing .eser-read:first-child {
+    border-block-start: 0;
+}
+
+.eser-listing .eser-read:last-child {
+    padding-block-end: 0;
+}
+
+.eser-listing .eser-read:has(> .eser-read-picture) {
+    align-items: center;
+    display: grid;
+    gap: 1.25rem 3rem;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.eser-listing .eser-read-picture {
+    margin: 0;
+}
+
+.eser-listing .eser-story-summary {
+    max-width: var(--eser-measure);
+}
+
+/* --------------------------------------------------------------- subscribe */
+
+.eser-subscribe {
+    align-items: center;
+    display: grid;
+    gap: 1.5rem 3rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.eser-subscribe:not(:has(form)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.eser-form {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    inline-size: 30rem;
+    max-inline-size: 100%;
+}
+
+.eser-field {
+    flex: 1 1 14rem;
+}
+
+.eser-label {
+    color: var(--eser-muted);
+    display: block;
+    font-size: 1rem;
+    margin-block-end: 0.2rem;
+}
+
+.eser-shell .eser-input {
+    background: var(--eser-paper);
+    block-size: 2.75rem;
+    border: 1px solid var(--eser-field);
+    border-radius: var(--theme-radius-value, 0.2rem);
+    color: var(--eser-ink);
+    font-family: inherit;
+    font-size: 1.0625rem;
+    inline-size: 100%;
+    padding-inline: 0.8rem;
+}
+
+.eser-input::placeholder {
+    color: var(--eser-muted);
+    opacity: 1;
+}
+
+/* Only after the reader has typed, never on an empty field that nobody has touched. */
+.eser-shell .eser-input:user-invalid {
+    border-color: light-dark(#a3261b, #ff9d91);
+    border-width: 2px;
+}
+
+.eser-form-note {
+    color: var(--eser-muted);
+    flex: 1 0 100%;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.eser-subscription-grid {
+    display: grid;
+    gap: 2rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    margin-block-start: 3rem;
+}
+
+.eser-plan {
+    background: var(--eser-tint);
+    border-radius: var(--theme-radius-value, 0.2rem);
+    padding: 1.75rem;
+}
+
+/* ------------------------------------------------------------ page content */
+
+.eser-shell .capell-page-content {
+    margin: 0;
+}
+
+.eser-shell .capell-page-content .capell-standard-page {
+    box-sizing: border-box;
+    max-width: 76rem;
+    padding: 0 var(--eser-gutter) 5rem;
+    inline-size: 100%;
+}
+
+.eser-shell .capell-standard-page-content {
+    --tw-prose-body: var(--eser-text);
+    --tw-prose-headings: var(--eser-ink);
+    --tw-prose-links: var(--eser-accent-text);
+    --tw-prose-bold: var(--eser-ink);
+    --tw-prose-quotes: var(--eser-ink);
+    --tw-prose-captions: var(--eser-muted);
+    --tw-prose-bullets: var(--eser-accent);
+    --tw-prose-counters: var(--eser-muted);
+    color: var(--eser-text);
+    display: flow-root;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    max-width: none;
+}
+
+.eser-shell .capell-standard-page-content > :is(p, ul, ol, h2, h3, blockquote) {
+    max-width: var(--eser-measure);
+}
+
+.eser-shell .capell-standard-page-content p {
+    line-height: inherit;
+    margin-block: 1.4rem 0;
+}
+
+.eser-shell .capell-standard-page-content > img + :is(p, h2),
+.eser-shell .capell-standard-page-content > :is(p, h2):first-child,
+.eser-shell .capell-standard-page-content blockquote p {
+    margin-block-start: 0;
+}
+
+.eser-shell .capell-standard-page-content :is(h2, h3) {
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.15;
+    margin-block: 2.5rem 0;
+}
+
+.eser-shell .capell-standard-page-content h3 {
+    font-size: 1.375rem;
+}
+
+.eser-shell .capell-standard-page-content :is(h2, h3) + p {
+    margin-block-start: 0.9rem;
+}
+
+.eser-shell .capell-standard-page-content a {
+    color: var(--eser-accent-text);
+}
+
+/* Only the page's own picture is set to a fixed shape. A picture in the text keeps the shape its owner gave it. */
+.eser-shell .capell-standard-page-content > img.object-cover:first-child {
+    aspect-ratio: 4 / 3;
+    block-size: auto;
+    object-fit: cover;
+}
+
+.eser-shell .capell-standard-page-content figure {
+    margin: 3rem 0;
+}
+
+.eser-shell .capell-standard-page-content figure img {
+    block-size: auto;
+    margin: 0;
+    max-inline-size: 100%;
+}
+
+.eser-shell .capell-standard-page-content figcaption {
+    color: var(--eser-muted);
+    font-size: 1rem;
+    line-height: 1.45;
+    margin-block-start: 0.7rem;
+}
+
+.eser-shell .capell-standard-page-content blockquote {
+    background: none;
+    border: 0;
+    border-inline-start: 4px solid var(--eser-accent);
+    border-radius: 0;
+    color: var(--eser-ink);
+    font-family: var(--eser-heading);
+    font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.22;
+    margin: 3rem 0;
+    padding: 0;
+    padding-inline-start: 1.75rem;
+    quotes: none;
+    text-wrap: balance;
+}
+
+/* An article: its text in one measured column, with the list of its parts beside it when there is one. */
+.layout-container:has(> * .eser-hero-article)
+    .capell-page-content
+    .capell-standard-page {
+    padding-block-start: 3.5rem;
+}
+
+.layout-container:has(> * .eser-hero-article) .capell-standard-page-content {
+    font-size: 1.25rem;
+    line-height: 1.65;
+    margin-inline: auto;
+    max-width: var(--eser-measure, 42rem);
+}
+
+.layout-container:has(> * .eser-hero-article)
+    .capell-standard-page-content
+    > h2 {
+    font-size: clamp(1.625rem, 1.5rem + 0.6vw, 2rem);
+    margin-block-start: 3.25rem;
+    scroll-margin-block-start: 2rem;
+}
+
+/* The page's own picture already opens the article, so it is not drawn a second time beside the text. */
+.layout-container:has(> * .eser-hero-page-picture)
+    .capell-standard-page-content
+    > img.object-cover:first-child {
+    display: none;
+}
+
+@media (min-width: 64.01rem) {
+    /* A layout that an owner made may lack the class that holds these two sizes. */
+    .layout-container:has(> * .eser-scroll-menu) {
+        display: grid;
+        grid-template-columns:
+            minmax(var(--eser-gutter, 1.25rem), 1fr) 13rem
+            minmax(0, var(--eser-measure, 42rem))
+            minmax(0, 16rem) minmax(var(--eser-gutter, 1.25rem), 1fr);
+    }
+
+    .layout-container:has(> * .eser-scroll-menu) > * {
+        grid-column: 1 / -1;
+        min-inline-size: 0;
+    }
+
+    .layout-container > .capell-widget-runtime:has(.eser-scroll-menu) {
+        align-self: start;
+        grid-column: 2;
+        position: sticky;
+        inset-block-start: 2rem;
+    }
+
+    .layout-container
+        > .capell-widget-runtime:has(.eser-scroll-menu)
+        + .capell-widget-runtime:has(.capell-page-content) {
+        grid-column: 3 / 5;
+        margin-inline-start: 5rem;
+    }
+
+    .layout-container:has(> * .eser-scroll-menu)
+        .capell-page-content
+        .capell-standard-page {
+        padding-inline: 0;
+    }
+
+    /* The note about the writer ends the text, in the same column. */
+    .layout-container:has(> * .eser-scroll-menu)
+        > .capell-widget-runtime:has(.eser-author-note) {
+        grid-column: 3;
+        margin-inline-start: 5rem;
+        margin-inline-end: -5rem;
+    }
+
+    .layout-container:has(> * .eser-scroll-menu)
+        .eser-author-note
+        .eser-section-inner {
+        padding-inline: 0;
+    }
+
+    .layout-container:has(> * .eser-scroll-menu) .capell-standard-page-content {
+        margin-inline: 0;
+        max-width: none;
+    }
+}
+
+/* ------------------------------------------------------------ first letter */
+
+/* The paragraph holds its own floated letter, so a short one pushes the next paragraph down instead of letting the
+   letter run into it. Only a paragraph that opens the article has one, alone or after the picture of the page. The
+   letters of Arabic, Persian and Urdu join up, so there the first one stays with its word. */
+.eser-dropcap:not(:lang(ar), :lang(fa), :lang(ur)),
+.layout-container:has(> * .eser-hero-article)
+    .capell-standard-page-content:not(:lang(ar), :lang(fa), :lang(ur))
+    > :is(p:first-child, img.object-cover:first-child + p) {
+    display: flow-root;
+}
+
+.eser-dropcap:not(:lang(ar), :lang(fa), :lang(ur))::first-letter,
+.layout-container:has(> * .eser-hero-article)
+    .capell-standard-page-content:not(:lang(ar), :lang(fa), :lang(ur))
+    > :is(p:first-child, img.object-cover:first-child + p)::first-letter {
+    color: var(--eser-accent-text);
+    float: left;
+    float: inline-start;
+    font-family: var(--eser-heading);
+    font-size: 5.55em;
+    font-weight: 600;
+    line-height: 0.76;
+    padding: var(--eser-dropcap-padding, 0.07em 0.09em 0 0);
+}
+
+/* Browsers read no logical padding on a first letter, so the gap changes sides here. */
+[dir='rtl'] {
+    --eser-dropcap-padding: 0.07em 0 0 0.09em;
+}
+
+/* ------------------------------------------------------------- in this page */
+
+.eser-scroll-menu .eser-section-inner {
+    padding-block: 3.5rem 0;
+}
+
+.eser-scroll-menu .eser-eyebrow {
+    font-weight: 600;
+}
+
+.eser-scroll-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-shell .eser-scroll-menu-list a {
+    align-items: center;
+    color: var(--eser-ink);
+    display: flex;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    min-block-size: 2.75rem;
+    text-decoration: none;
+}
+
+.eser-shell .eser-scroll-menu-list a:hover,
+.eser-shell .eser-scroll-menu-list a[aria-current='true'] {
+    color: var(--eser-accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+@media (min-width: 64.01rem) {
+    .eser-scroll-menu .eser-section-inner {
+        padding-inline: 0;
+    }
+}
+
+/* ------------------------------------------------------------------ footer */
+
+.eser-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem 3rem;
+    margin-inline: auto;
+    max-width: 76rem;
+    padding: 4rem var(--eser-gutter) 1.5rem;
+}
+
+.eser-shell .eser-footer-wordmark {
+    color: var(--eser-on-band);
+    display: inline-block;
+    font-family: var(--eser-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 2.75rem;
+    text-decoration: none;
+}
+
+.eser-footer-publication {
+    flex: 5 1 20rem;
+}
+
+.eser-footer-column {
+    flex: 2 1 9rem;
+}
+
+.eser-footer-publication p {
+    font-size: 1.0625rem;
+    margin: 0.75rem 0 0;
+    max-width: 24rem;
+}
+
+.eser-shell .eser-footer-column h2 {
+    color: var(--eser-on-band);
+    font-family: var(--eser-body);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-block-end: 0.4rem;
+}
+
+.eser-footer-column ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-shell .eser-footer :is(.eser-footer-column, .eser-footer-legal) a {
+    align-items: center;
+    color: var(--eser-on-band);
+    display: inline-flex;
+    font-size: 1.0625rem;
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    text-decoration: none;
+}
+
+.eser-shell .eser-footer a:hover {
+    text-decoration: underline;
+}
+
+.eser-footer-legal {
+    align-items: center;
+    border-block-start: 1px solid
+        color-mix(in srgb, var(--eser-on-band) 25%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    gap: 0.25rem 1.75rem;
+    flex: 1 0 100%;
+    padding-block-start: 1.25rem;
+}
+
+.eser-footer-legal p {
+    margin: 0;
+}
+
+/* --------------------------------------------------------- narrower screens */
+
+@media (max-width: 64rem) {
+    .eser-contents-row {
+        column-gap: 1rem;
+    }
+
+    .eser-contents-row > .eser-contents-kind {
+        flex-basis: 3.75rem;
+    }
+
+    .eser-extract,
+    .eser-topics,
+    .eser-subscribe {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eser-writers:not([data-columns='1']) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .eser-footer-publication {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 40rem) {
+    .eser-shell {
+        font-size: 1.125rem;
+    }
+
+    .eser-masthead-inner {
+        padding-block: 0.75rem;
+    }
+
+    .eser-masthead-wordmark {
+        font-size: 1.75rem;
+    }
+
+    .eser-masthead-edition {
+        font-size: 0.9375rem;
+    }
+
+    .eser-shell .eser-masthead-cta {
+        padding-inline: 0.9rem;
+    }
+
+    .eser-section-inner {
+        padding-block: 2.75rem;
+    }
+
+    .eser-section-ruled .eser-section-inner {
+        padding-block-end: 2.75rem;
+    }
+
+    .eser-shell .capell-page-content .capell-standard-page {
+        padding-block-end: 2.75rem;
+    }
+
+    .eser-shell .capell-standard-page-content > img.object-cover:first-child {
+        aspect-ratio: 16 / 9;
+        margin-block-end: 1.25rem;
+    }
+
+    :is(.eser-section-tint, .eser-band)
+        + .eser-section-ruled
+        .eser-section-inner,
+    .capell-widget-runtime:has(.eser-section-tint, .eser-extract)
+        + .capell-widget-runtime
+        .eser-section-ruled
+        .eser-section-inner {
+        padding-block-start: 2.75rem;
+    }
+
+    .eser-hero-lead .eser-section-inner {
+        gap: 1.5rem;
+        padding-block: 0 3rem;
+    }
+
+    .eser-hero-lead .eser-hero-figure {
+        margin-inline: calc(var(--eser-gutter) * -1);
+    }
+
+    .eser-hero-lead .eser-caption {
+        margin-inline: var(--eser-gutter);
+    }
+
+    .eser-hero-lead .eser-hero-media {
+        aspect-ratio: 4 / 3;
+    }
+
+    .eser-hero-article .eser-section-inner {
+        padding-block: 1.25rem 0;
+    }
+
+    .eser-hero-article .eser-hero-media {
+        aspect-ratio: 3 / 2;
+    }
+
+    .eser-stories,
+    .eser-stories:not([data-count='1']),
+    .eser-stories-list,
+    .eser-topic-list,
+    .eser-writers:not([data-columns='1']) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eser-stories {
+        gap: 2.5rem;
+    }
+
+    .eser-topic-list,
+    .eser-stories-list {
+        gap: 1.5rem;
+    }
+
+    .eser-issue {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eser-issue-cover img {
+        aspect-ratio: 3 / 2;
+    }
+
+    /* The title on a line of its own, then what kind of piece it is and who wrote it. */
+    .eser-contents-row {
+        column-gap: 1rem;
+        flex-wrap: wrap;
+        padding-block: 0.6rem 0.75rem;
+    }
+
+    .eser-contents-title {
+        flex-basis: 100%;
+        order: -1;
+    }
+
+    .eser-contents-row > .eser-contents-kind {
+        flex: none;
+    }
+
+    .eser-contents-title .eser-title-link {
+        display: inline-block;
+        padding-block: 0.5rem 0.35rem;
+    }
+
+    .eser-contents-author {
+        max-inline-size: none;
+        text-align: start;
+    }
+
+    .eser-writers {
+        gap: 1.75rem;
+    }
+
+    .eser-writer {
+        column-gap: 1rem;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .eser-portrait {
+        block-size: 3.25rem;
+        font-size: 1.25rem;
+        inline-size: 3.25rem;
+    }
+
+    .eser-shell .eser-writer-name {
+        margin-block-start: 0;
+    }
+
+    .eser-reads:is([data-columns]) {
+        gap: 1.75rem;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eser-read:has(> .eser-read-picture),
+    .eser-listing .eser-read:has(> .eser-read-picture) {
+        align-items: start;
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: 7rem minmax(0, 1fr);
+    }
+
+    .eser-listing .eser-read {
+        padding-block: 1.5rem;
+    }
+
+    .eser-read-picture {
+        aspect-ratio: 1;
+        margin: 0;
+    }
+
+    .eser-shell .eser-read .eser-story-title {
+        font-size: 1.3125rem;
+    }
+
+    .eser-form,
+    .eser-shell .eser-form .eser-button {
+        inline-size: 100%;
+        max-inline-size: none;
+    }
+
+    .eser-footer-inner {
+        display: grid;
+        gap: 2rem 1.5rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-block-start: 3rem;
+    }
+
+    .eser-footer-publication,
+    .eser-footer-legal {
+        grid-column: 1 / -1;
+    }
+
+    /* With three groups, the last one runs in two columns under the other two. */
+    .eser-footer-column:nth-child(3 of .eser-footer-column):nth-last-child(
+            1 of .eser-footer-column
+        ) {
+        grid-column: 1 / -1;
+    }
+
+    .eser-footer-column:nth-child(3 of .eser-footer-column):nth-last-child(
+            1 of .eser-footer-column
+        )
+        ul {
+        column-gap: 1.5rem;
+        columns: 2;
+    }
+
+    .eser-shell .capell-standard-page-content blockquote {
+        margin-block: 2.25rem;
+        padding-inline-start: 1.1rem;
+    }
+
+    .layout-container:has(> * .eser-hero-article)
+        .capell-standard-page-content {
+        font-size: 1.1875rem;
+        line-height: 1.6;
+    }
+
+    .layout-container:has(> * .eser-hero-article)
+        .capell-page-content
+        .capell-standard-page {
+        padding-block-start: 2rem;
+    }
+}
+
+/* -------------------------------------------------------- essay with notes */
+
+.eser-index {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+}
+
+.eser-index-row {
+    border-top: 1px solid var(--eser-rule);
+    display: grid;
+    gap: 0.35rem 1.75rem;
+    grid-template-columns: 3rem 1fr;
+    padding-block: 2rem;
+}
+
+.eser-index-row:first-child {
+    border-top: 0;
+}
+
+.eser-index-row-featured {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/*
+ * Re-expressed with container query units: when the essay-index container
+ * itself has room (not the viewport — the index may sit in a narrower
+ * column layout), the featured row's figure gets a touch more breathing
+ * room via container-relative padding rather than a fixed rem value.
+ */
+@container (min-width: 36rem) {
+    .eser-index-row-featured .eser-index-figure {
+        margin-bottom: max(1.25rem, 3cqi);
+    }
+}
+
+.eser-index-numeral {
+    color: var(--eser-muted);
+    font-family: var(--eser-heading);
+    font-size: 1.1rem;
+    font-variant-numeric: oldstyle-nums;
+}
+
+.eser-index-row-featured .eser-index-numeral {
+    display: none;
+}
+
+.eser-index-figure {
+    aspect-ratio: 21 / 9;
+    border: 1px solid var(--eser-rule);
+    margin-bottom: 1.25rem;
+    object-fit: cover;
+    width: 100%;
+}
+
+.eser-index-title {
+    font-size: 1.5rem;
+    margin: 0 0 0.4rem;
+}
+
+.eser-index-row-featured .eser-index-title {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+}
+
+.eser-index-byline {
+    color: var(--eser-muted);
+    font-size: 1rem;
+    font-variant-caps: all-small-caps;
+    font-variant-numeric: tabular-nums slashed-zero;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.5rem;
+    text-transform: none;
+}
+
+.eser-index-dek {
+    color: var(--eser-muted);
+    hanging-punctuation: first;
+    margin: 0;
+    max-width: var(--eser-measure);
+    text-wrap: pretty;
+}
+
+.eser-marginalia-layout {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 48rem) {
+    .eser-marginalia-layout {
+        grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    }
+}
+.eser-marginalia {
+    border-inline-start: 1px solid var(--eser-rule);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-inline-start: 1.25rem;
+}
+
+.eser-marginalia-note {
+    color: var(--eser-muted);
+    font-size: 1rem;
+    font-style: italic;
+    hanging-punctuation: first;
+    margin: 0;
+    text-wrap: pretty;
+}
+
+/* -------------------------------------------------------------- bibliography */
+
+.eser-bibliography {
+    border-top: 1px solid var(--eser-rule);
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0.75rem 0 0;
+}
+
+.eser-bibliography-item {
+    color: var(--eser-muted);
+    display: flex;
+    font-size: 1rem;
+    gap: 0.4rem;
+    justify-content: space-between;
+    padding-block: 0.2rem;
+}
+
+.eser-bibliography-title {
+    font-style: italic;
+}
+
+.eser-bibliography-year {
+    color: var(--eser-muted);
+    font-variant-numeric: oldstyle-nums;
+}
+
+/* --------------------------------------------------------- serialized chapters */
+
+.eser-section-compact .eser-section-inner {
+    padding-block: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.eser-chapter-pager {
+    align-items: start;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 40rem) {
+    .eser-chapter-pager {
+        grid-template-columns: 1fr auto 1fr;
+    }
+}
+
+.eser-chapter-pager-link {
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    text-decoration: none;
+}
+
+.eser-chapter-pager-link-next {
+    text-align: end;
+}
+
+.eser-chapter-pager-link-disabled {
+    color: var(--eser-muted);
+    pointer-events: none;
+}
+
+.eser-chapter-pager-direction {
+    color: var(--eser-accent-text);
+    font-size: 1rem;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+}
+
+.eser-chapter-pager-title {
+    font-family: var(--eser-heading);
+    font-size: 1.15rem;
+}
+
+.eser-chapter-pager-link:hover .eser-chapter-pager-title {
+    color: var(--eser-accent-text);
+}
+
+.eser-chapter-pager-current {
+    color: var(--eser-muted);
+    font-size: 1rem;
+    font-style: italic;
+    margin: 0;
+    text-align: center;
+}
+
+.eser-chapter-index {
+    border-top: 1px solid var(--eser-rule);
+    display: grid;
+    gap: 0.35rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 1.5rem 0 0;
+}
+
+.eser-chapter-index-current {
+    color: var(--eser-accent-text);
+    font-weight: 600;
+}
+/* ------------------------------------------------------------ contextual glossary */
+
+.eser-glossary-run-in {
+    color: var(--eser-muted);
+    font-size: 1.05rem;
+    hanging-punctuation: first;
+    line-height: 1.7;
+    max-width: var(--eser-measure);
+    text-wrap: pretty;
+}
+
+.eser-glossary-term {
+    border-bottom: 1px dotted var(--eser-accent);
+    color: var(--eser-ink);
+    cursor: help;
+    font-style: normal;
+    position: relative;
+}
+
+/* `<dfn title>` already gives a native hover/long-press tooltip (no-JS
+   fallback); this `::after` card is a progressive on-brand enhancement,
+   reading the same string from the mirrored `data-definition` attribute. */
+.eser-glossary-term::after {
+    background: var(--eser-ink);
+    border-radius: var(--theme-radius-value, 0.2rem);
+    bottom: calc(100% + 0.4rem);
+    color: var(--eser-paper);
+    content: attr(data-definition);
+    font-size: 1rem;
+    inset-inline-start: 0;
+    max-width: 18rem;
+    opacity: 0;
+    padding: 0.5rem 0.75rem;
+    pointer-events: none;
+    position: absolute;
+    transform: translateY(0.25rem);
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+    white-space: normal;
+    width: max-content;
+    z-index: 10;
+}
+
+.eser-glossary-term:hover::after,
+.eser-glossary-term:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eser-glossary-term::after {
+        transition: none;
+    }
+}
+
+.eser-glossary-list {
+    border-top: 1px solid var(--eser-rule);
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+}
+
+.eser-glossary-list-term {
+    color: var(--eser-ink);
+    font-family: var(--eser-heading);
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+}
+
+.eser-glossary-list-definition {
+    color: var(--eser-muted);
+    margin: 0;
+    text-wrap: pretty;
+}
+
+.eser-glossary-strip {
+    display: grid;
+    gap: 0.75rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+/* ------------------------------------------------------------------- print */
+
+/* An essay on paper: black on white, without menus, forms or footer. */
+@media print {
+    @page {
+        margin: 2.5cm 1.75cm;
+    }
+
+    .eser-shell {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+        line-height: 1.6;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .eser-shell .eser-dropcap {
+        hyphens: auto;
+        text-align: justify;
+    }
+
+    .eser-shell .eser-masthead-menu,
+    .eser-shell .eser-masthead-nav,
+    .eser-shell .eser-masthead-cta,
+    .eser-shell .eser-actions,
+    .eser-shell .eser-button,
+    .eser-shell .eser-form,
+    .eser-shell .eser-cta,
+    .eser-shell .eser-footer,
+    .eser-shell .theme-chrome-nav,
+    .eser-shell .theme-chrome-footer,
+    .eser-shell .eser-scroll-menu,
+    .eser-shell .eser-glossary-term::after {
+        display: none !important;
+    }
+
+    .eser-shell h1,
+    .eser-shell h2,
+    .eser-shell h3 {
+        color: #000000;
+    }
+
+    .eser-shell .eser-band,
+    .eser-shell .eser-section-tint,
+    .eser-shell .eser-band :is(p, strong) {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .eser-shell .eser-summary,
+    .eser-shell .eser-index-dek,
+    .eser-shell .eser-topic-text {
+        color: #333333;
+    }
+
+    .eser-shell .eser-section-inner {
+        max-width: none;
+        padding: 0.6cm 0;
+    }
+
+    .eser-shell .eser-hero-media,
+    .eser-shell .eser-index-figure,
+    .eser-shell .eser-feature-media,
+    .eser-shell .eser-portrait {
+        background: #eeeeee;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .eser-shell .eser-index-row,
+    .eser-shell .eser-list-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .eser-shell .eser-dropcap::first-letter {
+        color: #000000;
+    }
+
+    .eser-shell a,
+    .eser-shell .eser-title-link {
+        color: #000000;
+        text-decoration: underline;
+    }
+
+    .eser-shell .eser-title-link[href]::after {
+        content: ' (' attr(href) ')';
+        font-size: 0.85em;
+        font-weight: 400;
+    }
+}
+
+/* ---------------------------------------------------- theme settings
+ * An owner's choices of spacing, heading size and card corners reach the sheet through style queries on the shell.
+ */
+@container eser-tokens style(--theme-spacing: compact) {
+    .eser-section:not(.eser-hero) .eser-section-inner {
+        padding-block-end: 3rem;
+    }
+}
+
+@container eser-tokens style(--theme-spacing: airy) {
+    .eser-section:not(.eser-hero) .eser-section-inner {
+        padding-block-end: 7rem;
+    }
+}
+
+@container eser-tokens style(--theme-layout-presentation: full-bleed) {
+    .eser-section-inner {
+        max-width: none;
+    }
+}
+
+@container eser-tokens style(--theme-heading-scale: compact) {
+    .eser-shell .eser-story-title {
+        font-size: 1.375rem;
+    }
+}
+
+@container eser-tokens style(--theme-card-style: bordered) {
+    .eser-plan {
+        background: transparent;
+        border: 1px solid var(--eser-rule);
+    }
+}
+
+@container eser-tokens style(--theme-card-density: compact) {
+    .eser-plan {
+        padding: 1.25rem;
+    }
+}
+
+@container eser-tokens style(--theme-card-density: spacious) {
+    .eser-plan {
+        padding: 2.25rem;
+    }
+}
+
+/* Forced-colors (Wave 11.5): High Contrast mode strips box-shadow but keeps
+   outline, and flattens backgrounds — so re-assert focus with outline and give
+   framed surfaces a transparent border the OS repaints. */
+@media (forced-colors: active) {
+    .eser-shell a:focus-visible,
+    .eser-shell button:focus-visible,
+    .eser-shell input:focus-visible {
+        outline: 2px solid;
+        outline-offset: 2px;
+    }
+
+    .eser-hero-media,
+    .eser-section-tint {
+        border: 1px solid transparent;
+    }
+}
+
+/* High contrast preference (Wave 11.5): thicken hairline rules and lift the
+   dimmed/muted text one step so the quiet layer stays legible. */
+@media (prefers-contrast: more) {
+    .eser-hero-media {
+        border-color: var(--eser-ink);
+    }
+
+    .eser-summary,
+    .eser-story-summary {
+        color: var(--eser-ink);
+    }
+}
+
+/* View Transitions (Wave 6.5): opt every same-origin navigation into a smooth
+   cross-document transition where supported; a static fallback everywhere else.
+   Reduced-motion users still navigate — just without the animation. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 380ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* --theme-reading-measure (Theme Studio identity control, this theme only).
+   Blog is a long-form essay theme whose entire layout hangs off one number:
+   --eser-measure, the width of the reading column (lede, article body, pull
+   quotes, notes). Publishers disagree about it more than about anything else
+   in a serif reading theme, so it is the control worth exposing. Options are
+   intimate | classic | wide; `classic` (42rem) is the unconditioned default,
+   so an unset value renders exactly as before. The variable is set on the
+   shell's children and inherits down to every consumer. */
+@container eser-tokens style(--theme-reading-measure: intimate) {
+    .eser-shell > * {
+        --eser-measure: 34rem;
+    }
+}
+
+@container eser-tokens style(--theme-reading-measure: wide) {
+    .eser-shell > * {
+        --eser-measure: 52rem;
+    }
+}

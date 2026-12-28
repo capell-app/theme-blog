@@ -80,8 +80,7 @@ per Foundation surface (`homepage`, `directory`, `detail`, `contact`,
    ≥2 footer columns).
 6. Contains no placeholder/weak demo copy (`lorem`, `placeholder`, `"demo
 content"`, etc. — see `WEAK_COPY_PATTERNS` in the Arch test).
-7. Uses one consistent brand name (`"The Quire Review"`) across all seven
-   surfaces.
+7. Uses one consistent brand name (`"Offcuts"`) across every surface.
 
 Helper methods factor each section type into a small, reusable builder
 (`heroSection()`, `essayIndexSection()`, `issueArchiveSection()`, …) so the

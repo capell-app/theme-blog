@@ -22,6 +22,10 @@ Theme Blog is an **Available** Capell theme in the **Capell Themes** product gro
 - `Capell\ThemeBlog\BlogThemeServiceProvider`
 - `Capell\ThemeBlog\Providers\ConsoleServiceProvider`
 
+### Filament classes
+
+- `BlogWidgetContentExtender`
+
 ### Actions
 
 - `InstallBlogThemeDemoAction`
@@ -47,6 +51,7 @@ Theme Blog is an **Available** Capell theme in the **Capell Themes** product gro
 - `packages/theme-blog/resources/views/page.blade.php`
 - `packages/theme-blog/resources/views/sections/author-profiles--bibliography.blade.php`
 - `packages/theme-blog/resources/views/sections/author-profiles.blade.php`
+- `packages/theme-blog/resources/views/sections/content-listing--grid.blade.php`
 - `packages/theme-blog/resources/views/sections/content-listing.blade.php`
 - `packages/theme-blog/resources/views/sections/contextual-glossary--compact.blade.php`
 - `packages/theme-blog/resources/views/sections/contextual-glossary.blade.php`
@@ -56,11 +61,16 @@ Theme Blog is an **Available** Capell theme in the **Capell Themes** product gro
 - `packages/theme-blog/resources/views/sections/essay-index.blade.php`
 - `packages/theme-blog/resources/views/sections/features.blade.php`
 - `packages/theme-blog/resources/views/sections/footer.blade.php`
+- `packages/theme-blog/resources/views/sections/hero--article.blade.php`
+- `packages/theme-blog/resources/views/sections/hero--page.blade.php`
 - `packages/theme-blog/resources/views/sections/hero.blade.php`
 - `packages/theme-blog/resources/views/sections/issue-archive.blade.php`
 - `packages/theme-blog/resources/views/sections/issue-contents--numbered.blade.php`
 - `packages/theme-blog/resources/views/sections/issue-contents.blade.php`
 - `packages/theme-blog/resources/views/sections/navigation.blade.php`
+- `packages/theme-blog/resources/views/sections/partials/byline.blade.php`
+- `packages/theme-blog/resources/views/sections/partials/head.blade.php`
+- `packages/theme-blog/resources/views/sections/partials/story-title.blade.php`
 - `packages/theme-blog/resources/views/sections/proof.blade.php`
 - `packages/theme-blog/resources/views/sections/quote-context--medallion-left.blade.php`
 - `packages/theme-blog/resources/views/sections/quote-context.blade.php`

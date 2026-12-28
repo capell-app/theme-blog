@@ -72,3 +72,25 @@ it('renders footer columns only from owner links with a URL', function (): void 
         ->and($html)->not->toContain('Unlinked')
         ->and($html)->not->toContain('eser-footer-note');
 });
+
+it('prints a list date for people and keeps the exact date for programs', function (): void {
+    $html = UnfilledThemeSections::for(dirname(__DIR__, 2))->render('content-listing', [
+        'heading' => 'More from the archive',
+        'items' => [
+            ['title' => 'A Note on Footnotes', 'publishedAt' => '2026-06-03'],
+            ['title' => 'An Undated Letter', 'publishedAt' => 'Spring'],
+        ],
+    ]);
+
+    expect($html)->toMatch('~<time\s+datetime="2026-06-03"\s*>3 Jun 2026</time~')
+        ->toMatch('~>Spring</time~');
+});
+
+it('gives a drop cap only to an essay summary long enough to hold it', function (string $summary, bool $hasDropCap): void {
+    $html = UnfilledThemeSections::for(dirname(__DIR__, 2))->render('essay-index--marginalia', ['items' => [['title' => 'A note', 'summary' => $summary, 'image' => '/a.webp']]]);
+
+    expect(str_contains($html, 'eser-dropcap'))->toBe($hasDropCap);
+})->with([
+    'one line' => ['A short note from the editors on what the Review is for.', false],
+    'three lines and more' => [str_repeat('A longer note from the editors. ', 8), true],
+]);

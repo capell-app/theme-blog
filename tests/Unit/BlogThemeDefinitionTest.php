@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Capell\Core\Enums\PageTypeEnum;
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\Support\Renderables\RenderableRegistry;
 use Capell\Core\ThemeStudio\Actions\ResolveBrandProfileAction;
@@ -26,8 +27,8 @@ it('defines the blog layout-native contract', function (): void {
         ->and($definition->includedSections)->toContain('navigation', 'hero', 'features', 'proof', 'content-listing', 'cta', 'footer')
         ->and($definition->presets)->toHaveCount(2)
         ->and($definition->presets[0]->key)->toBe('blog')
-        ->and($definition->presets[0]->values['headingFont'])->toBe('playfair')
-        ->and($definition->presets[0]->values['bodyFont'])->toBe('source-serif')
+        ->and($definition->presets[0]->values['headingFont'])->toBe('fraunces')
+        ->and($definition->presets[0]->values['bodyFont'])->toBe('newsreader')
         ->and($definition->runtime->value)->toBe('blade')
         ->and($definition->extends)->toBe('default')
         ->and(ThemeBlogHealthCheck::compatibleCapellApiVersion())->toBe('^1.0');
@@ -68,7 +69,7 @@ it('renders editor copy through the registered blog widget handlers', function (
     }
 });
 
-it('seeds a scoped publication frame with portable page copy after the hero', function (): void {
+it('seeds a scoped publication frame that places the page copy once', function (): void {
     $definitions = (new BlogDemoContent)->definitions('blog', 'Blog', 'https://example.test');
 
     expect($definitions)->not->toBeEmpty();
@@ -89,11 +90,11 @@ it('seeds a scoped publication frame with portable page copy after the hero', fu
 
         expect(data_get($widgets, '0.widget_key'))->toStartWith('blog-navigation-')
             ->and(data_get($widgets, '1.widget_key'))->toStartWith('blog-hero-')
-            ->and($widgets[2] ?? null)->toBe([
+            ->and(collect($widgets)->where('widget_key', 'page-content')->values()->all())->toBe($definition->type === PageTypeEnum::NotFound ? [] : [[
                 'widget_key' => 'page-content',
                 'occurrence' => 1,
                 'meta' => ['page_content' => ['content']],
-            ]);
+            ]]);
 
         foreach ($definition->bespokeWidgetComponentKeys() as $componentKey) {
             expect($componentKey)->toStartWith('capell.widget.blog.');
@@ -110,11 +111,14 @@ it('links the publication navigation to real demo journeys', function (): void {
     expect(collect($navigationItems)->pluck('url')->all())->toBe([
         '/theme-blog-directory',
         '/theme-blog-directory#issue-archive',
+        '/theme-blog#features',
         '/theme-blog#author-profiles',
+        '/theme-blog-contact',
     ])->and(data_get($homepage->renderData, 'navigation.ctaUrl'))->toBe('/theme-blog-cta');
 });
 
 it('renders dated blog posts with BlogPosting and Person JSON-LD', function (): void {
+    View::addNamespace('capell-theme-blog', dirname(__DIR__, 2) . '/resources/views');
     $html = View::file(dirname(__DIR__, 2) . '/resources/views/sections/content-listing.blade.php', [
         'section' => ['items' => [['title' => 'A dated post', 'summary' => 'A summary.', 'url' => '/post', 'author' => 'Eleanor Vance', 'publishedAt' => '2026-06-03']]],
     ])->render();

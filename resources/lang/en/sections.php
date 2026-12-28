@@ -3,8 +3,13 @@
 declare(strict_types=1);
 
 return [
+    'byline' => [
+        'author' => 'By :name',
+        'minutes' => '{1} :count minute read|[2,*] :count minute read',
+    ],
     'navigation' => [
         'aria_label' => 'Publication',
+        'menu' => 'Menu',
     ],
     'essay_index' => [
         'marginalia_label' => 'Editors\' marginalia',

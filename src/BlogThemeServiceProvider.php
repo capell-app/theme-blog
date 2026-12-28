@@ -10,12 +10,18 @@ use Capell\Core\Support\Renderables\RenderableRegistry;
 use Capell\Core\ThemeStudio\Data\ThemeDefinitionData;
 use Capell\Core\ThemeStudio\Data\ThemePresetData;
 use Capell\Core\ThemeStudio\Theme\ThemeRegistry;
+use Capell\FoundationTheme\Support\Assets\PackagedThemeStylesheet;
 use Capell\FoundationTheme\Support\Editor\StandardThemeEditorSchema;
 use Capell\FoundationTheme\Support\Providers\AbstractThemeServiceProvider;
 use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
 use Capell\FoundationTheme\Support\Providers\RegistersOptionalThemeSectionAvailability;
 use Capell\FoundationTheme\Support\Providers\RegistersWidgetPickerCopy;
+use Capell\LayoutBuilder\Contracts\Extenders\WidgetContentExtender;
+use Capell\ThemeBlog\Filament\Extenders\BlogWidgetContentExtender;
 use Capell\ThemeBlog\Providers\ConsoleServiceProvider;
+use Capell\ThemeBlog\Support\PageStory;
+use Illuminate\Contracts\View\View as ViewContract;
+use Illuminate\Support\Facades\View;
 use Override;
 
 final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
@@ -35,6 +41,27 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
         'footer',
     ];
 
+    /** The icon of each section in the Add widget window. */
+    private const array WIDGET_ICONS = [
+        'navigation' => 'heroicon-o-bars-3',
+        'hero' => 'heroicon-o-photo',
+        'essay-index' => 'heroicon-o-newspaper',
+        'issue-archive' => 'heroicon-o-archive-box',
+        'author-profiles' => 'heroicon-o-user-group',
+        'subscription-panel' => 'heroicon-o-envelope',
+        'editorial-statement' => 'heroicon-o-pencil-square',
+        'serialized-chapters' => 'heroicon-o-book-open',
+        'issue-contents' => 'heroicon-o-numbered-list',
+        'quote-context' => 'heroicon-o-chat-bubble-bottom-center-text',
+        'contextual-glossary' => 'heroicon-o-language',
+        'scroll-position-menu' => 'heroicon-o-bookmark',
+        'features' => 'heroicon-o-star',
+        'proof' => 'heroicon-o-check-badge',
+        'content-listing' => 'heroicon-o-list-bullet',
+        'cta' => 'heroicon-o-cursor-arrow-rays',
+        'footer' => 'heroicon-o-bars-3-bottom-left',
+    ];
+
     public static string $packageName = 'capell-app/theme-blog';
 
     public static function definition(): ThemeDefinitionData
@@ -42,7 +69,7 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
         return new ThemeDefinitionData(
             key: self::THEME_KEY,
             name: 'Blog',
-            description: 'Print-voice serif typography, generous measure, nothing shouting. For essayists and journals where the words are the design.',
+            description: 'For writers and magazines, with a lead story, the current issue and essays to read.',
             package: self::$packageName,
             previewImage: '/vendor/capell/themes/blog.webp',
             tags: ['Editorial', 'Serif', 'Typography', 'Style', 'Print'],
@@ -51,17 +78,17 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
                 new ThemePresetData(
                     key: self::THEME_KEY,
                     name: 'Blog',
-                    description: 'Blog visual preset for Capell Theme Studio.',
+                    description: 'Green on white paper, with a soft serif for headings and a reading serif for text.',
                     previewImage: '/vendor/capell/themes/blog.webp',
                     values: [
-                        'primaryColor' => '#7c2d12',
-                        'accentColor' => '#166534',
-                        'neutralColor' => '#292524',
-                        'surfaceColor' => '#faf8f4',
-                        'foregroundColor' => '#1a1a1a',
-                        'headingFont' => 'playfair',
-                        'bodyFont' => 'source-serif',
-                        'spacing' => 'airy',
+                        'primaryColor' => '#0e5a4f',
+                        'accentColor' => '#0e5a4f',
+                        'neutralColor' => '#565e6b',
+                        'surfaceColor' => '#ffffff',
+                        'foregroundColor' => '#1c2430',
+                        'headingFont' => 'fraunces',
+                        'bodyFont' => 'newsreader',
+                        'spacing' => 'balanced',
                         'alignment' => 'left',
                         'cardStyle' => 'flat',
                         'navigationStyle' => 'minimal',
@@ -77,7 +104,7 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
                 new ThemePresetData(
                     key: 'midnight',
                     name: 'Midnight Edition',
-                    description: 'A warm, inverted counterpart for late-night reading — cream ink on near-black with a warmed ember accent, keeping the serif, dramatic, airy, flat-card identity intact.',
+                    description: 'Cream ink on near-black with an ember accent, for late-night reading.',
                     previewImage: '/vendor/capell/themes/blog.webp',
                     values: [
                         'primaryColor' => '#e6b17a',
@@ -85,7 +112,7 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
                         'neutralColor' => '#d9d2c7',
                         'surfaceColor' => '#141110',
                         'foregroundColor' => '#f3ede2',
-                        'spacing' => 'airy',
+                        'spacing' => 'balanced',
                         'alignment' => 'left',
                         'cardStyle' => 'flat',
                         'navigationStyle' => 'minimal',
@@ -101,10 +128,13 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
                 ),
             ],
             includedSections: ['navigation', 'hero', 'essay-index', 'issue-archive', 'author-profiles', 'subscription-panel', 'editorial-statement', 'serialized-chapters', 'issue-contents', 'quote-context', 'contextual-glossary', 'scroll-position-menu', 'features', 'proof', 'content-listing', 'cta', 'footer'],
-            assets: ['css' => 'vendor/capell/themes/blog.css'],
+            assets: ['css' => PackagedThemeStylesheet::publicPath(self::THEME_KEY)],
             runtime: FrontendRuntime::Blade,
             frontend: [
+                'runtime' => ['uses_foundation_script' => true],
                 'sectionVariants' => [
+                    'hero' => ['default', 'article', 'page'],
+                    'content-listing' => ['default', 'grid'],
                     'essay-index' => ['default', 'marginalia'],
                     'author-profiles' => ['default', 'bibliography'],
                     'serialized-chapters' => ['default', 'compact'],
@@ -116,6 +146,7 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
                 'editor' => StandardThemeEditorSchema::withExtraTokens(
                     groups: ['identity' => ['readingMeasure']],
                     tokens: ['readingMeasure' => ['options' => ['intimate', 'classic', 'wide']]],
+                    without: ['overlayTreatment'],
                 ),
             ],
             extends: 'default',
@@ -128,6 +159,7 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
         parent::register();
 
         $this->app->register(ConsoleServiceProvider::class);
+        $this->app->tag(BlogWidgetContentExtender::class, WidgetContentExtender::TAG);
     }
 
     #[Override]
@@ -137,6 +169,12 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
             viewName: 'capell-theme-blog::widget.section',
             packageBySection: ['subscription-panel' => 'capell-app/newsletter'],
         );
+
+        // The menu marks the page being read, and an article opens on what its page already knows. A widget drawn as an
+        // anonymous component carries a leading dot in its view name.
+        View::composer(['capell-theme-blog::widget.section', 'capell-theme-blog::.widget.section'], static function (ViewContract $view): void {
+            $view->with('pageStory', PageStory::current());
+        });
 
         $this->bootLayoutNativeThemeDefaults(
             registry: $registry,
@@ -159,6 +197,7 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
             'Blog',
             array_combine(self::WIDGET_SECTIONS, array_map(static fn (string $section): string => "capell.widget.blog.{$section}", self::WIDGET_SECTIONS)),
             static fn (string $key, string $field): mixed => trans('capell-theme-blog::widget_picker.' . $key . '.' . $field),
+            self::WIDGET_ICONS,
         );
     }
 

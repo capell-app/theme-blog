@@ -35,7 +35,6 @@
             @endif
             @if (filled($heading))
                 <h2>{{ $heading }}</h2>
-                <hr class="eser-heading-rule" />
             @endif
             @if (filled($summary))
                 <p class="eser-summary">{{ $summary }}</p>

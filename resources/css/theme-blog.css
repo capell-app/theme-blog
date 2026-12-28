@@ -1,292 +1,1367 @@
 @import '../../../theme-foundation/resources/css/theme/chrome.css';
 
 /*
- * Blog — a quiet, text-first essay journal.
+ * Blog: a magazine of essays.
  *
- * Typography is the design: a refined serif display paired with a long-form
- * serif body, generous measure and leading, a single drop cap on the lead
- * essay, and a restrained ink-on-paper palette with one quiet accent used
- * only for rules, numerals, and links. Imagery is sparse and deliberate —
- * a single lead image, author portraits, a handful of feature plates — never
- * a photo grid. Every rule below is scoped under `.eser-*`.
+ * Paper and ink with one green accent, a soft serif for headings and a reading serif for text. Stories of falling
+ * size, one dark band, one tinted band, and pictures at a few fixed shapes. Every rule is scoped under `.eser-*`.
  */
 
 .eser-shell {
-    /* Midnight edition (Wave 3.3 / 8.2): the four load-bearing colours carry
-       both their day and their night values in a single light-dark()
-       declaration — a curated counterpart, not a generic auto-invert. By night
-       the essay reads as warm cream ink on near-black, and the quiet green
-       accent warms to gold. Every derived token below is a color-mix() of
-       these, so the whole system flips with them. The explicit dark guard
-       below wins over Theme Studio's inline light-preset colours when the
-       reader asks for a night treatment. */
+    /* The preset colours by day. By night the block below sets a drawn counterpart for every one of them, so each
+       band changes and keeps its contrast. */
     color-scheme: light dark;
-    --eser-ink: var(
-        --theme-foreground,
-        light-dark(oklch(15.9% 0 0), oklch(90% 0.015 85))
-    );
-    --eser-muted: color-mix(in srgb, var(--eser-ink) 58%, transparent);
-    --eser-faint: color-mix(in srgb, var(--eser-ink) 34%, transparent);
-    --eser-rule: color-mix(in srgb, var(--eser-ink) 16%, transparent);
-    --eser-paper: var(
-        --theme-surface,
-        light-dark(oklch(97.8% 0.008 85), oklch(16% 0.012 265))
-    );
-    --eser-paper-shade: color-mix(
+    --eser-paper: var(--theme-surface, #ffffff);
+    --eser-ink: var(--theme-foreground, #1c2430);
+    --eser-accent: var(--theme-accent, #0e5a4f);
+    --eser-band: var(--eser-ink);
+    --eser-on-band: var(--eser-paper);
+    --eser-on-band-muted: color-mix(
         in srgb,
-        var(--eser-ink) 4%,
-        var(--eser-paper)
+        var(--eser-on-band) 80%,
+        var(--eser-band)
     );
-    --eser-accent: var(
-        --theme-accent,
-        light-dark(oklch(45.1% 0.11 152), oklch(74% 0.13 82))
-    );
-    --eser-accent-quiet: color-mix(
+    --eser-text: color-mix(in srgb, var(--eser-ink) 94%, var(--eser-paper));
+    --eser-muted: color-mix(in srgb, var(--eser-ink) 76%, var(--eser-paper));
+    --eser-field: color-mix(in srgb, var(--eser-ink) 62%, var(--eser-paper));
+    --eser-rule: color-mix(in srgb, var(--eser-ink) 18%, var(--eser-paper));
+    --eser-tint: color-mix(in srgb, var(--eser-accent) 7%, var(--eser-paper));
+    /* Words in the accent, and words on it. The block below keeps both readable on a pale accent. */
+    --eser-accent-text: color-mix(
         in srgb,
         var(--eser-accent) 70%,
         var(--eser-ink)
     );
-    --eser-maroon: var(
-        --theme-primary,
-        light-dark(oklch(35.9% 0.13 35), oklch(60% 0.14 38))
-    );
+    --eser-on-accent: var(--eser-paper);
     --eser-measure: 42rem;
+    --eser-gutter: clamp(1.25rem, 3vw, 2.5rem);
+    --eser-heading: var(--theme-heading-font, 'Fraunces'), Georgia, serif;
+    --eser-body: var(--theme-body-font, 'Newsreader'), Georgia, serif;
 
     background: var(--eser-paper);
-    color: var(--eser-ink);
+    color: var(--eser-text);
     container: eser-tokens / normal;
-    font-family: var(--theme-body-font, 'Source Serif 4'), Georgia, serif;
+    font-family: var(--eser-body);
     font-kerning: normal;
     font-optical-sizing: auto;
-    font-size: 1.0625rem;
-    font-variant-ligatures: common-ligatures contextual;
-    line-height: 1.7;
+    font-size: 1.1875rem;
+    line-height: 1.6;
 }
 
 @media (prefers-color-scheme: dark) {
     .eser-shell {
         color-scheme: dark;
-        --eser-ink: oklch(90% 0.015 85);
-        --eser-paper: oklch(16% 0.012 265);
-        --eser-accent: oklch(74% 0.13 82);
-        --eser-maroon: oklch(60% 0.14 38);
+        --eser-paper: #131a21;
+        --eser-ink: #eef1ee;
+        --eser-accent: #7fcdbb;
+        --eser-band: #17352f;
+        --eser-on-band: #f2f6f4;
     }
 }
 
-.eser-shell h1,
-.eser-shell h2,
-.eser-shell h3 {
-    color: var(--eser-ink);
-    font-family: var(--theme-heading-font, 'Playfair Display'), Georgia, serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-}
-
 /*
- * The masthead/display heading is where phantom leading is most visible —
- * a serif display face at hero scale carries noticeable extra space above
- * cap-height and below the baseline that `text-box-trim` removes, tightening
- * the box to the actual glyph metrics. Scoped to `.eser-hero h1` rather than
- * every heading since only the masthead is set large enough for the defect
- * to read as "undesigned"; supporting browsers apply it, others silently
- * keep today's spacing.
+ * An owner may pick any accent, so its words are measured against it.
+ *
+ * On the accent: white below the luminance where white and black read equally well (0.179), black above it.
+ *
+ * In the accent: its own colour, made darker on a light paper or lighter on a dark one only as far as reading needs.
+ * The probe carries both lightnesses in one colour, 40% accent and 60% white or black for the paper: from 0.6 up the
+ * paper is light, below 0.4 it is dark, and what is left is the accent.
  */
-.eser-hero :is(h1, h2) {
-    text-box: trim-both cap alphabetic;
+@supports (color: oklch(from red l c h)) {
+    .eser-shell {
+        --eser-on-accent: color(
+            from var(--eser-accent) xyz-d65 clamp(0, (0.179 - y) * 9999, 0.95)
+                clamp(0, (0.179 - y) * 9999, 1)
+                clamp(0, (0.179 - y) * 9999, 1.089)
+        );
+        --eser-accent-probe: color-mix(
+            in oklab,
+            var(--eser-accent) 40%,
+            oklch(from var(--eser-paper) clamp(0, (l - 0.6) * 9999, 1) 0 0)
+        );
+        --eser-accent-text: oklch(
+            from var(--eser-accent-probe)
+                calc(
+                    clamp(0, (l - 0.5) * 9999, 1) * min((l - 0.6) / 0.4, 0.5) +
+                        clamp(0, (0.5 - l) * 9999, 1) * max(l / 0.4, 0.62)
+                )
+                calc(c / 0.4) h
+        );
+    }
 }
 
-.eser-shell a {
-    color: inherit;
-}
-
-.eser-shell a:focus-visible,
-.eser-shell button:focus-visible,
-.eser-shell input:focus-visible {
-    background-image: linear-gradient(var(--eser-accent), var(--eser-accent));
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 100% 3px;
-    outline: 2px solid transparent;
-    outline-offset: 3px;
-    transition: background-size 0.15s ease;
-}
-
-.eser-shell ::selection {
-    background: color-mix(in srgb, var(--eser-accent) 22%, #f5e29a);
-    color: var(--eser-ink);
+/* Foundation's page widgets on this theme's paper take this theme's colours. */
+.eser-shell :is(.widget, .capell-asset-banners) {
+    --foundation-page-bg: var(--eser-paper);
+    --foundation-surface-bg: var(--eser-paper);
+    --foundation-card-bg: var(--eser-paper);
+    --foundation-muted-bg: var(--eser-tint);
+    --foundation-heading-fg: var(--eser-ink);
+    --foundation-body-fg: var(--eser-text);
+    --foundation-muted-fg: var(--eser-muted);
+    --foundation-border: var(--eser-rule);
+    --foundation-border-strong: var(--eser-field);
+    --foundation-accent: var(--eser-accent-text);
+    --foundation-primary-action: var(--eser-accent-text);
+    --foundation-primary-action-fg: var(--eser-paper);
 }
 
 .eser-shell.contents {
     display: contents;
 }
 
-/* Layout-native demos keep portable CMS copy visible as supporting editorial
-   context after the publication hero. The shared widget retains semantic
-   content while the theme owns its reading measure and presentation. */
-.eser-shell .capell-page-content {
-    background: var(--eser-paper-shade);
-    border-block: 1px solid var(--eser-rule);
-    color: var(--eser-muted);
-    margin-block: 0;
-    padding-block: clamp(2.75rem, 5vw, 4.5rem);
+/* Foundation keeps an error page in a padded column. The sections here run from edge to edge. */
+.capell-error-page:has(.eser-shell) {
+    max-width: none;
+    padding: 0;
 }
 
-.eser-shell .capell-page-content .capell-standard-page {
-    max-width: 64rem;
+.capell-error-page:has(.eser-shell) .capell-error-recovery {
+    margin-inline: auto;
+    max-width: 76rem;
+    padding-inline: var(--eser-gutter, clamp(1.25rem, 3vw, 2.5rem));
+    width: auto;
 }
 
-.eser-shell .capell-page-content .capell-standard-page-content {
-    color: var(--eser-muted);
-    max-width: var(--eser-measure);
+.capell-error-page:has(.eser-shell) > .capell-error-recovery:not(:has(*)) {
+    display: none;
 }
 
-.eser-shell .capell-page-content .capell-standard-page-content :is(h2, h3) {
+/* A page shorter than the window stays on the same paper to its foot. */
+.capell-layout-main:has(.eser-shell) {
+    background: var(--theme-surface, #ffffff);
+}
+
+@media (prefers-color-scheme: dark) {
+    .capell-layout-main:has(.eser-shell) {
+        background: #131a21;
+    }
+}
+
+.eser-shell img {
+    border-radius: var(--theme-radius-value, 0.2rem);
+}
+
+.eser-shell :is(h1, h2, h3) {
     color: var(--eser-ink);
+    font-family: var(--eser-heading);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+    margin: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+.eser-shell a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+.eser-shell :is(a, summary, input, button):focus-visible {
+    outline: 3px solid var(--eser-accent-text);
+    outline-offset: 3px;
+}
+
+.eser-shell .eser-band :is(a, summary):focus-visible {
+    outline-color: var(--eser-on-band);
+}
+
+.eser-shell ::selection {
+    background: color-mix(in srgb, var(--eser-accent) 28%, var(--eser-paper));
+    color: var(--eser-ink);
+}
+
+.eser-band {
+    background: var(--eser-band);
+    color: var(--eser-on-band-muted);
+}
+
+/* Stands before the shell, so it reads the theme's own colours. Out of sight until the keyboard reaches it. */
+.eser-skip-link {
+    background: var(--theme-foreground, #1c2430);
+    color: var(--theme-surface, #ffffff);
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    padding: 0.75rem 1rem;
+    position: fixed;
+    transform: translateY(-200%);
+    z-index: 50;
+}
+
+.eser-skip-link:focus {
+    transform: none;
 }
 
 /* ------------------------------------------------------------- masthead */
 
 .eser-masthead {
-    border-block: 1px solid var(--eser-rule);
+    border-block-end: 1px solid var(--eser-rule);
 }
 
 .eser-masthead-inner {
     align-items: center;
-    display: grid;
-    gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
-    grid-template-columns: minmax(12rem, auto) minmax(0, 1fr) auto;
+    display: flex;
+    gap: 0.75rem clamp(0.75rem, 3vw, 2.5rem);
     margin-inline: auto;
     max-width: 76rem;
-    min-block-size: 6rem;
-    padding: 1rem clamp(1.5rem, 4vw, 2.5rem);
+    padding: 1.1rem var(--eser-gutter);
 }
 
 .eser-masthead-brand {
-    align-items: flex-start;
-    display: flex;
-    flex-direction: column;
+    align-content: center;
+    color: var(--eser-ink);
+    display: block;
+    margin-inline-end: auto;
+    min-block-size: 2.75rem;
+    min-inline-size: 0;
     text-decoration: none;
 }
 
 .eser-masthead-wordmark {
-    font-family: var(--theme-heading-font, 'Playfair Display'), Georgia, serif;
-    font-size: clamp(1.25rem, 2vw, 1.65rem);
-    font-weight: 650;
+    color: var(--eser-ink);
+    display: block;
+    font-family: var(--eser-heading);
+    font-size: 2.125rem;
+    font-weight: 600;
     letter-spacing: -0.025em;
     line-height: 1.1;
+    overflow-wrap: anywhere;
 }
 
 .eser-masthead-edition {
     color: var(--eser-muted);
-    font-size: 0.72rem;
-    font-style: italic;
-    letter-spacing: 0.035em;
-    margin-block-start: 0.25rem;
+    display: block;
+    font-size: 1rem;
+    line-height: 1.3;
 }
 
 .eser-masthead-links {
-    align-items: center;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem clamp(0.75rem, 2vw, 1.5rem);
-    justify-content: flex-end;
+    gap: 0 1.9rem;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-.eser-masthead-links a,
-.eser-masthead-cta {
+.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) a {
     align-items: center;
+    color: var(--eser-ink);
     display: inline-flex;
-    font-size: 0.88rem;
+    font-size: 1.125rem;
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
-    text-underline-offset: 0.3em;
-}
-
-.eser-masthead-links a {
-    text-decoration-color: transparent;
-}
-
-.eser-masthead-links a:hover {
-    text-decoration-color: currentColor;
-}
-
-.eser-masthead-cta {
-    border: 1px solid var(--eser-ink);
-    justify-content: center;
-    padding-inline: 1rem;
     text-decoration: none;
 }
 
-.eser-masthead-cta:hover {
-    background: var(--eser-ink);
-    color: var(--eser-paper);
+.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) a:hover,
+.eser-masthead a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--eser-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
 }
 
-@media (max-width: 52rem) {
+.eser-masthead-menu {
+    display: none;
+}
+
+.eser-masthead-menu summary {
+    align-items: center;
+    border: 1px solid var(--eser-field);
+    border-radius: var(--theme-radius-value, 0.2rem);
+    color: var(--eser-ink);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1.0625rem;
+    list-style: none;
+    min-block-size: 2.75rem;
+    padding-inline: 1rem;
+}
+
+.eser-masthead-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.eser-shell :is(.eser-button, .eser-masthead-cta) {
+    align-items: center;
+    background: var(--eser-accent);
+    border: 1px solid var(--eser-accent);
+    border-radius: var(--theme-radius-value, 0.2rem);
+    color: var(--eser-on-accent);
+    cursor: pointer;
+    display: inline-flex;
+    font-family: inherit;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    justify-content: center;
+    line-height: 1.2;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1.3rem;
+    text-decoration: none;
+}
+
+.eser-shell :is(.eser-button, .eser-masthead-cta):hover {
+    background: color-mix(in srgb, var(--eser-accent) 86%, var(--eser-ink));
+}
+
+.eser-shell .eser-button-quiet {
+    background: transparent;
+    color: var(--eser-accent-text);
+}
+
+.eser-shell .eser-button-quiet:hover {
+    background: var(--eser-tint);
+}
+
+.eser-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 1.75rem;
+}
+
+@media (max-width: 56rem) {
+    .eser-masthead-nav {
+        display: none;
+    }
+
+    .eser-masthead-menu {
+        display: block;
+    }
+
+    /* Opened, the list takes a row of its own under the name. */
     .eser-masthead-inner {
-        grid-template-columns: minmax(0, 1fr) auto;
+        position: relative;
     }
 
-    .eser-masthead-inner nav {
-        grid-column: 1 / -1;
-        grid-row: 2;
+    .eser-masthead-menu nav {
+        background: var(--eser-paper);
+        border-block: 1px solid var(--eser-rule);
+        box-shadow: 0 1.5rem 1.5rem -1rem rgb(0 0 0 / 0.25);
+        inset-block-start: 100%;
+        inset-inline: 0;
+        padding: 0.75rem var(--eser-gutter) 1rem;
+        position: absolute;
+        z-index: 20;
     }
 
-    .eser-masthead-links {
-        justify-content: flex-start;
+    .eser-masthead-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .eser-masthead-menu li a {
+        inline-size: 100%;
     }
 }
 
-/* ---------------------------------------------------------------- footer */
+/* ------------------------------------------------------------- sections */
 
-.eser-footer {
-    background: var(--eser-paper-shade);
-    border-block-start: 1px solid var(--eser-rule);
-}
-
-.eser-footer-inner {
-    display: grid;
-    gap: clamp(2rem, 5vw, 4rem);
-    grid-template-columns: minmax(16rem, 2fr) repeat(2, minmax(9rem, 1fr));
+.eser-section-inner {
     margin-inline: auto;
     max-width: 76rem;
-    padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 4vw, 2.5rem);
+    padding: 5rem var(--eser-gutter);
 }
 
-.eser-footer-wordmark {
+.eser-section-tint {
+    background: var(--eser-tint);
+}
+
+/* A plain section opens with a heavy rule, drawn inside the page's margins. */
+.eser-section-ruled .eser-section-inner {
+    padding-block: 0 5rem;
+}
+
+.eser-section-ruled .eser-section-inner::before {
+    border-block-start: 2px solid var(--eser-ink);
+    content: '';
+    display: block;
+    margin-block-end: 1.5rem;
+}
+
+:is(.eser-section-tint, .eser-band) + .eser-section-ruled .eser-section-inner,
+.capell-widget-runtime:has(.eser-section-tint, .eser-extract)
+    + .capell-widget-runtime
+    .eser-section-ruled
+    .eser-section-inner {
+    padding-block-start: 5rem;
+}
+
+.eser-shell .eser-section h2 {
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
+}
+
+.eser-shell .eser-section-ruled h2 {
+    font-size: 1.75rem;
+}
+
+.eser-shell .eser-topics h2 {
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
+}
+
+.eser-eyebrow {
+    color: var(--eser-muted);
+    font-size: 1rem;
+    margin: 0 0 0.4rem;
+}
+
+.eser-summary {
+    margin: 1rem 0 0;
+    max-width: var(--eser-measure);
+    text-wrap: pretty;
+}
+
+.eser-caption {
+    color: var(--eser-muted);
+    font-size: 1rem;
+    line-height: 1.45;
+    margin-block-start: 0.7rem;
+}
+
+.eser-byline {
+    color: var(--eser-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    gap: 0 1.1rem;
+    line-height: 1.5;
+    margin: 0.9rem 0 0;
+}
+
+.eser-shell .eser-byline a {
+    color: var(--eser-accent-text);
+}
+
+.eser-shell .eser-title-link {
+    text-decoration: none;
+}
+
+.eser-shell .eser-title-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--eser-accent);
+    text-decoration-thickness: 2px;
+}
+
+/* ------------------------------------------------------------ first screen */
+
+.eser-hero .eser-section-inner {
+    padding-block: 3rem 4rem;
+}
+
+.eser-shell .eser-hero :is(h1, h2) {
+    font-size: clamp(2.375rem, 1.6rem + 3vw, 3.5rem);
+    letter-spacing: -0.022em;
+    line-height: 1.07;
+    max-width: 22ch;
+}
+
+.eser-hero .eser-summary {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.375rem);
+    line-height: 1.45;
+}
+
+.eser-hero-figure {
+    margin: 0;
+}
+
+.eser-hero-media {
+    aspect-ratio: 4 / 3;
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+}
+
+/* The lead story: its picture first and large, its words beside it. */
+.eser-hero-lead .eser-section-inner {
     align-items: center;
+    display: grid;
+    gap: 3.5rem;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.eser-hero-lead .eser-hero-figure {
+    order: -1;
+}
+
+@media (max-width: 64rem) {
+    .eser-hero-lead .eser-section-inner {
+        gap: 2rem;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eser-hero-lead .eser-hero-media {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+/* An inner page opens on its title, and an article on its title, byline and a wide picture. */
+.eser-hero-page .eser-section-inner {
+    padding-block: 2.5rem 3rem;
+}
+
+.eser-hero-article .eser-section-inner {
+    padding-block: 2.5rem 0;
+}
+
+.eser-shell .eser-hero-article :is(h1, h2) {
+    font-size: clamp(2.625rem, 1.5rem + 3.8vw, 4.25rem);
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    max-width: 17ch;
+}
+
+.eser-hero-article .eser-summary {
+    font-size: clamp(1.3125rem, 1.15rem + 0.7vw, 1.625rem);
+    line-height: 1.4;
+    margin-block-start: 1.5rem;
+    max-width: 44rem;
+}
+
+.eser-hero-article .eser-byline {
+    align-items: center;
+    margin-block-start: 2rem;
+}
+
+.eser-hero-article .eser-byline > :nth-child(1 of :not(.eser-portrait)) {
+    color: var(--eser-ink);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.eser-hero-article .eser-hero-figure {
+    margin-block-start: 2.5rem;
+}
+
+.eser-hero-article .eser-hero-media {
+    aspect-ratio: 21 / 9;
+}
+
+.eser-trail ol {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    gap: 0 0.5rem;
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+}
+
+.eser-shell .eser-trail a {
+    align-items: center;
+    color: var(--eser-accent-text);
     display: inline-flex;
-    font-family: var(--theme-heading-font, 'Playfair Display'), Georgia, serif;
-    font-size: clamp(1.8rem, 4vw, 3.25rem);
-    font-weight: 650;
-    letter-spacing: -0.035em;
-    line-height: 1;
+    min-block-size: 2.75rem;
+}
+
+.eser-trail li + li::before {
+    color: var(--eser-muted);
+    content: '/';
+    margin-inline-end: 0.5rem;
+}
+
+/* -------------------------------------------------- stories of falling size */
+
+.eser-stories {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+    margin-block-start: 2rem;
+}
+
+.eser-stories[data-count='1'] {
+    grid-template-columns: minmax(0, 48rem);
+}
+
+.eser-stories[data-count='2'] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+}
+
+.eser-shell .eser-story-title {
+    font-size: 1.625rem;
+}
+
+.eser-story-summary {
+    margin: 0.75rem 0 0;
+    text-wrap: pretty;
+}
+
+.eser-story-picture {
+    aspect-ratio: 3 / 2;
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+    margin-block-end: 1.25rem;
+    object-fit: cover;
+}
+
+.eser-shell .eser-stories-first .eser-story-title {
+    font-size: 1.75rem;
+}
+
+.eser-shell .eser-stories-large .eser-story-title {
+    font-size: clamp(1.875rem, 1.6rem + 0.8vw, 2.25rem);
+}
+
+.eser-stories-large .eser-story-summary {
+    font-size: clamp(1.1875rem, 1.1rem + 0.3vw, 1.3125rem);
+    line-height: 1.5;
+}
+
+.eser-stories-list {
+    align-content: start;
+    display: grid;
+    gap: 1.9rem;
+}
+
+.eser-shell .eser-stories-list .eser-story-title {
+    font-size: 1.3125rem;
+    line-height: 1.2;
+}
+
+.eser-stories-list .eser-story-summary {
+    font-size: 1.0625rem;
+    margin-block-start: 0.4rem;
+}
+
+.eser-stories-list .eser-byline {
+    margin-block-start: 0.4rem;
+}
+
+.eser-stories-more {
+    border-block-start: 1px solid var(--eser-rule);
+    display: grid;
+    gap: 2.5rem 3rem;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    padding-block-start: 2rem;
+}
+
+@media (max-width: 64rem) {
+    .eser-stories:not([data-count='1']) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .eser-stories-list {
+        gap: 2rem;
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    }
+}
+
+/* ------------------------------------------------------------ dark extract */
+
+.eser-extract {
+    align-items: end;
+    display: grid;
+    gap: 2rem 3rem;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+    margin: 0;
+    padding-block: 1rem;
+}
+
+.eser-extract:not(:has(figcaption)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.eser-extract blockquote {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-extract blockquote p {
+    color: var(--eser-on-band);
+    font-family: var(--eser-heading);
+    font-size: clamp(1.75rem, 1.2rem + 2.3vw, 2.875rem);
+    font-weight: 400;
+    letter-spacing: -0.018em;
+    line-height: 1.19;
+    margin: 0;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+.eser-extract figcaption {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+.eser-extract figcaption :is(strong, span) {
+    display: block;
+}
+
+.eser-extract figcaption strong {
+    color: var(--eser-on-band);
+    font-weight: 600;
+}
+
+.eser-extract .eser-portrait {
+    margin-block-end: 0.9rem;
+}
+
+.eser-extract-start {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+}
+
+.eser-extract-start figcaption {
+    order: -1;
+}
+
+/* ------------------------------------------- topics, archives, short lists */
+
+.eser-topics {
+    display: grid;
+    gap: 2rem 3.5rem;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.eser-topics > :only-child {
+    grid-column: 1 / -1;
+}
+
+.eser-topics > div:first-child .eser-summary {
+    color: var(--eser-muted);
+}
+
+/* The heading takes the full width when the section opens with a rule. */
+.eser-section-ruled .eser-topics::before {
+    grid-column: 1 / -1;
+    margin-block-end: 0;
+}
+
+.eser-topic-list {
+    display: grid;
+    gap: 2.25rem 3.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-topic-list > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.eser-shell .eser-topic-title {
+    font-size: 1.625rem;
+    line-height: 1.2;
+}
+
+.eser-shell .eser-topic-title .eser-title-link {
+    display: inline-block;
+    padding-block: 0.45rem;
+    text-decoration: underline;
+    text-decoration-color: var(--eser-accent);
+    text-decoration-thickness: 2px;
+}
+
+.eser-topic-text {
+    color: var(--eser-muted);
+    font-size: 1.0625rem;
+    margin: 0.25rem 0 0;
+    text-wrap: pretty;
+}
+
+.eser-feature-media {
+    aspect-ratio: 4 / 3;
+    block-size: auto;
+    inline-size: 100%;
+    margin-block-end: 1rem;
+    object-fit: cover;
+}
+
+.eser-list-item {
+    border-block-start: 1px solid var(--eser-rule);
+    padding-block: 1.25rem;
+}
+
+.eser-list-item:first-child {
+    border-block-start: 0;
+    padding-block-start: 0.25rem;
+}
+
+.eser-shell .eser-list-item .eser-story-title {
+    font-size: 1.375rem;
+}
+
+/* ---------------------------------------------------------- issue contents */
+
+.eser-issue {
+    align-items: start;
+    display: grid;
+    gap: 2.5rem 3.5rem;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.eser-issue-cover {
+    margin: 0;
+}
+
+.eser-issue-cover img {
+    aspect-ratio: 4 / 5;
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+}
+
+.eser-contents {
+    border-block-end: 1px solid var(--eser-rule);
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+}
+
+.eser-contents-row {
+    align-items: baseline;
+    border-block-start: 1px solid var(--eser-rule);
+    display: flex;
+    gap: 0.1rem 1.5rem;
+    padding-block: 0.95rem;
+}
+
+.eser-contents-kind,
+.eser-contents-author {
+    color: var(--eser-muted);
+    font-size: 1rem;
+}
+
+.eser-contents-row > .eser-contents-kind {
+    flex: 0 0 6rem;
+}
+
+.eser-contents-title {
+    color: var(--eser-ink);
+    flex: 1 1 0;
+    font-family: var(--eser-heading);
+    font-size: 1.375rem;
+    line-height: 1.25;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.eser-contents-title .eser-contents-kind {
+    display: block;
+    font-family: var(--eser-body);
+}
+
+.eser-contents-author {
+    max-inline-size: 40%;
+    overflow-wrap: anywhere;
+    text-align: end;
+}
+
+/* ----------------------------------------------------------------- writers */
+
+.eser-writers {
+    display: grid;
+    gap: 2.5rem;
+    margin-block-start: 2rem;
+}
+
+/* One story alone keeps the width that it has beside others. */
+.eser-reads[data-columns='1'] {
+    grid-template-columns: minmax(0, 32rem);
+}
+
+.eser-writers[data-columns='2'],
+.eser-reads[data-columns='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.eser-writers[data-columns='3'],
+.eser-reads[data-columns='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.eser-writers[data-columns='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.eser-portrait {
+    block-size: 4rem;
+    border-radius: 50%;
+    display: block;
+    flex: none;
+    inline-size: 4rem;
+    object-fit: cover;
+}
+
+.eser-initials {
+    align-items: center;
+    background: color-mix(in srgb, var(--eser-accent) 12%, var(--eser-paper));
+    color: var(--eser-accent-text);
+    display: flex;
+    font-family: var(--eser-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    justify-content: center;
+}
+
+.eser-byline .eser-portrait {
+    block-size: 3.25rem;
+    font-size: 1.25rem;
+    inline-size: 3.25rem;
+}
+
+.eser-shell .eser-writer-name {
+    font-size: 1.3125rem;
+    margin-block-start: 1rem;
+}
+
+.eser-writer-text {
+    font-size: 1.0625rem;
+    margin: 0.4rem 0 0;
+}
+
+.eser-shell .eser-author-note .eser-writer {
+    column-gap: 1.5rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+}
+
+.eser-shell .eser-author-note .eser-writer-name {
+    font-size: 1.5rem;
+    margin-block-start: 0;
+}
+
+.eser-shell .eser-author-note .eser-writers {
+    margin-block-start: 0.5rem;
+}
+
+/* ------------------------------------------------------- lists of stories */
+
+.eser-reads {
+    display: grid;
+    gap: 2.75rem;
+    margin-block-start: 2rem;
+}
+
+.eser-read-picture {
+    aspect-ratio: 3 / 2;
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+    margin-block-end: 1.1rem;
+    object-fit: cover;
+}
+
+.eser-listing {
+    margin-block-start: 1rem;
+}
+
+.eser-listing .eser-read {
+    border-block-start: 1px solid var(--eser-rule);
+    padding-block: 2rem;
+}
+
+.eser-listing .eser-read:first-child {
+    border-block-start: 0;
+}
+
+.eser-listing .eser-read:last-child {
+    padding-block-end: 0;
+}
+
+.eser-listing .eser-read:has(> .eser-read-picture) {
+    align-items: center;
+    display: grid;
+    gap: 1.25rem 3rem;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.eser-listing .eser-read-picture {
+    margin: 0;
+}
+
+.eser-listing .eser-story-summary {
+    max-width: var(--eser-measure);
+}
+
+/* --------------------------------------------------------------- subscribe */
+
+.eser-subscribe {
+    align-items: center;
+    display: grid;
+    gap: 1.5rem 3rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.eser-subscribe:not(:has(form)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.eser-form {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    inline-size: 30rem;
+    max-inline-size: 100%;
+}
+
+.eser-field {
+    flex: 1 1 14rem;
+}
+
+.eser-label {
+    color: var(--eser-muted);
+    display: block;
+    font-size: 1rem;
+    margin-block-end: 0.2rem;
+}
+
+.eser-shell .eser-input {
+    background: var(--eser-paper);
+    block-size: 2.75rem;
+    border: 1px solid var(--eser-field);
+    border-radius: var(--theme-radius-value, 0.2rem);
+    color: var(--eser-ink);
+    font-family: inherit;
+    font-size: 1.0625rem;
+    inline-size: 100%;
+    padding-inline: 0.8rem;
+}
+
+.eser-input::placeholder {
+    color: var(--eser-muted);
+    opacity: 1;
+}
+
+/* Only after the reader has typed, never on an empty field that nobody has touched. */
+.eser-shell .eser-input:user-invalid {
+    border-color: light-dark(#a3261b, #ff9d91);
+    border-width: 2px;
+}
+
+.eser-form-note {
+    color: var(--eser-muted);
+    flex: 1 0 100%;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.eser-subscription-grid {
+    display: grid;
+    gap: 2rem 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    margin-block-start: 3rem;
+}
+
+.eser-plan {
+    background: var(--eser-tint);
+    border-radius: var(--theme-radius-value, 0.2rem);
+    padding: 1.75rem;
+}
+
+/* ------------------------------------------------------------ page content */
+
+.eser-shell .capell-page-content {
+    margin: 0;
+}
+
+.eser-shell .capell-page-content .capell-standard-page {
+    box-sizing: border-box;
+    max-width: 76rem;
+    padding: 0 var(--eser-gutter) 5rem;
+    inline-size: 100%;
+}
+
+.eser-shell .capell-standard-page-content {
+    --tw-prose-body: var(--eser-text);
+    --tw-prose-headings: var(--eser-ink);
+    --tw-prose-links: var(--eser-accent-text);
+    --tw-prose-bold: var(--eser-ink);
+    --tw-prose-quotes: var(--eser-ink);
+    --tw-prose-captions: var(--eser-muted);
+    --tw-prose-bullets: var(--eser-accent);
+    --tw-prose-counters: var(--eser-muted);
+    color: var(--eser-text);
+    display: flow-root;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    max-width: none;
+}
+
+.eser-shell .capell-standard-page-content > :is(p, ul, ol, h2, h3, blockquote) {
+    max-width: var(--eser-measure);
+}
+
+.eser-shell .capell-standard-page-content p {
+    line-height: inherit;
+    margin-block: 1.4rem 0;
+}
+
+.eser-shell .capell-standard-page-content > img + :is(p, h2),
+.eser-shell .capell-standard-page-content > :is(p, h2):first-child,
+.eser-shell .capell-standard-page-content blockquote p {
+    margin-block-start: 0;
+}
+
+.eser-shell .capell-standard-page-content :is(h2, h3) {
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.15;
+    margin-block: 2.5rem 0;
+}
+
+.eser-shell .capell-standard-page-content h3 {
+    font-size: 1.375rem;
+}
+
+.eser-shell .capell-standard-page-content :is(h2, h3) + p {
+    margin-block-start: 0.9rem;
+}
+
+.eser-shell .capell-standard-page-content a {
+    color: var(--eser-accent-text);
+}
+
+/* Only the page's own picture is set to a fixed shape. A picture in the text keeps the shape its owner gave it. */
+.eser-shell .capell-standard-page-content > img.object-cover:first-child {
+    aspect-ratio: 4 / 3;
+    block-size: auto;
+    object-fit: cover;
+}
+
+.eser-shell .capell-standard-page-content figure {
+    margin: 3rem 0;
+}
+
+.eser-shell .capell-standard-page-content figure img {
+    block-size: auto;
+    margin: 0;
+    max-inline-size: 100%;
+}
+
+.eser-shell .capell-standard-page-content figcaption {
+    color: var(--eser-muted);
+    font-size: 1rem;
+    line-height: 1.45;
+    margin-block-start: 0.7rem;
+}
+
+.eser-shell .capell-standard-page-content blockquote {
+    background: none;
+    border: 0;
+    border-inline-start: 4px solid var(--eser-accent);
+    border-radius: 0;
+    color: var(--eser-ink);
+    font-family: var(--eser-heading);
+    font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.22;
+    margin: 3rem 0;
+    padding: 0;
+    padding-inline-start: 1.75rem;
+    quotes: none;
+    text-wrap: balance;
+}
+
+/* An article: its text in one measured column, with the list of its parts beside it when there is one. */
+.layout-container:has(> * .eser-hero-article)
+    .capell-page-content
+    .capell-standard-page {
+    padding-block-start: 3.5rem;
+}
+
+.layout-container:has(> * .eser-hero-article) .capell-standard-page-content {
+    font-size: 1.25rem;
+    line-height: 1.65;
+    margin-inline: auto;
+    max-width: var(--eser-measure, 42rem);
+}
+
+.layout-container:has(> * .eser-hero-article)
+    .capell-standard-page-content
+    > h2 {
+    font-size: clamp(1.625rem, 1.5rem + 0.6vw, 2rem);
+    margin-block-start: 3.25rem;
+    scroll-margin-block-start: 2rem;
+}
+
+/* The page's own picture already opens the article, so it is not drawn a second time beside the text. */
+.layout-container:has(> * .eser-hero-page-picture)
+    .capell-standard-page-content
+    > img.object-cover:first-child {
+    display: none;
+}
+
+@media (min-width: 64.01rem) {
+    /* A layout that an owner made may lack the class that holds these two sizes. */
+    .layout-container:has(> * .eser-scroll-menu) {
+        display: grid;
+        grid-template-columns:
+            minmax(var(--eser-gutter, 1.25rem), 1fr) 13rem
+            minmax(0, var(--eser-measure, 42rem))
+            minmax(0, 16rem) minmax(var(--eser-gutter, 1.25rem), 1fr);
+    }
+
+    .layout-container:has(> * .eser-scroll-menu) > * {
+        grid-column: 1 / -1;
+        min-inline-size: 0;
+    }
+
+    .layout-container > .capell-widget-runtime:has(.eser-scroll-menu) {
+        align-self: start;
+        grid-column: 2;
+        position: sticky;
+        inset-block-start: 2rem;
+    }
+
+    .layout-container
+        > .capell-widget-runtime:has(.eser-scroll-menu)
+        + .capell-widget-runtime:has(.capell-page-content) {
+        grid-column: 3 / 5;
+        margin-inline-start: 5rem;
+    }
+
+    .layout-container:has(> * .eser-scroll-menu)
+        .capell-page-content
+        .capell-standard-page {
+        padding-inline: 0;
+    }
+
+    /* The note about the writer ends the text, in the same column. */
+    .layout-container:has(> * .eser-scroll-menu)
+        > .capell-widget-runtime:has(.eser-author-note) {
+        grid-column: 3;
+        margin-inline-start: 5rem;
+        margin-inline-end: -5rem;
+    }
+
+    .layout-container:has(> * .eser-scroll-menu)
+        .eser-author-note
+        .eser-section-inner {
+        padding-inline: 0;
+    }
+
+    .layout-container:has(> * .eser-scroll-menu) .capell-standard-page-content {
+        margin-inline: 0;
+        max-width: none;
+    }
+}
+
+/* ------------------------------------------------------------ first letter */
+
+/* The paragraph holds its own floated letter, so a short one pushes the next paragraph down instead of letting the
+   letter run into it. Only a paragraph that opens the article has one, alone or after the picture of the page. The
+   letters of Arabic, Persian and Urdu join up, so there the first one stays with its word. */
+.eser-dropcap:not(:lang(ar), :lang(fa), :lang(ur)),
+.layout-container:has(> * .eser-hero-article)
+    .capell-standard-page-content:not(:lang(ar), :lang(fa), :lang(ur))
+    > :is(p:first-child, img.object-cover:first-child + p) {
+    display: flow-root;
+}
+
+.eser-dropcap:not(:lang(ar), :lang(fa), :lang(ur))::first-letter,
+.layout-container:has(> * .eser-hero-article)
+    .capell-standard-page-content:not(:lang(ar), :lang(fa), :lang(ur))
+    > :is(p:first-child, img.object-cover:first-child + p)::first-letter {
+    color: var(--eser-accent-text);
+    float: left;
+    float: inline-start;
+    font-family: var(--eser-heading);
+    font-size: 5.55em;
+    font-weight: 600;
+    line-height: 0.76;
+    padding: var(--eser-dropcap-padding, 0.07em 0.09em 0 0);
+}
+
+/* Browsers read no logical padding on a first letter, so the gap changes sides here. */
+[dir='rtl'] {
+    --eser-dropcap-padding: 0.07em 0 0 0.09em;
+}
+
+/* ------------------------------------------------------------- in this page */
+
+.eser-scroll-menu .eser-section-inner {
+    padding-block: 3.5rem 0;
+}
+
+.eser-scroll-menu .eser-eyebrow {
+    font-weight: 600;
+}
+
+.eser-scroll-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-shell .eser-scroll-menu-list a {
+    align-items: center;
+    color: var(--eser-ink);
+    display: flex;
+    font-size: 1.0625rem;
+    line-height: 1.35;
     min-block-size: 2.75rem;
     text-decoration: none;
 }
 
-.eser-footer-summary {
-    color: var(--eser-muted);
-    margin-block: 1.25rem 0;
-    max-width: 32rem;
+.eser-shell .eser-scroll-menu-list a:hover,
+.eser-shell .eser-scroll-menu-list a[aria-current='true'] {
+    color: var(--eser-accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
 }
 
-.eser-footer-note {
-    color: var(--eser-faint);
-    font-size: 0.82rem;
-    font-style: italic;
-    margin-block: 1rem 0;
+@media (min-width: 64.01rem) {
+    .eser-scroll-menu .eser-section-inner {
+        padding-inline: 0;
+    }
 }
 
-.eser-footer-column h2 {
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    margin: 0 0 1rem;
-    text-transform: uppercase;
+/* ------------------------------------------------------------------ footer */
+
+.eser-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem 3rem;
+    margin-inline: auto;
+    max-width: 76rem;
+    padding: 4rem var(--eser-gutter) 1.5rem;
+}
+
+.eser-shell .eser-footer-wordmark {
+    color: var(--eser-on-band);
+    display: inline-block;
+    font-family: var(--eser-heading);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 2.75rem;
+    text-decoration: none;
+}
+
+.eser-footer-publication {
+    flex: 5 1 20rem;
+}
+
+.eser-footer-column {
+    flex: 2 1 9rem;
+}
+
+.eser-footer-publication p {
+    font-size: 1.0625rem;
+    margin: 0.75rem 0 0;
+    max-width: 24rem;
+}
+
+.eser-shell .eser-footer-column h2 {
+    color: var(--eser-on-band);
+    font-family: var(--eser-body);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-block-end: 0.4rem;
 }
 
 .eser-footer-column ul {
@@ -295,225 +1370,284 @@
     padding: 0;
 }
 
-.eser-footer-column a {
+.eser-shell .eser-footer :is(.eser-footer-column, .eser-footer-legal) a {
     align-items: center;
-    color: var(--eser-muted);
+    color: var(--eser-on-band);
     display: inline-flex;
+    font-size: 1.0625rem;
     min-block-size: 2.75rem;
     min-inline-size: 2.75rem;
-    text-underline-offset: 0.3em;
-}
-
-.eser-footer-column a:hover {
-    color: var(--eser-ink);
-}
-
-@media (max-width: 44rem) {
-    .eser-footer-inner {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .eser-footer-publication {
-        grid-column: 1 / -1;
-    }
-}
-
-.eser-skip-link {
-    background: var(--eser-ink);
-    color: var(--eser-paper);
-    inset-inline-start: 1rem;
-    padding: 0.75rem 1rem;
-    position: fixed;
-    top: 1rem;
-    transform: translateY(-150%);
-    z-index: 50;
-}
-
-.eser-skip-link:focus {
-    transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-        @keyframes eser-ink-reveal {
-            from {
-                -webkit-mask-image: linear-gradient(
-                    to top,
-                    #000 0%,
-                    transparent 0%
-                );
-                mask-image: linear-gradient(to top, #000 0%, transparent 0%);
-                opacity: 0.4;
-            }
-
-            to {
-                -webkit-mask-image: linear-gradient(
-                    to top,
-                    #000 100%,
-                    transparent 100%
-                );
-                mask-image: linear-gradient(
-                    to top,
-                    #000 100%,
-                    transparent 100%
-                );
-                opacity: 1;
-            }
-        }
-
-        .eser-section {
-            animation: eser-ink-reveal linear both;
-            animation-range: entry 0% cover 30%;
-            animation-timeline: view();
-        }
-    }
-}
-
-/* ---------------------------------------------------------------- sections */
-
-.eser-section {
-    border-top: 1px solid var(--eser-rule);
-}
-
-.eser-section:first-child {
-    border-top: 0;
-}
-
-.eser-section-shade {
-    background: var(--eser-paper-shade);
-}
-
-.eser-section-inner {
-    margin-inline: auto;
-    max-width: 64rem;
-    padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.5rem, 4vw, 2.5rem);
-}
-
-.eser-section-wide .eser-section-inner {
-    max-width: 76rem;
-}
-
-.eser-eyebrow {
-    color: var(--eser-accent-quiet);
-    font-family: var(--theme-body-font, 'Source Serif 4'), Georgia, serif;
-    font-size: 0.9rem;
-    font-style: italic;
-    letter-spacing: 0.02em;
-    margin: 0 0 0.75rem;
-}
-
-.eser-heading-rule {
-    border: 0;
-    border-top: 1px solid var(--eser-rule);
-    margin: 1.5rem 0 2.25rem;
-    width: 3rem;
-}
-
-.eser-heading-rule-accent {
-    border-top-color: var(--eser-accent);
-    border-top-width: 2px;
-}
-
-.eser-summary {
-    color: var(--eser-muted);
-    font-size: 1.15rem;
-    hanging-punctuation: first;
-    line-height: 1.65;
-    max-width: var(--eser-measure);
-    text-wrap: pretty;
-}
-
-/* -------------------------------------------------------------------- hero */
-
-.eser-hero :is(h1, h2) {
-    font-size: clamp(2.6rem, 6vw, 4.25rem);
-    letter-spacing: -0.025em;
-    line-height: 1.05;
-    margin: 0 0 1.5rem;
-}
-
-/*
- * Pins the display-optical-size axis at its largest stop once a browser
- * proves it supports variable-font opsz beyond the default auto range —
- * `font-optical-sizing: auto` on `.eser-shell` already lets the axis track
- * size, but explicitly pinning to 144 at hero scale guarantees the display
- * cut (not an interpolated mid-point) rather than trusting interpolation.
- */
-@supports (font-variation-settings: 'opsz' 144) {
-    .eser-hero :is(h1, h2) {
-        font-variation-settings: 'opsz' 144;
-    }
-}
-
-.eser-hero-grid {
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 4rem);
-}
-
-.eser-hero-figure {
-    margin: 2.5rem 0 0;
-}
-
-.eser-hero-media {
-    aspect-ratio: 16 / 9;
-    border: 1px solid var(--eser-rule);
-    object-fit: cover;
-    width: 100%;
-}
-
-.eser-hero-media-empty {
-    align-items: center;
-    background-image: linear-gradient(
-        135deg,
-        color-mix(in srgb, var(--eser-accent) 10%, transparent),
-        transparent 60%
-    );
-    display: flex;
-    justify-content: center;
-}
-
-.eser-hero-caption {
-    color: var(--eser-faint);
-    font-size: 0.85rem;
-    font-style: italic;
-    margin-top: 0.75rem;
-}
-
-.eser-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2rem;
-}
-
-.eser-button {
-    border: 1px solid var(--eser-ink);
-    color: var(--eser-ink);
-    display: inline-block;
-    font-size: 0.95rem;
-    letter-spacing: 0.02em;
-    padding: 0.7rem 1.5rem;
     text-decoration: none;
 }
 
-.eser-button:hover {
-    background: var(--eser-ink);
-    color: var(--eser-paper);
-}
-
-.eser-button-quiet {
-    border-color: transparent;
-    padding-inline: 0;
+.eser-shell .eser-footer a:hover {
     text-decoration: underline;
-    text-underline-offset: 0.25rem;
 }
 
-.eser-button-quiet:hover {
-    background: none;
-    color: var(--eser-accent-quiet);
+.eser-footer-legal {
+    align-items: center;
+    border-block-start: 1px solid
+        color-mix(in srgb, var(--eser-on-band) 25%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    gap: 0.25rem 1.75rem;
+    flex: 1 0 100%;
+    padding-block-start: 1.25rem;
 }
 
-/* -------------------------------------------------------------- essay index */
+.eser-footer-legal p {
+    margin: 0;
+}
+
+/* --------------------------------------------------------- narrower screens */
+
+@media (max-width: 64rem) {
+    .eser-contents-row {
+        column-gap: 1rem;
+    }
+
+    .eser-contents-row > .eser-contents-kind {
+        flex-basis: 3.75rem;
+    }
+
+    .eser-extract,
+    .eser-topics,
+    .eser-subscribe {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eser-writers:not([data-columns='1']) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .eser-footer-publication {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 40rem) {
+    .eser-shell {
+        font-size: 1.125rem;
+    }
+
+    .eser-masthead-inner {
+        padding-block: 0.75rem;
+    }
+
+    .eser-masthead-wordmark {
+        font-size: 1.75rem;
+    }
+
+    .eser-masthead-edition {
+        font-size: 0.9375rem;
+    }
+
+    .eser-shell .eser-masthead-cta {
+        padding-inline: 0.9rem;
+    }
+
+    .eser-section-inner {
+        padding-block: 2.75rem;
+    }
+
+    .eser-section-ruled .eser-section-inner {
+        padding-block-end: 2.75rem;
+    }
+
+    .eser-shell .capell-page-content .capell-standard-page {
+        padding-block-end: 2.75rem;
+    }
+
+    .eser-shell .capell-standard-page-content > img.object-cover:first-child {
+        aspect-ratio: 16 / 9;
+        margin-block-end: 1.25rem;
+    }
+
+    :is(.eser-section-tint, .eser-band)
+        + .eser-section-ruled
+        .eser-section-inner,
+    .capell-widget-runtime:has(.eser-section-tint, .eser-extract)
+        + .capell-widget-runtime
+        .eser-section-ruled
+        .eser-section-inner {
+        padding-block-start: 2.75rem;
+    }
+
+    .eser-hero-lead .eser-section-inner {
+        gap: 1.5rem;
+        padding-block: 0 3rem;
+    }
+
+    .eser-hero-lead .eser-hero-figure {
+        margin-inline: calc(var(--eser-gutter) * -1);
+    }
+
+    .eser-hero-lead .eser-caption {
+        margin-inline: var(--eser-gutter);
+    }
+
+    .eser-hero-lead .eser-hero-media {
+        aspect-ratio: 4 / 3;
+    }
+
+    .eser-hero-article .eser-section-inner {
+        padding-block: 1.25rem 0;
+    }
+
+    .eser-hero-article .eser-hero-media {
+        aspect-ratio: 3 / 2;
+    }
+
+    .eser-stories,
+    .eser-stories:not([data-count='1']),
+    .eser-stories-list,
+    .eser-topic-list,
+    .eser-writers:not([data-columns='1']) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eser-stories {
+        gap: 2.5rem;
+    }
+
+    .eser-topic-list,
+    .eser-stories-list {
+        gap: 1.5rem;
+    }
+
+    .eser-issue {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eser-issue-cover img {
+        aspect-ratio: 3 / 2;
+    }
+
+    /* The title on a line of its own, then what kind of piece it is and who wrote it. */
+    .eser-contents-row {
+        column-gap: 1rem;
+        flex-wrap: wrap;
+        padding-block: 0.6rem 0.75rem;
+    }
+
+    .eser-contents-title {
+        flex-basis: 100%;
+        order: -1;
+    }
+
+    .eser-contents-row > .eser-contents-kind {
+        flex: none;
+    }
+
+    .eser-contents-title .eser-title-link {
+        display: inline-block;
+        padding-block: 0.5rem 0.35rem;
+    }
+
+    .eser-contents-author {
+        max-inline-size: none;
+        text-align: start;
+    }
+
+    .eser-writers {
+        gap: 1.75rem;
+    }
+
+    .eser-writer {
+        column-gap: 1rem;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .eser-portrait {
+        block-size: 3.25rem;
+        font-size: 1.25rem;
+        inline-size: 3.25rem;
+    }
+
+    .eser-shell .eser-writer-name {
+        margin-block-start: 0;
+    }
+
+    .eser-reads:is([data-columns]) {
+        gap: 1.75rem;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .eser-read:has(> .eser-read-picture),
+    .eser-listing .eser-read:has(> .eser-read-picture) {
+        align-items: start;
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: 7rem minmax(0, 1fr);
+    }
+
+    .eser-listing .eser-read {
+        padding-block: 1.5rem;
+    }
+
+    .eser-read-picture {
+        aspect-ratio: 1;
+        margin: 0;
+    }
+
+    .eser-shell .eser-read .eser-story-title {
+        font-size: 1.3125rem;
+    }
+
+    .eser-form,
+    .eser-shell .eser-form .eser-button {
+        inline-size: 100%;
+        max-inline-size: none;
+    }
+
+    .eser-footer-inner {
+        display: grid;
+        gap: 2rem 1.5rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-block-start: 3rem;
+    }
+
+    .eser-footer-publication,
+    .eser-footer-legal {
+        grid-column: 1 / -1;
+    }
+
+    /* With three groups, the last one runs in two columns under the other two. */
+    .eser-footer-column:nth-child(3 of .eser-footer-column):nth-last-child(
+            1 of .eser-footer-column
+        ) {
+        grid-column: 1 / -1;
+    }
+
+    .eser-footer-column:nth-child(3 of .eser-footer-column):nth-last-child(
+            1 of .eser-footer-column
+        )
+        ul {
+        column-gap: 1.5rem;
+        columns: 2;
+    }
+
+    .eser-shell .capell-standard-page-content blockquote {
+        margin-block: 2.25rem;
+        padding-inline-start: 1.1rem;
+    }
+
+    .layout-container:has(> * .eser-hero-article)
+        .capell-standard-page-content {
+        font-size: 1.1875rem;
+        line-height: 1.6;
+    }
+
+    .layout-container:has(> * .eser-hero-article)
+        .capell-page-content
+        .capell-standard-page {
+        padding-block-start: 2rem;
+    }
+}
+
+/* -------------------------------------------------------- essay with notes */
 
 .eser-index {
     container-type: inline-size;
@@ -534,7 +1668,7 @@
 }
 
 .eser-index-row-featured {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 /*
@@ -550,8 +1684,8 @@
 }
 
 .eser-index-numeral {
-    color: var(--eser-faint);
-    font-family: var(--theme-heading-font, 'Playfair Display'), Georgia, serif;
+    color: var(--eser-muted);
+    font-family: var(--eser-heading);
     font-size: 1.1rem;
     font-variant-numeric: oldstyle-nums;
 }
@@ -577,17 +1711,9 @@
     font-size: clamp(1.75rem, 3vw, 2.35rem);
 }
 
-.eser-title-link {
-    text-decoration: none;
-}
-
-.eser-title-link:hover {
-    color: var(--eser-accent-quiet);
-}
-
 .eser-index-byline {
-    color: var(--eser-faint);
-    font-size: 0.85rem;
+    color: var(--eser-muted);
+    font-size: 1rem;
     font-variant-caps: all-small-caps;
     font-variant-numeric: tabular-nums slashed-zero;
     letter-spacing: 0.06em;
@@ -603,339 +1729,13 @@
     text-wrap: pretty;
 }
 
-/* ------------------------------------------------------------------ prose */
-
-/*
- * `.eser-dropcap` marks genuine long-form article-opening copy (the
- * editorial-statement lead paragraph) — never apply it to short summaries
- * or deks (`.eser-summary` alone, `.eser-index-dek`, `.eser-list-body`)
- * which read as a single clipped line and would look broken with a
- * multi-line drop cap sunk into them.
- */
-.eser-dropcap {
-    hanging-punctuation: first last;
-    max-width: var(--eser-measure);
-    text-wrap: pretty;
-}
-
-.eser-dropcap::first-letter {
-    color: var(--eser-maroon);
-    float: left;
-    font-family: var(--theme-heading-font, 'Playfair Display'), Georgia, serif;
-    font-size: 3.5em;
-    line-height: 0.85;
-    margin: 0.05em 0.08em 0 0;
-}
-
-/*
- * `initial-letter` is the purpose-built CSS primitive for a drop cap —
- * sized against the surrounding text's cap-height/line count rather than a
- * hand-tuned `font-size`/`line-height`/`float` combination — so engines that
- * support it get the real thing and reset the float-based fallback above
- * back to normal flow rather than layering both.
- */
-@supports (initial-letter: 3) {
-    .eser-dropcap::first-letter {
-        float: none;
-        font-size: unset;
-        initial-letter: 3;
-        line-height: unset;
-        margin: 0 0.15em 0 0;
-    }
-}
-
-/*
- * Blockquote craft for CMS prose — without this, an admin's pull quote
- * falls through to the browser default (serif margin box, no rule, no
- * accent) inside an otherwise deliberately typeset essay. A quiet accent
- * rule and italic sets it apart from body copy without shouting.
- */
-.eser-shell blockquote {
-    border-inline-start: 2px solid var(--eser-accent);
-    color: var(--eser-muted);
-    font-size: 1.15rem;
-    font-style: italic;
-    hanging-punctuation: first;
-    margin: 2rem 0;
-    max-width: var(--eser-measure);
-    padding-inline-start: 1.5rem;
-}
-
-/*
- * Book-style paragraph rhythm for genuine long-form article prose: the
- * first paragraph (the drop-cap lead) stays flush with generous top
- * spacing, while every sibling paragraph after it loses its top margin and
- * gains a first-line indent — the traditional printed-page cue for
- * continuing prose. Scoped to `.eser-prose p + p` rather than every `p` in
- * the theme, mirroring the `.eser-dropcap` scoping comment above: never
- * apply this rhythm to summaries, deks, or list bodies, which are single
- * clipped paragraphs with no "next paragraph" to indent.
- */
-.eser-prose p + p {
-    margin-top: 0;
-    text-indent: 1.5em;
-}
-
-/* -------------------------------------------------------------------- list */
-
-.eser-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
-
-.eser-list-item {
-    border-top: 1px solid var(--eser-rule);
-    padding-top: 2rem;
-}
-
-.eser-list-item:first-child {
-    border-top: 0;
-    padding-top: 0;
-}
-
-.eser-list-title {
-    font-size: 1.3rem;
-    margin: 0 0 0.4rem;
-}
-
-.eser-list-meta {
-    color: var(--eser-accent-quiet);
-    font-size: 0.85rem;
-    font-variant-caps: all-small-caps;
-    font-variant-numeric: tabular-nums slashed-zero;
-    letter-spacing: 0.06em;
-    margin: 0 0 0.5rem;
-    text-transform: none;
-}
-
-.eser-list-body {
-    color: var(--eser-muted);
-    hanging-punctuation: first;
-    margin: 0;
-    max-width: var(--eser-measure);
-    text-wrap: pretty;
-}
-
-/* --------------------------------------------------------------- portraits */
-
-.eser-portrait-grid {
-    display: grid;
-    gap: 2.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-}
-
-.eser-portrait {
-    aspect-ratio: 1;
-    border: 1px solid var(--eser-rule);
-    border-radius: 50%;
-    margin-bottom: 1.25rem;
-    object-fit: cover;
-    width: 6.5rem;
-}
-
-.eser-portrait-name {
-    font-size: 1.15rem;
-    margin: 0 0 0.35rem;
-}
-
-.eser-portrait-bio {
-    color: var(--eser-muted);
-    margin: 0;
-    text-wrap: pretty;
-}
-
-/* --------------------------------------------------------------- features */
-
-.eser-feature-grid {
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 3.5rem);
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-}
-
-.eser-feature-media {
-    aspect-ratio: 4 / 3;
-    border: 1px solid var(--eser-rule);
-    margin-bottom: 1.25rem;
-    object-fit: cover;
-    width: 100%;
-}
-
-.eser-feature-title {
-    font-size: 1.4rem;
-    margin: 0 0 0.5rem;
-}
-
-.eser-feature-body {
-    color: var(--eser-muted);
-    margin: 0;
-    text-wrap: pretty;
-}
-
-/* ---------------------------------------------------------- subscription */
-
-.eser-subscription-grid {
-    display: grid;
-    gap: 2rem;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    margin-bottom: 3rem;
-}
-
-.eser-plan {
-    border-top: 2px solid var(--eser-ink);
-    padding-top: 1.5rem;
-}
-
-.eser-plan-title {
-    font-size: 1.2rem;
-    margin: 0 0 0.5rem;
-}
-
-.eser-plan-body {
-    color: var(--eser-muted);
-    margin: 0;
-    text-wrap: pretty;
-}
-
-.eser-form {
-    align-items: flex-end;
-    border-top: 1px solid var(--eser-rule);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding-top: 2.5rem;
-}
-
-.eser-field {
-    display: flex;
-    flex: 1 1 16rem;
-    flex-direction: column;
-    gap: 0.4rem;
-}
-
-.eser-label {
-    color: var(--eser-faint);
-    font-size: 0.8rem;
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.06em;
-    text-transform: none;
-}
-
-.eser-input {
-    accent-color: var(--eser-accent);
-    background: var(--eser-paper);
-    border: 0;
-    border-bottom: 1px solid var(--eser-ink);
-    color: var(--eser-ink);
-    field-sizing: content;
-    font-family: inherit;
-    font-size: 1rem;
-    padding: 0.5rem 0.1rem;
-}
-
-.eser-input::placeholder {
-    color: var(--eser-faint);
-    font-style: italic;
-}
-
-.eser-input:focus-visible {
-    outline: 2px solid var(--eser-accent);
-    outline-offset: 3px;
-}
-
-/*
- * Validation states only engage once the reader has interacted with the
- * field (`:user-invalid` / `:user-valid`) — never paint an empty required
- * field red before a first attempt, which would read as broken rather than
- * designed.
- */
-.eser-input:user-invalid {
-    border-bottom-color: var(--eser-maroon);
-}
-
-.eser-input:user-valid {
-    border-bottom-color: var(--eser-accent);
-}
-
-.eser-form-note {
-    color: var(--eser-muted);
-    flex: 1 0 100%;
-    margin: 0;
-    max-width: var(--eser-measure);
-}
-
-[data-newsletter-unavailable].eser-form {
-    align-items: start;
-    display: grid;
-}
-
-[data-newsletter-unavailable].eser-form
-    .theme-newsletter-unavailable__controls {
-    align-items: flex-end;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    width: 100%;
-}
-
-/* --------------------------------------------------------------------- cta */
-
-.eser-cta {
-    text-align: start;
-}
-
-.eser-cta h2 {
-    font-size: clamp(2rem, 4vw, 2.75rem);
-}
-
-/* ---------------------------------------------------------- read progress */
-
-/*
- * A quiet accent rule tracking overall document scroll-progress, distinct
- * from the per-section `view()` reveal above. Hidden entirely unless the
- * browser supports the document scroll-progress timeline and the reader
- * has not asked for reduced motion — no dead static bar as a fallback.
- */
-.eser-progress {
-    display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-        @keyframes eser-progress-fill {
-            from {
-                transform: scaleX(0);
-            }
-
-            to {
-                transform: scaleX(1);
-            }
-        }
-
-        .eser-progress {
-            background: var(--eser-accent);
-            display: block;
-            height: 2px;
-            inset-block-start: 0;
-            inset-inline: 0;
-            position: fixed;
-            transform-origin: left;
-            z-index: 60;
-            animation: eser-progress-fill linear both;
-            animation-timeline: scroll(root);
-        }
-    }
-}
-
-/* ------------------------------------------------------------ marginalia */
-
 .eser-marginalia-layout {
     display: grid;
     gap: clamp(1.5rem, 4vw, 3rem);
     grid-template-columns: minmax(0, 1fr);
 }
 
-@container eser-tokens (min-width: 48rem) {
+@media (min-width: 48rem) {
     .eser-marginalia-layout {
         grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
     }
@@ -949,17 +1749,14 @@
 }
 
 .eser-marginalia-note {
-    color: var(--eser-faint);
-    font-size: 0.85rem;
+    color: var(--eser-muted);
+    font-size: 1rem;
     font-style: italic;
     hanging-punctuation: first;
     margin: 0;
     text-wrap: pretty;
 }
 
-.eser-marginalia-note::before {
-    content: '\2014\0020';
-}
 /* -------------------------------------------------------------- bibliography */
 
 .eser-bibliography {
@@ -972,7 +1769,7 @@
 .eser-bibliography-item {
     color: var(--eser-muted);
     display: flex;
-    font-size: 0.85rem;
+    font-size: 1rem;
     gap: 0.4rem;
     justify-content: space-between;
     padding-block: 0.2rem;
@@ -983,7 +1780,7 @@
 }
 
 .eser-bibliography-year {
-    color: var(--eser-faint);
+    color: var(--eser-muted);
     font-variant-numeric: oldstyle-nums;
 }
 
@@ -997,10 +1794,10 @@
     align-items: start;
     display: grid;
     gap: 1.5rem;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 }
 
-@container eser-tokens (min-width: 40rem) {
+@media (min-width: 40rem) {
     .eser-chapter-pager {
         grid-template-columns: 1fr auto 1fr;
     }
@@ -1019,29 +1816,29 @@
 }
 
 .eser-chapter-pager-link-disabled {
-    color: var(--eser-faint);
+    color: var(--eser-muted);
     pointer-events: none;
 }
 
 .eser-chapter-pager-direction {
-    color: var(--eser-accent-quiet);
-    font-size: 0.8rem;
+    color: var(--eser-accent-text);
+    font-size: 1rem;
     font-variant-caps: all-small-caps;
     letter-spacing: 0.06em;
 }
 
 .eser-chapter-pager-title {
-    font-family: var(--theme-heading-font, 'Playfair Display'), Georgia, serif;
+    font-family: var(--eser-heading);
     font-size: 1.15rem;
 }
 
 .eser-chapter-pager-link:hover .eser-chapter-pager-title {
-    color: var(--eser-accent-quiet);
+    color: var(--eser-accent-text);
 }
 
 .eser-chapter-pager-current {
-    color: var(--eser-faint);
-    font-size: 0.85rem;
+    color: var(--eser-muted);
+    font-size: 1rem;
     font-style: italic;
     margin: 0;
     text-align: center;
@@ -1058,186 +1855,9 @@
 }
 
 .eser-chapter-index-current {
-    color: var(--eser-accent-quiet);
+    color: var(--eser-accent-text);
     font-weight: 600;
 }
-
-/* -------------------------------------------------------------- issue contents */
-
-.eser-toc-group:not(:first-of-type) {
-    margin-top: 2rem;
-}
-
-.eser-toc-group-label {
-    color: var(--eser-accent-quiet);
-    font-size: 0.8rem;
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.06em;
-    margin: 0 0 0.75rem;
-}
-
-.eser-toc-list,
-.eser-toc-numbered {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.eser-toc-item {
-    align-items: center;
-    border-top: 1px solid var(--eser-rule);
-    display: flex;
-    gap: 0.75rem;
-    justify-content: space-between;
-    padding-top: 0.6rem;
-}
-
-.eser-toc-item:first-child {
-    border-top: 0;
-    padding-top: 0;
-}
-
-.eser-toc-title {
-    flex: 1 1 auto;
-}
-
-.eser-toc-author {
-    color: var(--eser-faint);
-    font-size: 0.8rem;
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-}
-
-/* ---------------------------------------------------------------- quote context */
-
-.eser-quote-context-figure {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    margin: 0;
-}
-
-@container eser-tokens (min-width: 34rem) {
-    .eser-quote-context-medallion-end {
-        align-items: flex-end;
-    }
-
-    .eser-quote-context-medallion-start {
-        align-items: flex-start;
-    }
-}
-
-.eser-quote-context-quote {
-    border: 0;
-    margin: 0;
-    max-width: none;
-    padding: 0;
-}
-
-.eser-quote-context-quote p {
-    color: var(--eser-ink);
-    font-family: var(--theme-heading-font, 'Playfair Display'), Georgia, serif;
-    font-size: clamp(1.5rem, 3.4vw, 2.15rem);
-    font-style: italic;
-    hanging-punctuation: first last;
-    line-height: 1.35;
-    text-wrap: pretty;
-}
-
-.eser-quote-context-quote p::before {
-    content: open-quote;
-}
-
-.eser-quote-context-quote p::after {
-    content: close-quote;
-}
-
-.eser-quote-context-medallion {
-    align-items: center;
-    display: flex;
-    gap: 0.75rem;
-}
-
-.eser-quote-context-medallion-trigger {
-    border-radius: 50%;
-    display: inline-flex;
-    position: relative;
-}
-
-.eser-quote-context-portrait,
-.eser-quote-context-initial {
-    aspect-ratio: 1;
-    border: 1px solid var(--eser-rule);
-    border-radius: 50%;
-    width: 3.5rem;
-}
-
-.eser-quote-context-portrait {
-    object-fit: cover;
-}
-
-.eser-quote-context-initial {
-    align-items: center;
-    background: var(--eser-paper-shade);
-    color: var(--eser-accent-quiet);
-    display: flex;
-    font-family: var(--theme-heading-font, 'Playfair Display'), Georgia, serif;
-    font-size: 1.3rem;
-    justify-content: center;
-}
-
-.eser-quote-context-context {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-}
-
-.eser-quote-context-name {
-    font-size: 0.95rem;
-    font-weight: 600;
-}
-
-.eser-quote-context-role {
-    color: var(--eser-faint);
-    font-size: 0.8rem;
-    font-style: italic;
-}
-
-/* Context-on-hover card above the medallion, layered over the native `title`
-   fallback. Pure CSS; `:focus-visible` keeps it keyboard-reachable (§0.5). */
-.eser-quote-context-medallion-trigger::after {
-    background: var(--eser-ink);
-    border-radius: var(--theme-radius-value, 0.2rem);
-    bottom: calc(100% + 0.6rem);
-    color: var(--eser-paper);
-    content: attr(title);
-    font-size: 0.8rem;
-    inset-inline-start: 50%;
-    max-width: 16rem;
-    opacity: 0;
-    padding: 0.5rem 0.75rem;
-    pointer-events: none;
-    position: absolute;
-    text-align: center;
-    transform: translate(-50%, 0.25rem);
-    transition:
-        opacity 0.15s ease,
-        transform 0.15s ease;
-    white-space: normal;
-    width: max-content;
-}
-
-.eser-quote-context-medallion-trigger:hover::after,
-.eser-quote-context-medallion-trigger:focus-visible::after {
-    opacity: 1;
-    transform: translate(-50%, 0);
-}
-
 /* ------------------------------------------------------------ contextual glossary */
 
 .eser-glossary-run-in {
@@ -1250,7 +1870,7 @@
 }
 
 .eser-glossary-term {
-    border-bottom: 1px dotted var(--eser-accent-quiet);
+    border-bottom: 1px dotted var(--eser-accent);
     color: var(--eser-ink);
     cursor: help;
     font-style: normal;
@@ -1266,7 +1886,7 @@
     bottom: calc(100% + 0.4rem);
     color: var(--eser-paper);
     content: attr(data-definition);
-    font-size: 0.8rem;
+    font-size: 1rem;
     inset-inline-start: 0;
     max-width: 18rem;
     opacity: 0;
@@ -1289,7 +1909,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .eser-quote-context-medallion-trigger::after,
     .eser-glossary-term::after {
         transition: none;
     }
@@ -1306,7 +1925,7 @@
 
 .eser-glossary-list-term {
     color: var(--eser-ink);
-    font-family: var(--theme-heading-font, 'Playfair Display'), Georgia, serif;
+    font-family: var(--eser-heading);
     font-weight: 600;
     margin: 0 0 0.25rem;
 }
@@ -1323,66 +1942,9 @@
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
 }
 
-/* -------------------------------------------------------------- scroll position */
-
-.eser-scroll-menu-inner {
-    max-width: none;
-    padding-block: clamp(2rem, 4vw, 3rem);
-}
-
-.eser-scroll-menu-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    list-style: none;
-    margin: 0.5rem 0 0;
-    padding: 0;
-}
-
-.eser-scroll-menu-list a {
-    border-inline-start: 2px solid transparent;
-    color: var(--eser-muted);
-    display: block;
-    padding-inline-start: 0.85rem;
-    text-decoration: none;
-}
-
-.eser-scroll-menu-list a:hover,
-.eser-scroll-menu-list a[aria-current='true'] {
-    color: var(--eser-ink);
-}
-
-.eser-scroll-menu-list a[aria-current='true'] {
-    border-inline-start-color: var(--eser-accent);
-    font-weight: 600;
-}
-
-@container eser-tokens (min-width: 60rem) {
-    .eser-scroll-menu {
-        max-width: 16rem;
-        position: sticky;
-        top: 1.5rem;
-    }
-
-    .eser-scroll-menu-start {
-        float: left;
-        margin-inline-end: 2rem;
-    }
-    .eser-scroll-menu-end {
-        float: right;
-        margin-inline-start: 2rem;
-    }
-}
-
 /* ------------------------------------------------------------------- print */
 
-/*
- * A beautiful printed essay: quiet ink-on-paper, the lead drop cap intact,
- * chrome (nav, CTA, forms, skip link, scroll-progress bar) stripped out
- * entirely. `.eser-dropcap::first-letter` needs no
- * changes here — `::first-letter` is a static, print-safe pseudo-element
- * and renders identically on paper.
- */
+/* An essay on paper: black on white, without menus, forms or footer. */
 @media print {
     @page {
         margin: 2.5cm 1.75cm;
@@ -1402,19 +1964,18 @@
         text-align: justify;
     }
 
-    .eser-shell .eser-progress,
-    .eser-shell .eser-skip-link,
+    .eser-shell .eser-masthead-menu,
+    .eser-shell .eser-masthead-nav,
+    .eser-shell .eser-masthead-cta,
     .eser-shell .eser-actions,
     .eser-shell .eser-button,
     .eser-shell .eser-form,
     .eser-shell .eser-cta,
-    .eser-shell footer.eser-section,
     .eser-shell .eser-footer,
     .eser-shell .theme-chrome-nav,
     .eser-shell .theme-chrome-footer,
     .eser-shell .eser-scroll-menu,
-    .eser-shell .eser-glossary-term::after,
-    .eser-shell .eser-quote-context-medallion-trigger::after {
+    .eser-shell .eser-glossary-term::after {
         display: none !important;
     }
 
@@ -1424,16 +1985,16 @@
         color: #000000;
     }
 
-    .eser-shell .eser-section {
-        border-top-color: #cccccc;
+    .eser-shell .eser-band,
+    .eser-shell .eser-section-tint,
+    .eser-shell .eser-band :is(p, strong) {
+        background: #ffffff;
+        color: #000000;
     }
 
     .eser-shell .eser-summary,
     .eser-shell .eser-index-dek,
-    .eser-shell .eser-list-body,
-    .eser-shell .eser-portrait-bio,
-    .eser-shell .eser-feature-body,
-    .eser-shell .eser-plan-body {
+    .eser-shell .eser-topic-text {
         color: #333333;
     }
 
@@ -1443,7 +2004,6 @@
     }
 
     .eser-shell .eser-hero-media,
-    .eser-shell .eser-hero-media-empty,
     .eser-shell .eser-index-figure,
     .eser-shell .eser-feature-media,
     .eser-shell .eser-portrait {
@@ -1475,188 +2035,49 @@
     }
 }
 
-/* ------------------------------------------------------ brand token queries
- * Style queries against the shell's own `--theme-*` custom properties, read
- * from the `eser-tokens` container declared on `.eser-shell` above. The CMS
- * always injects these six tokens as inline custom properties; until now
- * this journal let them sit on the wrapper unread. Each is wired here so an
- * admin's preset choice is genuinely load-bearing rather than inert — while
- * every fallback still matches the restrained ink-on-paper voice already
- * set by the rest of the sheet. No JS, no Blade changes: progressive
- * enhancement only, degrading silently to today's fixed values in engines
- * without container style query support.
- */
-
-/*
- * --theme-spacing: raw passthrough gating the primary section/listing
- * rhythm. `airy` is this journal's own natural measure (matches the
- * section padding already set above) and is repeated here so the property
- * reads as authoritative rather than accidental; `compact` and `balanced`
- * are wired defensively for a future tighter preset.
+/* ---------------------------------------------------- theme settings
+ * An owner's choices of spacing, heading size and card corners reach the sheet through style queries on the shell.
  */
 @container eser-tokens style(--theme-spacing: compact) {
-    .eser-index-row,
-    .eser-list-item {
-        gap: 0.875rem;
-    }
-}
-
-@container eser-tokens style(--theme-spacing: balanced) {
-    .eser-index-row,
-    .eser-list-item {
-        gap: 1.25rem;
+    .eser-section:not(.eser-hero) .eser-section-inner {
+        padding-block-end: 3rem;
     }
 }
 
 @container eser-tokens style(--theme-spacing: airy) {
-    .eser-index-row,
-    .eser-list-item {
-        gap: 1.75rem;
+    .eser-section:not(.eser-hero) .eser-section-inner {
+        padding-block-end: 7rem;
     }
 }
 
-/*
- * --theme-card-style: `flat` is this journal's declared preset and its
- * natural state already — no border, no shadow, just a hairline top rule
- * between rows. Made explicit below rather than left implicit, with a
- * `bordered` fallback that frames the feature plate like a serif
- * pull-quote, for a future preset that asks for it.
- */
-@container eser-tokens style(--theme-card-style: flat) {
-    .eser-feature-media,
-    .eser-portrait {
-        border-color: transparent;
-        box-shadow: none;
+@container eser-tokens style(--theme-layout-presentation: full-bleed) {
+    .eser-section-inner {
+        max-width: none;
+    }
+}
+
+@container eser-tokens style(--theme-heading-scale: compact) {
+    .eser-shell .eser-story-title {
+        font-size: 1.375rem;
     }
 }
 
 @container eser-tokens style(--theme-card-style: bordered) {
-    .eser-feature-media,
-    .eser-portrait {
-        border-color: var(--eser-rule);
-        box-shadow: none;
+    .eser-plan {
+        background: transparent;
+        border: 1px solid var(--eser-rule);
     }
 }
 
-/*
- * --theme-layout-presentation: `editorial` is this journal's whole
- * identity — a proper magazine spread, wide feature plus narrow rail —
- * expressed here on the feature grid, which otherwise falls back to an
- * evenly measured `structured` column set.
- */
-@container eser-tokens style(--theme-layout-presentation: editorial) {
-    .eser-feature-grid {
-        align-items: start;
-        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    }
-
-    .eser-feature-grid > :first-child {
-        grid-column: 1;
-        grid-row: span 2;
-    }
-}
-
-@container eser-tokens style(--theme-layout-presentation: structured) {
-    .eser-feature-grid {
-        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    }
-
-    .eser-feature-grid > :first-child {
-        grid-column: auto;
-        grid-row: auto;
-    }
-}
-
-/*
- * --theme-heading-scale: declares `dramatic`, but the CMS today sanitises
- * unknown values down to the `balanced` default before they reach CSS —
- * so both the literal string and the canonical `expressive` bucket this
- * theme's intent maps to are wired, ready for either the coerced default
- * today or the fixed allowlist tomorrow. Scoped to a secondary heading
- * (index and list titles), never the hero masthead clamp above.
- */
-@container eser-tokens style(--theme-heading-scale: compact) {
-    .eser-shell {
-        --eser-heading-scale: 0.92;
-    }
-}
-
-@container eser-tokens style(--theme-heading-scale: expressive) {
-    .eser-shell {
-        --eser-heading-scale: 1.2;
-    }
-}
-
-@container eser-tokens style(--theme-heading-scale: dramatic) {
-    .eser-shell {
-        --eser-heading-scale: 1.2;
-    }
-}
-
-.eser-index-title,
-.eser-list-title {
-    font-size: clamp(
-        calc(1.3rem * var(--eser-heading-scale, 1)),
-        1.6vw * var(--eser-heading-scale, 1),
-        calc(1.5rem * var(--eser-heading-scale, 1))
-    );
-}
-
-/*
- * --theme-card-density: `comfortable` is already the CMS default bucket
- * and a no-op against today's fixed padding, so it is spelled out below
- * for parity; `compact` and `spacious` give the control real range on the
- * feature plate.
- */
 @container eser-tokens style(--theme-card-density: compact) {
-    .eser-feature-media {
-        margin-bottom: 0.75rem;
-    }
-}
-
-@container eser-tokens style(--theme-card-density: comfortable) {
-    .eser-feature-media {
-        margin-bottom: 1.25rem;
+    .eser-plan {
+        padding: 1.25rem;
     }
 }
 
 @container eser-tokens style(--theme-card-density: spacious) {
-    .eser-feature-media {
-        margin-bottom: 1.75rem;
-    }
-}
-
-/*
- * --theme-overlay-treatment: always present, sanitised to none | subtle |
- * strong. Gates a quiet duotone scrim over the hero lead image — an inset
- * shadow layer rather than a pseudo-element, since `img` is a replaced
- * element with no `::after`. Kept tasteful even at `strong`, never garish.
- */
-.eser-hero-media {
-    --eser-overlay-opacity: 0.22;
-    box-shadow: inset 0 -5rem 3rem -2rem
-        color-mix(
-            in srgb,
-            var(--eser-ink) calc(var(--eser-overlay-opacity) * 100%),
-            transparent
-        );
-}
-
-@container eser-tokens style(--theme-overlay-treatment: none) {
-    .eser-hero-media {
-        --eser-overlay-opacity: 0;
-    }
-}
-
-@container eser-tokens style(--theme-overlay-treatment: subtle) {
-    .eser-hero-media {
-        --eser-overlay-opacity: 0.22;
-    }
-}
-
-@container eser-tokens style(--theme-overlay-treatment: strong) {
-    .eser-hero-media {
-        --eser-overlay-opacity: 0.5;
+    .eser-plan {
+        padding: 2.25rem;
     }
 }
 
@@ -1672,7 +2093,7 @@
     }
 
     .eser-hero-media,
-    .eser-section-shade {
+    .eser-section-tint {
         border: 1px solid transparent;
     }
 }
@@ -1685,7 +2106,7 @@
     }
 
     .eser-summary,
-    .eser-index-dek {
+    .eser-story-summary {
         color: var(--eser-ink);
     }
 }

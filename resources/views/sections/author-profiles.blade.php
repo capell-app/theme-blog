@@ -1,55 +1,74 @@
 @php
     use Capell\Core\Support\Security\PublicUrlSanitizer;
+    use Capell\ThemeBlog\Support\Byline;
 
-    $heading = data_get($section, 'heading');
-    $summary = data_get($section, 'summary');
     $items = collect(data_get($section, 'items', data_get($section, 'authors', [])));
-    $eyebrow = data_get($section, 'eyebrow', data_get($section, 'kicker'));
-    $hasContent = filled($heading) || filled($summary) || $items->isNotEmpty();
+    $showsWorks = ($variant ?? null) === 'bibliography';
+    // As many to a row as leaves nobody alone on the last one.
+    $columns = collect([4, 3, 2])->first(fn (int $columns): bool => $items->count() % $columns !== 1, 3);
+    $hasContent = filled(data_get($section, 'heading')) || filled(data_get($section, 'summary')) || $items->isNotEmpty();
 @endphp
 
+{{-- Writers side by side, or one writer as a note. The bibliography variant lists earlier work under each. --}}
 @if ($hasContent)
     <section
         id="author-profiles"
-        class="eser-section"
+        @class(['eser-section eser-section-ruled', 'eser-author-note' => $items->count() === 1])
     >
         <div class="eser-section-inner">
-            @if (filled($eyebrow))
-                <p class="eser-eyebrow">{{ $eyebrow }}</p>
-            @endif
-            @if (filled($heading))
-                <h2>{{ $heading }}</h2>
-                <hr class="eser-heading-rule" />
-            @endif
-            @if (filled($summary))
-                <p class="eser-summary">{{ $summary }}</p>
-            @endif
+            @include('capell-theme-blog::sections.partials.head')
 
             @if ($items->isNotEmpty())
-                <div class="eser-portrait-grid">
+                <div
+                    class="eser-writers"
+                    data-columns="{{ min($columns, $items->count()) }}"
+                >
                     @foreach ($items as $item)
-                        @php
-                        $itemImage = PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')));
-                        $itemAlt = data_get($item, 'imageAlt', data_get($item, 'title', ''));
-                    @endphp
-
-                        <article>
-                            @if (filled($itemImage))
+                        <article class="eser-writer">
+                            @if (filled(PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))))
                                 <x-capell::image-source
-                                    :image="$itemImage"
-                                    alt="{{ $itemAlt }}"
+                                    :image="PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))"
+                                    alt="{{ data_get($item, 'imageAlt', '') }}"
                                     width="104"
                                     height="104"
                                     loading="lazy"
                                     decoding="async"
                                     class="eser-portrait"
                                 />
+                            @elseif (Byline::initials((string) data_get($item, 'title', data_get($item, 'name', ''))) !== '')
+                                <span
+                                    class="eser-portrait eser-initials"
+                                    aria-hidden="true"
+                                    >{{ Byline::initials((string) data_get($item, 'title', data_get($item, 'name', ''))) }}</span
+                                >
                             @endif
 
-                            <h3 class="eser-portrait-name">
-                                {{ data_get($item, 'title', data_get($item, 'name', '')) }}
-                            </h3>
-                            <p class="eser-portrait-bio">{{ data_get($item, 'summary', data_get($item, 'bio', '')) }}</p>
+                            <div>
+                                <h3 class="eser-writer-name">
+                                    @include('capell-theme-blog::sections.partials.story-title')
+                                </h3>
+                                <p class="eser-writer-text">{{ data_get($item, 'summary', data_get($item, 'bio', '')) }}</p>
+
+                                @if ($showsWorks && collect(data_get($item, 'bibliography', []))->isNotEmpty())
+                                    <ul class="eser-bibliography">
+                                        @foreach (data_get($item, 'bibliography', []) as $work)
+                                            <li class="eser-bibliography-item">
+                                                <span
+                                                    class="eser-bibliography-title"
+                                                >
+                                                    @include('capell-theme-blog::sections.partials.story-title', ['item' => $work])
+                                                </span>
+                                                @if (filled(data_get($work, 'year')))
+                                                    <span
+                                                        class="eser-bibliography-year"
+                                                        >{{ data_get($work, 'year') }}</span
+                                                    >
+                                                @endif
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </div>
                         </article>
                     @endforeach
                 </div>

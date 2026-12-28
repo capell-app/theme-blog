@@ -20,7 +20,7 @@ beforeEach(function (): void {
     Blade::component(NewsletterForm::class, 'capell::newsletter-form');
 });
 
-it('renders a disabled recovery state when Newsletter is unavailable', function (): void {
+it('keeps the plans and draws no form when Newsletter is absent', function (): void {
     $routerWithoutNewsletter = new Router(app('events'), app());
 
     app()->instance(
@@ -36,21 +36,16 @@ it('renders a disabled recovery state when Newsletter is unavailable', function 
             'heading' => 'Subscribe to the Review',
             'action' => '/subscribe',
             'formNote' => 'Your address is used only to deliver the Review.',
+            'items' => [['title' => 'Print and online', 'summary' => 'Four issues a year.']],
         ],
     ])->render();
 
     expect($html)
-        ->toContain('data-newsletter-unavailable')
-        ->toContain('role="note"')
-        ->toContain('<fieldset')
-        ->toContain('disabled')
-        ->toContain('name="email"')
-        ->toContain('autocomplete="email"')
-        ->toContain('required')
-        ->toContain('Your address is used only to deliver the Review.')
-        ->not->toContain('<form')
-        ->not->toContain('method="get"')
-        ->not->toContain('action="/subscribe"');
+        ->toContain('Print and online')
+        ->not->toContain('Your address is used only to deliver the Review.')
+        ->not->toContain('<fieldset')
+        ->not->toContain('<input')
+        ->not->toContain('<form');
 });
 
 it('posts through the Newsletter integration without exposing email in the URL', function (): void {

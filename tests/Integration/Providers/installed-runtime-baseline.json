@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "d779a5d222fb34cbaed8ccb7133e0c8a9f6e1d5d",
+                "commit": "3dd03a985dfb66d19d051d8a008d51f54e15714f",
                 "providers": {
-                    "BlogThemeServiceProvider.php": "8e66374e4272dcf632b476de9f38a9e5ee44870fd4f52bbe10b394cfe6f5f7d9",
+                    "BlogThemeServiceProvider.php": "5c1484fb51fa2cfab28ab28931d0bf7dab809987b7079b8b71a4e25cbf085128",
                     "Providers/ConsoleServiceProvider.php": "7e54272feb03c0317235a17e909d975a06e8d42d1972c9c0ac49b1dd4b0ac0b5"
                 },
                 "configure": null
@@ -23,10 +23,27 @@
                     ]
                 },
                 "listeners": {
+                    "composing: capell-theme-blog::.widget.section": [
+                        [
+                            "<package:theme-foundation>/src/Support/Providers/RegistersOptionalThemeSectionAvailability.php",
+                            "static Capell\\ThemeBlog\\BlogThemeServiceProvider(Illuminate\\Contracts\\View\\View $view):void",
+                            []
+                        ],
+                        [
+                            "<package>/src/BlogThemeServiceProvider.php",
+                            "static Capell\\ThemeBlog\\BlogThemeServiceProvider(Illuminate\\Contracts\\View\\View $view):void source=fafac05d3b5847730734743fbf3752ce",
+                            []
+                        ]
+                    ],
                     "composing: capell-theme-blog::widget.section": [
                         [
                             "<package:theme-foundation>/src/Support/Providers/RegistersOptionalThemeSectionAvailability.php",
                             "static Capell\\ThemeBlog\\BlogThemeServiceProvider(Illuminate\\Contracts\\View\\View $view):void",
+                            []
+                        ],
+                        [
+                            "<package>/src/BlogThemeServiceProvider.php",
+                            "static Capell\\ThemeBlog\\BlogThemeServiceProvider(Illuminate\\Contracts\\View\\View $view):void source=fafac05d3b5847730734743fbf3752ce",
                             []
                         ]
                     ]
@@ -535,7 +552,7 @@
                                         "Editorial brands",
                                         "Any site wanting a print-grade serif voice"
                                     ],
-                                    "description": "Print-voice serif typography, generous measure, nothing shouting. For essayists and journals where the words are the design.",
+                                    "description": "For writers and magazines, with a lead story, the current issue and essays to read.",
                                     "extends": "default",
                                     "frontend": {
                                         "editor": {
@@ -547,7 +564,6 @@
                                                     "cardStyle",
                                                     "cardDensity"
                                                 ],
-                                                "media": ["overlayTreatment"],
                                                 "typography": ["headingScale"]
                                             },
                                             "tokens": {
@@ -579,13 +595,6 @@
                                                         "full-bleed"
                                                     ]
                                                 },
-                                                "overlayTreatment": {
-                                                    "options": [
-                                                        "none",
-                                                        "subtle",
-                                                        "strong"
-                                                    ]
-                                                },
                                                 "readingMeasure": {
                                                     "options": [
                                                         "intimate",
@@ -602,10 +611,17 @@
                                                 }
                                             }
                                         },
+                                        "runtime": {
+                                            "uses_foundation_script": true
+                                        },
                                         "sectionVariants": {
                                             "author-profiles": [
                                                 "default",
                                                 "bibliography"
+                                            ],
+                                            "content-listing": [
+                                                "default",
+                                                "grid"
                                             ],
                                             "contextual-glossary": [
                                                 "default",
@@ -614,6 +630,11 @@
                                             "essay-index": [
                                                 "default",
                                                 "marginalia"
+                                            ],
+                                            "hero": [
+                                                "default",
+                                                "article",
+                                                "page"
                                             ],
                                             "issue-contents": [
                                                 "default",
@@ -659,7 +680,7 @@
                                         [
                                             "Capell\\Core\\ThemeStudio\\Data\\ThemePresetData",
                                             {
-                                                "description": "Blog visual preset for Capell Theme Studio.",
+                                                "description": "Green on white paper, with a soft serif for headings and a reading serif for text.",
                                                 "key": "blog",
                                                 "layout": null,
                                                 "name": "Blog",
@@ -667,24 +688,24 @@
                                                 "sectionVariants": [],
                                                 "typePairing": null,
                                                 "values": {
-                                                    "accentColor": "#166534",
+                                                    "accentColor": "#0e5a4f",
                                                     "alignment": "left",
-                                                    "bodyFont": "source-serif",
+                                                    "bodyFont": "newsreader",
                                                     "cardDensity": "comfortable",
                                                     "cardStyle": "flat",
-                                                    "foregroundColor": "#1a1a1a",
-                                                    "headingFont": "playfair",
+                                                    "foregroundColor": "#1c2430",
+                                                    "headingFont": "fraunces",
                                                     "headingScale": "expressive",
                                                     "layoutPresentation": "editorial",
                                                     "mediaTreatment": "framed",
                                                     "motionIntensity": "subtle",
                                                     "navigationStyle": "minimal",
-                                                    "neutralColor": "#292524",
-                                                    "primaryColor": "#7c2d12",
+                                                    "neutralColor": "#565e6b",
+                                                    "primaryColor": "#0e5a4f",
                                                     "radius": "none",
                                                     "readingMeasure": "classic",
-                                                    "spacing": "airy",
-                                                    "surfaceColor": "#faf8f4"
+                                                    "spacing": "balanced",
+                                                    "surfaceColor": "#ffffff"
                                                 },
                                                 "version": 1
                                             }
@@ -692,7 +713,7 @@
                                         [
                                             "Capell\\Core\\ThemeStudio\\Data\\ThemePresetData",
                                             {
-                                                "description": "A warm, inverted counterpart for late-night reading \u2014 cream ink on near-black with a warmed ember accent, keeping the serif, dramatic, airy, flat-card identity intact.",
+                                                "description": "Cream ink on near-black with an ember accent, for late-night reading.",
                                                 "key": "midnight",
                                                 "layout": null,
                                                 "name": "Midnight Edition",
@@ -714,7 +735,7 @@
                                                     "primaryColor": "#e6b17a",
                                                     "radius": "none",
                                                     "readingMeasure": "classic",
-                                                    "spacing": "airy",
+                                                    "spacing": "balanced",
                                                     "surfaceColor": "#141110"
                                                 },
                                                 "version": 1
@@ -754,7 +775,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-user-group",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "author-profiles",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -783,7 +815,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-list-bullet",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "content-listing",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -812,7 +855,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-language",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "contextual-glossary",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -841,7 +895,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-cursor-arrow-rays",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "cta",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -870,7 +935,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-pencil-square",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "editorial-statement",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -899,7 +975,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-newspaper",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "essay-index",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -928,7 +1015,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-star",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "features",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -957,7 +1055,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-bars-3-bottom-left",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "footer",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -986,7 +1095,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-photo",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "hero",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -1015,7 +1135,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-archive-box",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "issue-archive",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -1044,7 +1175,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-numbered-list",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "issue-contents",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -1073,7 +1215,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-bars-3",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "navigation",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -1102,7 +1255,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-check-badge",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "proof",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -1131,7 +1295,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-chat-bubble-bottom-center-text",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "quote-context",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -1160,7 +1335,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-bookmark",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "scroll-position-menu",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -1189,7 +1375,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-book-open",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "serialized-chapters",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -1218,7 +1415,18 @@
                                         "pattern": "/^Blog [A-Za-z -]+ \\([^()]+\\)$/"
                                     }
                                 ],
+                                "icon": "heroicon-o-envelope",
                                 "name": [
+                                    "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
+                                    "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
+                                    {
+                                        "key": "subscription-panel",
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
                                     {
@@ -1455,6 +1663,16 @@
                         }
                     ]
                 ],
+                "tagged-consumers": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemeBlog\\Filament\\Extenders\\BlogWidgetContentExtender"
+                    ]
+                },
+                "tags": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemeBlog\\Filament\\Extenders\\BlogWidgetContentExtender"
+                    ]
+                },
                 "vendor-assets": [
                     [
                         "Capell\\Core\\Data\\VendorAssetData",
@@ -1488,6 +1706,16 @@
                 "config-values": {
                     "app.providers": [
                         "Capell\\ThemeBlog\\BlogThemeServiceProvider"
+                    ]
+                },
+                "tagged-consumers": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemeBlog\\Filament\\Extenders\\BlogWidgetContentExtender"
+                    ]
+                },
+                "tags": {
+                    "capell.widget_schema.extenders": [
+                        "Capell\\ThemeBlog\\Filament\\Extenders\\BlogWidgetContentExtender"
                     ]
                 }
             },

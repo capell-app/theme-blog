@@ -2,15 +2,15 @@
 
 <!-- prettier-ignore-start -->
 
-An essay here runs down a single column of book-style lettering on a warm cream page, for a writer or a small journal whose words are the site. The everyday look has near-black text with rust-brown and deep green touches. The dark look puts cream text on a warm near-black page.
+This theme lays a site out like a printed magazine, for a writer or a small journal. The front page opens on a lead story with its picture, then sets the other essays in three columns. The everyday look has dark ink on white paper with deep green touches. The dark look puts cream text on a warm near-black page.
 
-Around the essays you get numbered essay lists, back-issue lists, author profiles and a glossary whose terms show their definitions when a reader points at them. A pull quote is set large in the running text, with a small portrait or the speaker's initial beside it. You can make the text column narrow, classic or wide.
+Around the essays you get the contents of an issue with its cover, back-issue lists and author profiles. A glossary shows the meaning of a term when a reader points at it. An article opens with its writer, date, reading time and topic, and a pull quote can stand large on a dark band. You can make the text column narrow, classic or wide.
 
-You build pages from these sections in Layout Builder, the page builder, and add each new essay to a list by hand. A section left empty prints nothing. The subscription panel appears only when the Newsletter package is installed, and its email label and Subscribe button are fixed wording. On a device set to dark mode, either look shows cream text on near-black with gold touches.
+You build pages from these sections in Layout Builder, the page builder, and add each new essay to a list by hand. A section left empty prints nothing. The subscription panel appears only when the Newsletter package is installed, and its email label and Subscribe button are fixed wording. On a device set to dark mode, either look shows pale text on blue-black with light green touches.
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/theme-blog).
 - **Licence:** Published under MIT in `composer.json`.
-- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.87`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`.
+- **Requires:** `PHP ^8.4`, `capell-app/core ^1.0.100`, `capell-app/theme-foundation ^1.0.66`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0.67`.
 - **Install:** `composer require capell-app/theme-blog`.
 
 ## Quick Start
@@ -29,7 +29,7 @@ The provider extends the Foundation default theme and registers Blog definitions
 
 ## Limits And Pitfalls
 
-- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.87`, `capell-app/theme-foundation ^1.0`, `capell-app/frontend ^1.0`.
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/core ^1.0.100`, `capell-app/theme-foundation ^1.0.66`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0.67`.
 - Keep public Blade and cached HTML free of authoring markers, model IDs, permissions, signed editor URLs, and lazy database queries.
 - Custom write integrations must preserve invalidation for `theme-blog` cache tags.
 
@@ -53,7 +53,7 @@ The provider extends the Foundation default theme and registers Blog definitions
 
 ## Install Impact
 
-- Required packages: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`.
+- Required packages: `capell-app/core`, `capell-app/theme-foundation`, `capell-app/frontend`, `capell-app/layout-builder`.
 - Admin navigation: declares `admin-page: ThemeManagementPageContribution`; each Filament page or resource controls its own navigation visibility.
 - Admin/editor extensions: none declared.
 - Permissions: no package permission declarations or Shield gates detected; host access rules still apply.
@@ -88,6 +88,6 @@ Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
-- Related packages: [Foundation Theme](../theme-foundation/README.md), [Newsletter](../newsletter/README.md).
+- Related packages: [Foundation Theme](../theme-foundation/README.md), [Layout Builder](../layout-builder/README.md), [Newsletter](../newsletter/README.md).
 
 <!-- prettier-ignore-end -->

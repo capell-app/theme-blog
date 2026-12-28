@@ -6,14 +6,178 @@
             "role": "first-screen",
             "width": 1600,
             "height": 900,
-            "sha256": "7a8d5ce9532e34828d746bddc4abb167a73aef3093afb36201954d3e56b7ba91",
-            "licence": "Capell-owned original artwork",
-            "rights": "Generated for Capell demo content. Capell holds all rights; no third-party licence applies.",
+            "sha256": "5a1be0be2a47aca8da71001e22afdcae846bac78519b40a69817ae188b096d93",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
             "provenance": {
-                "provider": "codex",
-                "model": "codex image_generation",
-                "prompt": "a writer's desk by a window with a notebook and coffee; wide hero image. Original editorial photograph-style image. Natural light, considered composition, a quiet area for overlaid copy. No text, lettering, logos, watermarks, signage, readable screens, brand marks or recognisable real people.",
-                "generatedAt": "2026-11-15"
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Reading_room_of_the_Biblioth%C3%A8que_Sainte-Genevi%C3%A8ve_in_2016.jpg",
+                "maker": "John Towner",
+                "subject": "A long library reading room with rows of tables under an iron and glass roof",
+                "retrievedAt": "2026-12-24",
+                "takenAt": "2016-08-22"
+            }
+        },
+        {
+            "id": "pool/journal/branch-1",
+            "file": "publishes/demo-media/journal/branch-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "21d279633d2125ab34541dc7a6bfeba4ddd0236df6d2fdb2f0ad3a3e6af31343",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Bookshelf_and_blue_couch_(Unsplash).jpg",
+                "maker": "Ben Garratt",
+                "subject": "A bright room with bookshelves, a blue sofa and armchairs",
+                "retrievedAt": "2026-12-24",
+                "takenAt": "2016-09-09"
+            }
+        },
+        {
+            "id": "pool/journal/desk-1",
+            "file": "publishes/demo-media/journal/desk-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "c512faefb83232ac61a8ed8e8587e41c86a45a50e308667c58e3468ffe7f4a99",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Person_writing_on_brown_wooden_table_near_white_ceramic_mug.jpg",
+                "maker": "Unseen Studio",
+                "subject": "A person writing on loose papers at a wooden table beside a mug",
+                "retrievedAt": "2026-12-24",
+                "takenAt": "2015-06-11"
+            }
+        },
+        {
+            "id": "pool/journal/glaze-1",
+            "file": "publishes/demo-media/journal/glaze-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "cc9a9973119882786fc4202948331a03469d3cdc73c5e6b2e856fe5615c02ae8",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash).jpg",
+                "maker": "Jessica Ruscello",
+                "subject": "Rows of glazed ceramic bottles in pale greens and greys",
+                "retrievedAt": "2026-12-24",
+                "takenAt": "2016-12-10"
+            }
+        },
+        {
+            "id": "pool/journal/ledger-1",
+            "file": "publishes/demo-media/journal/ledger-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "535d19f7e69e91e059e88d6fd0db8e89d2fba99c4a4ef13ed848cce64543a3cf",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Leather_bound_books_(Unsplash).jpg",
+                "maker": "Chris Lawton",
+                "subject": "A stack of old leather-bound books on a wooden desk",
+                "retrievedAt": "2026-12-24",
+                "takenAt": "2017-04-10"
+            }
+        },
+        {
+            "id": "pool/journal/letters-1",
+            "file": "publishes/demo-media/journal/letters-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "f0b8c093dcfaea250596d9a334aec5b8a9fd50853497fd5dece84f6c6948f3c1",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Writing_with_a_fountain_pen_(Unsplash).jpg",
+                "maker": "Aaron Burden",
+                "subject": "A fountain pen writing a line in ink on paper",
+                "retrievedAt": "2026-12-24",
+                "takenAt": "2016-02-13"
+            }
+        },
+        {
+            "id": "pool/journal/library-1",
+            "file": "publishes/demo-media/journal/library-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "5a1be0be2a47aca8da71001e22afdcae846bac78519b40a69817ae188b096d93",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Reading_room_of_the_Biblioth%C3%A8que_Sainte-Genevi%C3%A8ve_in_2016.jpg",
+                "maker": "John Towner",
+                "subject": "A long library reading room with rows of tables under an iron and glass roof",
+                "retrievedAt": "2026-12-24",
+                "takenAt": "2016-08-22"
+            }
+        },
+        {
+            "id": "pool/journal/repair-1",
+            "file": "publishes/demo-media/journal/repair-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "d24663a7c1f5de2f8747d0782e5d5061b560d121e198a9c81bfeafbb997c8704",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Craft_project_(Unsplash).jpg",
+                "maker": "m0851",
+                "subject": "A person working at a bench covered with hand tools and small parts",
+                "retrievedAt": "2026-12-24",
+                "takenAt": "2016-01-04"
+            }
+        },
+        {
+            "id": "pool/journal/tools-1",
+            "file": "publishes/demo-media/journal/tools-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "941c75db17a91a35a6cf8bd203f2f4c8a2653b13fd45c5dbcd5b9fa8de9ef106",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Tools_and_accessories_on_a_wooden_table.jpg",
+                "maker": "La Compagnie Robinson",
+                "subject": "A hammer, a punch, thread and offcuts of leather on a wooden table",
+                "retrievedAt": "2026-12-24",
+                "takenAt": "2017-04-13"
+            }
+        },
+        {
+            "id": "pool/journal/wheel-1",
+            "file": "publishes/demo-media/journal/wheel-1.webp",
+            "role": "section",
+            "width": 1600,
+            "height": 900,
+            "sha256": "343c06fb1a6f944611d75997ad5cb248d8964ee79c0bfe07e718cd8b9d8c3b75",
+            "licence": "CC0 1.0",
+            "rights": "Dedicated to the public domain by its maker; no credit is required.",
+            "provenance": {
+                "kind": "photograph",
+                "source": "https://commons.wikimedia.org/wiki/File:Making_pottery_(Unsplash).jpg",
+                "maker": "Jared Sluyter",
+                "subject": "Two hands shaping a bowl on a potter's wheel, seen from above",
+                "retrievedAt": "2026-12-24",
+                "takenAt": "2017-03-29"
             }
         }
     ]
