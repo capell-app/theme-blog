@@ -26,15 +26,20 @@
                     @foreach ($items as $item)
                         <article class="eser-writer">
                             @if (filled(PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))))
-                                <x-capell::image-source
-                                    :image="PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))"
-                                    alt="{{ data_get($item, 'imageAlt', '') }}"
-                                    width="104"
-                                    height="104"
-                                    loading="lazy"
-                                    decoding="async"
-                                    class="eser-portrait"
-                                />
+                                <x-capell-block-library::picture-link
+                                    :url="PublicUrlSanitizer::sanitize(data_get($item, 'url', data_get($item, 'href')))"
+                                    class="w-fit"
+                                >
+                                    <x-capell::image-source
+                                        :image="PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))"
+                                        alt="{{ data_get($item, 'imageAlt', '') }}"
+                                        width="104"
+                                        height="104"
+                                        loading="lazy"
+                                        decoding="async"
+                                        class="eser-portrait"
+                                    />
+                                </x-capell-block-library::picture-link>
                             @elseif (Byline::initials((string) data_get($item, 'title', data_get($item, 'name', ''))) !== '')
                                 <span
                                     class="eser-portrait eser-initials"

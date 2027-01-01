@@ -5,9 +5,9 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "3dd03a985dfb66d19d051d8a008d51f54e15714f",
+                "commit": "066f8ce9796b9d0ac75ee9b1b0273d8b9766d22b",
                 "providers": {
-                    "BlogThemeServiceProvider.php": "5c1484fb51fa2cfab28ab28931d0bf7dab809987b7079b8b71a4e25cbf085128",
+                    "BlogThemeServiceProvider.php": "6da44d6423f2bad69b55a3a41a3e6c0df60e81514ef87f74b2bdc6ddef7a676c",
                     "Providers/ConsoleServiceProvider.php": "7e54272feb03c0317235a17e909d975a06e8d42d1972c9c0ac49b1dd4b0ac0b5"
                 },
                 "configure": null
@@ -31,7 +31,7 @@
                         ],
                         [
                             "<package>/src/BlogThemeServiceProvider.php",
-                            "static Capell\\ThemeBlog\\BlogThemeServiceProvider(Illuminate\\Contracts\\View\\View $view):void source=fafac05d3b5847730734743fbf3752ce",
+                            "static Capell\\ThemeBlog\\BlogThemeServiceProvider(Illuminate\\Contracts\\View\\View $view):void source=0e3c4eed4f2ef66ca194cf3212b9e926",
                             []
                         ]
                     ],
@@ -43,7 +43,7 @@
                         ],
                         [
                             "<package>/src/BlogThemeServiceProvider.php",
-                            "static Capell\\ThemeBlog\\BlogThemeServiceProvider(Illuminate\\Contracts\\View\\View $view):void source=fafac05d3b5847730734743fbf3752ce",
+                            "static Capell\\ThemeBlog\\BlogThemeServiceProvider(Illuminate\\Contracts\\View\\View $view):void source=0e3c4eed4f2ef66ca194cf3212b9e926",
                             []
                         ]
                     ]
@@ -555,6 +555,9 @@
                                     "description": "For writers and magazines, with a lead story, the current issue and essays to read.",
                                     "extends": "default",
                                     "frontend": {
+                                        "colourUses": {
+                                            "primaryColor": false
+                                        },
                                         "editor": {
                                             "groups": {
                                                 "identity": ["readingMeasure"],
@@ -652,7 +655,8 @@
                                                 "default",
                                                 "compact"
                                             ]
-                                        }
+                                        },
+                                        "siteShell": "eser-shell"
                                     },
                                     "includedSections": [
                                         "navigation",
@@ -786,6 +790,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -826,6 +831,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -866,6 +872,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -906,6 +913,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -946,6 +954,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -986,6 +995,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1026,6 +1036,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1066,6 +1077,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1106,6 +1118,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1146,6 +1159,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1186,6 +1200,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1226,6 +1241,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1266,6 +1282,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1306,6 +1323,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1346,6 +1364,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1386,6 +1405,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1426,6 +1446,7 @@
                                         }
                                     }
                                 ],
+                                "source": "written",
                                 "words": [
                                     "<package:theme-foundation>/src/Support/Providers/RegistersWidgetPickerCopy.php",
                                     "static Capell\\ThemeBlog\\BlogThemeServiceProvider():string",
@@ -1437,6 +1458,25 @@
                                     }
                                 ]
                             }
+                        },
+                        "drawn": {
+                            "capell.widget.blog.author-profiles": [],
+                            "capell.widget.blog.content-listing": [],
+                            "capell.widget.blog.contextual-glossary": [],
+                            "capell.widget.blog.cta": [],
+                            "capell.widget.blog.editorial-statement": [],
+                            "capell.widget.blog.essay-index": [],
+                            "capell.widget.blog.features": [],
+                            "capell.widget.blog.footer": [],
+                            "capell.widget.blog.hero": ["picture"],
+                            "capell.widget.blog.issue-archive": [],
+                            "capell.widget.blog.issue-contents": [],
+                            "capell.widget.blog.navigation": [],
+                            "capell.widget.blog.proof": [],
+                            "capell.widget.blog.quote-context": [],
+                            "capell.widget.blog.scroll-position-menu": [],
+                            "capell.widget.blog.serialized-chapters": [],
+                            "capell.widget.blog.subscription-panel": []
                         }
                     }
                 },

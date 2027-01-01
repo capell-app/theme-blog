@@ -14,7 +14,10 @@
 
 @if (filled($brand) || $links->isNotEmpty() || $hasCta)
     <header class="eser-masthead">
-        <div class="eser-masthead-inner">
+        <div
+            class="eser-masthead-inner"
+            data-header-row
+        >
             @if (filled($brand))
                 <a
                     class="eser-masthead-brand"
@@ -54,6 +57,7 @@
                     </summary>
                     <nav
                         aria-label="{{ __('capell-theme-blog::sections.navigation.aria_label') }}"
+                        data-header-menu
                     >
                         <ul>
                             @foreach ($links as $link)
@@ -73,10 +77,13 @@
             @if ($hasCta)
                 <a
                     class="eser-masthead-cta"
+                    data-header-part
                     href="{{ $ctaUrl }}"
                     >{{ data_get($section, 'ctaLabel') }}</a
                 >
             @endif
         </div>
     </header>
+
+    @include('capell-theme-foundation::theme.partials.header-fit')
 @endif

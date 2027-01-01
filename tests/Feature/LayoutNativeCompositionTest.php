@@ -9,18 +9,14 @@ beforeEach(function (): void {
     $packagePath = dirname(__DIR__, 2);
 
     View::addNamespace('capell-theme-blog', $packagePath . '/resources/views');
-    app('translator')->addNamespace('capell-theme-blog', $packagePath . '/resources/lang');
+    resolve('translator')->addNamespace('capell-theme-blog', $packagePath . '/resources/lang');
 });
 
 it('keeps standalone layout widgets inside the blog token scope', function (): void {
-    $widget = Mockery::mock(Widget::class)->makePartial();
-    $widget->shouldReceive('getAttribute')
-        ->once()
-        ->with('meta')
-        ->andReturn([
-            'type' => 'hero',
-            'heading' => 'Scoped publication hero',
-        ]);
+    $widget = (new Widget)->forceFill(['meta' => [
+        'type' => 'hero',
+        'heading' => 'Scoped publication hero',
+    ]]);
 
     $html = view('capell-theme-blog::widget.section', ['widget' => $widget])->render();
 

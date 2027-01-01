@@ -17,9 +17,11 @@ use Capell\FoundationTheme\Support\Providers\RegistersLayoutNativeThemeDefaults;
 use Capell\FoundationTheme\Support\Providers\RegistersOptionalThemeSectionAvailability;
 use Capell\FoundationTheme\Support\Providers\RegistersWidgetPickerCopy;
 use Capell\LayoutBuilder\Contracts\Extenders\WidgetContentExtender;
+use Capell\LayoutBuilder\Enums\WidgetGeneralFieldEnum;
 use Capell\ThemeBlog\Filament\Extenders\BlogWidgetContentExtender;
 use Capell\ThemeBlog\Providers\ConsoleServiceProvider;
 use Capell\ThemeBlog\Support\PageStory;
+use Capell\ThemeBlog\Support\UploadedPicture;
 use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Support\Facades\View;
 use Override;
@@ -132,6 +134,8 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
             runtime: FrontendRuntime::Blade,
             frontend: [
                 'runtime' => ['uses_foundation_script' => true],
+                // The site's own header and footer, drawn by Foundation, wear this theme's colours.
+                'siteShell' => 'eser-shell',
                 'sectionVariants' => [
                     'hero' => ['default', 'article', 'page'],
                     'content-listing' => ['default', 'grid'],
@@ -148,6 +152,8 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
                     tokens: ['readingMeasure' => ['options' => ['intimate', 'classic', 'wide']]],
                     without: ['overlayTreatment'],
                 ),
+                // Blog paints with the accent alone.
+                'colourUses' => ['primaryColor' => false],
             ],
             extends: 'default',
         );
@@ -174,6 +180,7 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
         // anonymous component carries a leading dot in its view name.
         View::composer(['capell-theme-blog::widget.section', 'capell-theme-blog::.widget.section'], static function (ViewContract $view): void {
             $view->with('pageStory', PageStory::current());
+            $view->with('sectionMeta', UploadedPicture::inSection($view->getData()['widget'] ?? null));
         });
 
         $this->bootLayoutNativeThemeDefaults(
@@ -198,6 +205,7 @@ final class BlogThemeServiceProvider extends AbstractThemeServiceProvider
             array_combine(self::WIDGET_SECTIONS, array_map(static fn (string $section): string => "capell.widget.blog.{$section}", self::WIDGET_SECTIONS)),
             static fn (string $key, string $field): mixed => trans('capell-theme-blog::widget_picker.' . $key . '.' . $field),
             self::WIDGET_ICONS,
+            ['capell.widget.blog.hero' => [WidgetGeneralFieldEnum::Picture]],
         );
     }
 

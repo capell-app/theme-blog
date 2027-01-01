@@ -63,15 +63,19 @@
                             >
                                 <div>
                                     @if ($isFeatured)
-                                        <x-capell::image-source
-                                            :image="$itemImage"
-                                            alt="{{ $itemAlt }}"
-                                            width="1400"
-                                            height="600"
-                                            loading="lazy"
-                                            decoding="async"
-                                            class="eser-index-figure"
-                                        />
+                                        <x-capell-block-library::picture-link
+                                            :url="$itemUrl"
+                                        >
+                                            <x-capell::image-source
+                                                :image="$itemImage"
+                                                alt="{{ $itemAlt }}"
+                                                width="1400"
+                                                height="600"
+                                                loading="lazy"
+                                                decoding="async"
+                                                class="eser-index-figure"
+                                            />
+                                        </x-capell-block-library::picture-link>
                                     @endif
 
                                     @if (filled($author))

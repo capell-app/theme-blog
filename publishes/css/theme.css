@@ -560,8 +560,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
     text-decoration: none;
 }
 
-.capell-mobile-nav__panel a:hover,
-.capell-mobile-nav__panel a[aria-current='page'] {
+.capell-mobile-nav__panel a:hover {
     background: color-mix(
         in srgb,
         var(--theme-primary, currentColor) 9%,
@@ -571,7 +570,8 @@ html:not(.dark) .site-logo--light-mode-on-black,
 }
 
 .capell-mobile-nav__panel a[aria-current='page'] {
-    box-shadow: inset 3px 0 0 var(--theme-primary, currentColor);
+    color: var(--theme-primary, currentColor);
+    font-weight: 750;
 }
 
 .capell-mobile-nav__cta {
@@ -599,9 +599,41 @@ html:not(.dark) .site-logo--light-mode-on-black,
     margin-inline-start: 0.8rem;
 }
 
-/* ---------- Wide-screen sub-menu ---------- */
-.capell-submenu {
+/* Its name is a link; the arrow at the end of the line opens the list below. */
+.capell-mobile-nav__item {
     position: relative;
+}
+
+.capell-mobile-nav__item > .capell-mobile-nav__name {
+    padding-inline-end: 3.5rem;
+}
+
+.capell-mobile-nav__name
+    + .capell-mobile-nav__group
+    > .capell-mobile-nav__group-toggle {
+    inline-size: 3rem;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    justify-content: center;
+    padding: 0;
+    position: absolute;
+}
+
+/* ---------- Wide-screen sub-menu ---------- */
+.capell-submenu-item {
+    align-items: center;
+    display: flex;
+    position: relative;
+}
+
+.capell-submenu-item > .capell-submenu__name {
+    padding-inline-end: 0.25rem;
+}
+
+.capell-submenu__name + .capell-submenu > .capell-submenu__toggle {
+    justify-content: center;
+    min-inline-size: 1.75rem;
+    padding-inline: 0.25rem;
 }
 
 .capell-submenu__toggle {
@@ -713,6 +745,185 @@ html:not(.dark) .site-logo--light-mode-on-black,
         transition-duration: 0.01ms;
     }
 }
+/*
+ * A plate behind the site's logo, for a background the logo was not drawn for.
+ * SiteLogos (PHP) decides which logo a page shows in light and in dark mode, and
+ * adds these names when the site has no version for that background.
+ */
+html:not(.dark) .site-logo--light-mode-on-white,
+.dark .site-logo--dark-mode-on-white {
+    --site-logo-plate: #ffffff;
+    color: #1c1917;
+}
+
+html:not(.dark) .site-logo--light-mode-on-black,
+.dark .site-logo--dark-mode-on-black {
+    --site-logo-plate: #1c1917;
+    color: #ffffff;
+}
+
+/* The shadow is the plate's edge, so the logo keeps its size and place. */
+.header-logo,
+.footer-logo {
+    border-radius: 0.125rem;
+    background-color: var(--site-logo-plate, transparent);
+    box-shadow: 0 0 0 0.375rem var(--site-logo-plate, transparent);
+}
+
+/*
+ * The site's own header and footer inside a child theme.
+ *
+ * Foundation draws them (logo, menus, contact details, copyright) with its own
+ * colour names. A child theme only says which paper, ink and accent it uses, as
+ * --site-chrome-*, and this file carries those to every part: the drop-downs,
+ * the mobile menu panel and the footer's lower bar.
+ */
+.theme-site-chrome {
+    --site-chrome-panel: color-mix(
+        in srgb,
+        var(--site-chrome-ink) 7%,
+        var(--site-chrome-paper)
+    );
+    --site-chrome-line: color-mix(
+        in srgb,
+        var(--site-chrome-ink) 16%,
+        var(--site-chrome-paper)
+    );
+    --site-chrome-muted: color-mix(
+        in srgb,
+        var(--site-chrome-ink) 76%,
+        var(--site-chrome-paper)
+    );
+
+    --foundation-header-bg: var(--site-chrome-paper);
+    --foundation-border: var(--site-chrome-line);
+
+    --color-header: var(--site-chrome-ink);
+    --bg-color-header: var(--site-chrome-paper);
+    --border-header: var(--site-chrome-line);
+
+    --color-footer: var(--site-chrome-ink);
+    --color-footer-heading: var(--site-chrome-ink);
+    --color-footer-link: var(--site-chrome-ink);
+    --color-footer-muted: var(--site-chrome-muted);
+    --bg-color-footer: var(--site-chrome-paper);
+    --bg-color-footer-panel: var(--site-chrome-panel);
+    --bg-color-footer-muted: var(--site-chrome-panel);
+    --border-color-footer: var(--site-chrome-line);
+}
+
+/* A theme may take its paper and ink from these same names, so they change one
+   level down: on the element itself the two would refer to each other. */
+.theme-site-chrome > * {
+    --foundation-page-bg: var(--site-chrome-paper);
+    --foundation-surface-bg: var(--site-chrome-paper);
+    --foundation-muted-bg: var(--site-chrome-panel);
+    --foundation-body-fg: var(--site-chrome-ink);
+    --foundation-heading-fg: var(--site-chrome-ink);
+    --foundation-muted-fg: var(--site-chrome-muted);
+    --foundation-focus-ring: var(--site-chrome-accent);
+    --foundation-primary-action: var(--site-chrome-ink);
+    --foundation-primary-action-fg: var(--site-chrome-paper);
+}
+
+.capell-product-footer.theme-site-chrome {
+    border-top: 1px solid var(--site-chrome-line);
+}
+
+.theme-site-chrome #menu [class*='border-'] {
+    border-color: var(--site-chrome-line);
+}
+
+/* The menu panel is a white or near-black sheet over the page up to the width
+   its breakpoint class names, and part of the header above that. */
+@media (max-width: 1023px) {
+    .theme-site-chrome #main-menu {
+        background: var(--site-chrome-paper);
+    }
+}
+
+@media (max-width: 1279px) {
+    .theme-site-chrome #main-menu.max-xl\:fixed {
+        background: var(--site-chrome-paper);
+    }
+}
+/*
+ * One column for a whole page of a child theme. Its sections have a width and side space of their own, and the site's
+ * header and footer, the opening of a page, the breadcrumb and Foundation's widgets start and end on the same lines.
+ * A theme names both as --site-column and --site-gutter. A width that an owner chose has another class and stays.
+ */
+:is(
+        .capell-product-header__inner,
+        .capell-product-footer > div,
+        .capell-footer-sub-footer > div,
+        .widget > div,
+        .hero-item div,
+        .search-main
+    ).px-\[6\%\].xl\:container {
+    margin-inline: auto;
+    max-width: var(--site-column);
+    padding-inline: var(--site-gutter);
+    width: 100%;
+}
+
+/* Under a breadcrumb the page's text follows at once, without the space it needs under a header. */
+.capell-widget-runtime:has(.capell-page-breadcrumbs)
+    + .capell-widget-runtime
+    .capell-page-content
+    > div {
+    padding-block-start: 0;
+}
+
+/* The big opening of a page takes these when nobody chose colours for it. */
+body:has(.rco-shell, .rr-shell, .dps-shell, .eser-shell) {
+    --site-opening-paper: var(--foundation-page-bg);
+    --site-opening-accent: var(--foundation-primary-action);
+    --site-opening-ink: var(--foundation-heading-fg);
+}
+
+/* Knowledge's column; the other themes name theirs in their own stylesheet. */
+body:has(.rr-shell) {
+    --site-column: 90rem;
+    --site-gutter: clamp(1.25rem, 4.45vw, 4rem);
+}
+
+body:has(.eser-shell) {
+    --site-column: 76rem;
+    --site-gutter: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+/* The whole page has one ground, also where Foundation or another package draws: the opening, a page's text, search. */
+body:has(.eser-shell) {
+    --foundation-page-bg: var(--site-light-page, var(--theme-surface, #ffffff));
+    --foundation-surface-bg: var(--foundation-page-bg);
+    --foundation-card-bg: var(--foundation-page-bg);
+    --foundation-muted-bg: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 6%,
+        var(--foundation-page-bg)
+    );
+    --foundation-heading-fg: var(--theme-foreground, #1c2430);
+    --foundation-body-fg: var(--foundation-heading-fg);
+    --foundation-muted-fg: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 76%,
+        var(--foundation-page-bg)
+    );
+    --foundation-border: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 18%,
+        var(--foundation-page-bg)
+    );
+    --foundation-primary-action: var(--theme-accent);
+    --foundation-primary-action-fg: var(--foundation-page-bg);
+}
+
+.dark body:has(.eser-shell) {
+    --foundation-page-bg: var(--site-dark-page, #131a21);
+    --foundation-heading-fg: #eef1ee;
+    --foundation-primary-action: #7fcdbb;
+    --foundation-primary-action-fg: #131a21;
+}
 
 /*
  * Blog: a magazine of essays.
@@ -724,7 +935,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
 .eser-shell {
     /* The preset colours by day. By night the block below sets a drawn counterpart for every one of them, so each
        band changes and keeps its contrast. */
-    color-scheme: light dark;
+    color-scheme: light;
     --eser-paper: var(--theme-surface, #ffffff);
     --eser-ink: var(--theme-foreground, #1c2430);
     --eser-accent: var(--theme-accent, #0e5a4f);
@@ -762,15 +973,14 @@ html:not(.dark) .site-logo--light-mode-on-black,
     line-height: 1.6;
 }
 
-@media (prefers-color-scheme: dark) {
-    .eser-shell {
-        color-scheme: dark;
-        --eser-paper: #131a21;
-        --eser-ink: #eef1ee;
-        --eser-accent: #7fcdbb;
-        --eser-band: #17352f;
-        --eser-on-band: #f2f6f4;
-    }
+/* By night: `.dark` on the page, which follows the system until a visitor chooses with the site's own button. */
+:where(.dark) .eser-shell {
+    color-scheme: dark;
+    --eser-paper: #131a21;
+    --eser-ink: #eef1ee;
+    --eser-accent: #7fcdbb;
+    --eser-band: #17352f;
+    --eser-on-band: #f2f6f4;
 }
 
 /*
@@ -803,6 +1013,13 @@ html:not(.dark) .site-logo--light-mode-on-black,
                 calc(c / 0.4) h
         );
     }
+}
+
+/* The colours of the site's own header and footer; see Foundation's site-chrome.css. */
+.eser-shell.theme-site-chrome {
+    --site-chrome-paper: var(--eser-paper);
+    --site-chrome-ink: var(--eser-ink);
+    --site-chrome-accent: var(--eser-accent-text);
 }
 
 /* Foundation's page widgets on this theme's paper take this theme's colours. */
@@ -847,10 +1064,8 @@ html:not(.dark) .site-logo--light-mode-on-black,
     background: var(--theme-surface, #ffffff);
 }
 
-@media (prefers-color-scheme: dark) {
-    .capell-layout-main:has(.eser-shell) {
-        background: #131a21;
-    }
+:where(.dark) .capell-layout-main:has(.eser-shell) {
+    background: #131a21;
 }
 
 .eser-shell img {
@@ -960,7 +1175,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
     padding: 0;
 }
 
-.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) a {
+.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) li a {
     align-items: center;
     color: var(--eser-ink);
     display: inline-flex;
@@ -970,7 +1185,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
     text-decoration: none;
 }
 
-.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) a:hover,
+.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) li a:hover,
 .eser-masthead a[aria-current] {
     text-decoration: underline;
     text-decoration-color: var(--eser-accent);
@@ -1037,6 +1252,42 @@ html:not(.dark) .site-logo--light-mode-on-black,
     margin-block-start: 1.75rem;
 }
 
+/* Opened, the list takes a row of its own under the name. */
+.eser-masthead-inner {
+    position: relative;
+}
+
+.eser-masthead-menu nav {
+    background: var(--eser-paper);
+    border-block: 1px solid var(--eser-rule);
+    box-shadow: 0 1.5rem 1.5rem -1rem rgb(0 0 0 / 0.25);
+    inset-block-start: 100%;
+    inset-inline: 0;
+    padding: 0.75rem var(--eser-gutter) 1rem;
+    position: absolute;
+    z-index: 20;
+}
+
+.eser-masthead-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-masthead-menu li a {
+    inline-size: 100%;
+}
+
+.eser-masthead .eser-masthead-menu li a[aria-current] {
+    color: var(--eser-accent-text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.eser-masthead-menu .capell-header-folded-parts {
+    padding-inline: 0;
+}
+
 @media (max-width: 56rem) {
     .eser-masthead-nav {
         display: none;
@@ -1044,32 +1295,6 @@ html:not(.dark) .site-logo--light-mode-on-black,
 
     .eser-masthead-menu {
         display: block;
-    }
-
-    /* Opened, the list takes a row of its own under the name. */
-    .eser-masthead-inner {
-        position: relative;
-    }
-
-    .eser-masthead-menu nav {
-        background: var(--eser-paper);
-        border-block: 1px solid var(--eser-rule);
-        box-shadow: 0 1.5rem 1.5rem -1rem rgb(0 0 0 / 0.25);
-        inset-block-start: 100%;
-        inset-inline: 0;
-        padding: 0.75rem var(--eser-gutter) 1rem;
-        position: absolute;
-        z-index: 20;
-    }
-
-    .eser-masthead-menu ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .eser-masthead-menu li a {
-        inline-size: 100%;
     }
 }
 
@@ -1682,7 +1907,7 @@ html:not(.dark) .site-logo--light-mode-on-black,
     padding-block-end: 0;
 }
 
-.eser-listing .eser-read:has(> .eser-read-picture) {
+.eser-listing .eser-read:has(.eser-read-picture) {
     align-items: center;
     display: grid;
     gap: 1.25rem 3rem;
@@ -2289,8 +2514,8 @@ html:not(.dark) .site-logo--light-mode-on-black,
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .eser-read:has(> .eser-read-picture),
-    .eser-listing .eser-read:has(> .eser-read-picture) {
+    .eser-read:has(.eser-read-picture),
+    .eser-listing .eser-read:has(.eser-read-picture) {
         align-items: start;
         display: grid;
         gap: 1rem;

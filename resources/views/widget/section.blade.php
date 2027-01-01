@@ -1,7 +1,6 @@
 @php
-    $section = is_object($widget) && method_exists($widget, 'getAttribute')
-        ? (array) $widget->getAttribute('meta')
-        : [];
+    // The settings of the widget, with the picture somebody chose for a hero.
+    $section = is_array($sectionMeta ?? null) ? $sectionMeta : (is_array($widget->meta ?? null) ? $widget->meta : []);
     $type = is_string($section['type'] ?? null) ? $section['type'] : '';
     $variant = is_string($section['variant'] ?? null) ? $section['variant'] : '';
     $variantViews = [

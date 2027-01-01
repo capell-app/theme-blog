@@ -36,15 +36,19 @@
                                 @foreach ($column as $item)
                                     <article class="eser-story">
                                         @if (filled(PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))))
-                                            <x-capell::image-source
-                                                :image="PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))"
-                                                alt="{{ data_get($item, 'imageAlt', '') }}"
-                                                width="1200"
-                                                height="800"
-                                                loading="lazy"
-                                                decoding="async"
-                                                class="eser-story-picture"
-                                            />
+                                            <x-capell-block-library::picture-link
+                                                :url="PublicUrlSanitizer::sanitize(data_get($item, 'url', data_get($item, 'href')))"
+                                            >
+                                                <x-capell::image-source
+                                                    :image="PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))"
+                                                    alt="{{ data_get($item, 'imageAlt', '') }}"
+                                                    width="1200"
+                                                    height="800"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    class="eser-story-picture"
+                                                />
+                                            </x-capell-block-library::picture-link>
                                         @endif
 
                                         <h3 class="eser-story-title">

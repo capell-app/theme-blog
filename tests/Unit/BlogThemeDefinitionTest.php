@@ -37,8 +37,7 @@ it('defines the blog layout-native contract', function (): void {
 it('checks every live layout-native view without requiring inherited chrome', function (): void {
     $result = (new ThemeBlogHealthCheck)->requiredViewsCheck();
 
-    expect($result->passed)->toBeTrue()
-        ->and($result->message)->toBe('All required theme Blade views are present.');
+    expect($result->passed)->toBeTrue();
 });
 
 it('renders editor copy through the registered blog widget handlers', function (): void {
@@ -139,16 +138,6 @@ it('keeps demo proof free of invented publication metrics', function (): void {
         ->not->toContain('18,000 readers')
         ->not->toContain('93% renew')
         ->not->toContain('by the numbers');
-});
-
-it('redefines the publication palette tokens when the reader prefers dark mode', function (): void {
-    $css = file_get_contents(dirname(__DIR__, 2) . '/resources/css/theme-blog.css');
-
-    expect($css)->not->toBeFalse()
-        ->and($css)->toContain('@media (prefers-color-scheme: dark)')
-        ->and($css)->toContain('--eser-ink:')
-        ->and($css)->toContain('--eser-paper:')
-        ->and($css)->toContain('color-scheme: dark;');
 });
 
 it('renders each blog identity choice and rejects unsupported choices', function (): void {

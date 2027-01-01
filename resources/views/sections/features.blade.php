@@ -20,15 +20,19 @@
                     @foreach ($items as $item)
                         <li>
                             @if (filled(PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))))
-                                <x-capell::image-source
-                                    :image="PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))"
-                                    alt="{{ data_get($item, 'imageAlt', '') }}"
-                                    width="800"
-                                    height="600"
-                                    loading="lazy"
-                                    decoding="async"
-                                    class="eser-feature-media"
-                                />
+                                <x-capell-block-library::picture-link
+                                    :url="PublicUrlSanitizer::sanitize(data_get($item, 'url', data_get($item, 'href')))"
+                                >
+                                    <x-capell::image-source
+                                        :image="PublicUrlSanitizer::sanitize(data_get($item, 'image', data_get($item, 'imageUrl')))"
+                                        alt="{{ data_get($item, 'imageAlt', '') }}"
+                                        width="800"
+                                        height="600"
+                                        loading="lazy"
+                                        decoding="async"
+                                        class="eser-feature-media"
+                                    />
+                                </x-capell-block-library::picture-link>
                             @endif
 
                             <h3 class="eser-topic-title">

@@ -135,16 +135,20 @@
                             class="eser-hero-media"
                         />
                     @else
-                        <x-capell::image-source
-                            :image="$pagePicture ?? $mediaUrl"
-                            :alt="filled($mediaAlt) ? $mediaAlt : null"
-                            width="1600"
-                            height="900"
-                            loading="eager"
-                            fetchpriority="high"
-                            decoding="async"
-                            class="eser-hero-media"
-                        />
+                        <x-capell-block-library::picture-link
+                            :url="$isLead && filled($heading) ? PublicUrlSanitizer::sanitize(data_get($section, 'url')) : null"
+                        >
+                            <x-capell::image-source
+                                :image="$pagePicture ?? $mediaUrl"
+                                :alt="filled($mediaAlt) ? $mediaAlt : null"
+                                width="1600"
+                                height="900"
+                                loading="eager"
+                                fetchpriority="high"
+                                decoding="async"
+                                class="eser-hero-media"
+                            />
+                        </x-capell-block-library::picture-link>
                     @endif
                     @if (filled($caption))
                         <figcaption class="eser-caption">

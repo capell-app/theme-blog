@@ -57,7 +57,10 @@
             @endforeach
 
             @if ($hasLegal)
-                <div class="eser-footer-legal">
+                <div
+                    class="eser-footer-legal"
+                    data-privacy-consent-place
+                >
                     @if (filled(data_get($section, 'legal')))
                         <p>{{ data_get($section, 'legal') }}</p>
                     @endif

@@ -1,4 +1,44 @@
 @import '../../../theme-foundation/resources/css/theme/chrome.css';
+@import '../../../theme-foundation/resources/css/theme/site-chrome.css';
+@import '../../../theme-foundation/resources/css/theme/site-column.css';
+
+body:has(.eser-shell) {
+    --site-column: 76rem;
+    --site-gutter: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+/* The whole page has one ground, also where Foundation or another package draws: the opening, a page's text, search. */
+body:has(.eser-shell) {
+    --foundation-page-bg: var(--site-light-page, var(--theme-surface, #ffffff));
+    --foundation-surface-bg: var(--foundation-page-bg);
+    --foundation-card-bg: var(--foundation-page-bg);
+    --foundation-muted-bg: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 6%,
+        var(--foundation-page-bg)
+    );
+    --foundation-heading-fg: var(--theme-foreground, #1c2430);
+    --foundation-body-fg: var(--foundation-heading-fg);
+    --foundation-muted-fg: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 76%,
+        var(--foundation-page-bg)
+    );
+    --foundation-border: color-mix(
+        in srgb,
+        var(--foundation-heading-fg) 18%,
+        var(--foundation-page-bg)
+    );
+    --foundation-primary-action: var(--theme-accent);
+    --foundation-primary-action-fg: var(--foundation-page-bg);
+}
+
+.dark body:has(.eser-shell) {
+    --foundation-page-bg: var(--site-dark-page, #131a21);
+    --foundation-heading-fg: #eef1ee;
+    --foundation-primary-action: #7fcdbb;
+    --foundation-primary-action-fg: #131a21;
+}
 
 /*
  * Blog: a magazine of essays.
@@ -10,7 +50,7 @@
 .eser-shell {
     /* The preset colours by day. By night the block below sets a drawn counterpart for every one of them, so each
        band changes and keeps its contrast. */
-    color-scheme: light dark;
+    color-scheme: light;
     --eser-paper: var(--theme-surface, #ffffff);
     --eser-ink: var(--theme-foreground, #1c2430);
     --eser-accent: var(--theme-accent, #0e5a4f);
@@ -48,15 +88,14 @@
     line-height: 1.6;
 }
 
-@media (prefers-color-scheme: dark) {
-    .eser-shell {
-        color-scheme: dark;
-        --eser-paper: #131a21;
-        --eser-ink: #eef1ee;
-        --eser-accent: #7fcdbb;
-        --eser-band: #17352f;
-        --eser-on-band: #f2f6f4;
-    }
+/* By night: `.dark` on the page, which follows the system until a visitor chooses with the site's own button. */
+:where(.dark) .eser-shell {
+    color-scheme: dark;
+    --eser-paper: #131a21;
+    --eser-ink: #eef1ee;
+    --eser-accent: #7fcdbb;
+    --eser-band: #17352f;
+    --eser-on-band: #f2f6f4;
 }
 
 /*
@@ -89,6 +128,13 @@
                 calc(c / 0.4) h
         );
     }
+}
+
+/* The colours of the site's own header and footer; see Foundation's site-chrome.css. */
+.eser-shell.theme-site-chrome {
+    --site-chrome-paper: var(--eser-paper);
+    --site-chrome-ink: var(--eser-ink);
+    --site-chrome-accent: var(--eser-accent-text);
 }
 
 /* Foundation's page widgets on this theme's paper take this theme's colours. */
@@ -133,10 +179,8 @@
     background: var(--theme-surface, #ffffff);
 }
 
-@media (prefers-color-scheme: dark) {
-    .capell-layout-main:has(.eser-shell) {
-        background: #131a21;
-    }
+:where(.dark) .capell-layout-main:has(.eser-shell) {
+    background: #131a21;
 }
 
 .eser-shell img {
@@ -246,7 +290,7 @@
     padding: 0;
 }
 
-.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) a {
+.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) li a {
     align-items: center;
     color: var(--eser-ink);
     display: inline-flex;
@@ -256,7 +300,7 @@
     text-decoration: none;
 }
 
-.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) a:hover,
+.eser-masthead :is(.eser-masthead-links, .eser-masthead-menu) li a:hover,
 .eser-masthead a[aria-current] {
     text-decoration: underline;
     text-decoration-color: var(--eser-accent);
@@ -323,6 +367,42 @@
     margin-block-start: 1.75rem;
 }
 
+/* Opened, the list takes a row of its own under the name. */
+.eser-masthead-inner {
+    position: relative;
+}
+
+.eser-masthead-menu nav {
+    background: var(--eser-paper);
+    border-block: 1px solid var(--eser-rule);
+    box-shadow: 0 1.5rem 1.5rem -1rem rgb(0 0 0 / 0.25);
+    inset-block-start: 100%;
+    inset-inline: 0;
+    padding: 0.75rem var(--eser-gutter) 1rem;
+    position: absolute;
+    z-index: 20;
+}
+
+.eser-masthead-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.eser-masthead-menu li a {
+    inline-size: 100%;
+}
+
+.eser-masthead .eser-masthead-menu li a[aria-current] {
+    color: var(--eser-accent-text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.eser-masthead-menu .capell-header-folded-parts {
+    padding-inline: 0;
+}
+
 @media (max-width: 56rem) {
     .eser-masthead-nav {
         display: none;
@@ -330,32 +410,6 @@
 
     .eser-masthead-menu {
         display: block;
-    }
-
-    /* Opened, the list takes a row of its own under the name. */
-    .eser-masthead-inner {
-        position: relative;
-    }
-
-    .eser-masthead-menu nav {
-        background: var(--eser-paper);
-        border-block: 1px solid var(--eser-rule);
-        box-shadow: 0 1.5rem 1.5rem -1rem rgb(0 0 0 / 0.25);
-        inset-block-start: 100%;
-        inset-inline: 0;
-        padding: 0.75rem var(--eser-gutter) 1rem;
-        position: absolute;
-        z-index: 20;
-    }
-
-    .eser-masthead-menu ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .eser-masthead-menu li a {
-        inline-size: 100%;
     }
 }
 
@@ -968,7 +1022,7 @@
     padding-block-end: 0;
 }
 
-.eser-listing .eser-read:has(> .eser-read-picture) {
+.eser-listing .eser-read:has(.eser-read-picture) {
     align-items: center;
     display: grid;
     gap: 1.25rem 3rem;
@@ -1575,8 +1629,8 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .eser-read:has(> .eser-read-picture),
-    .eser-listing .eser-read:has(> .eser-read-picture) {
+    .eser-read:has(.eser-read-picture),
+    .eser-listing .eser-read:has(.eser-read-picture) {
         align-items: start;
         display: grid;
         gap: 1rem;
